@@ -84,7 +84,14 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     import time
 
     from ncl.bayesian import should_abstain
-    from ncl.core.schema import Decision, DialogueUpdate, IntentCandidate, UtteranceAnalysis
+    from ncl.core.schema import (
+        Decision,
+        DialogueUpdate,
+        IntentCandidate,
+        UncertaintyStatus,
+        UtteranceAnalysis,
+    )
+    from ncl.linguistics import assess_modal_ambiguity, detect_retrospective_correction
     from ncl.models.baseline import TFIDFBaseline, rule_based_analysis
 
     start = time.perf_counter()
@@ -95,6 +102,28 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     abstain_reason: str | None = None
     recommended_next_step = "responder"
     needs_clarification = False
+    uncertainty_status = UncertaintyStatus.DETECTED
+    acts = list(rules["acts"])
+
+    # Corrección retrospectiva y ambigüedad modal dependiente del contexto
+    correction = detect_retrospective_correction(inp.text)
+    dialogue_update = correction if correction is not None else DialogueUpdate()
+    if correction is not None:
+        components_used.append("pragmatics_correction_v0.1")
+
+    modal_assessment = assess_modal_ambiguity(inp.text, dialogue_history=inp.dialogue_history)
+    if modal_assessment.is_ambiguous:
+        components_used.append("pragmatics_modal_v0.1")
+        acts = list(modal_assessment.candidate_acts)
+        needs_clarification = True
+        abstain = True
+        abstain_reason = modal_assessment.reason
+        recommended_next_step = "pedir_aclaracion"
+        uncertainty_status = modal_assessment.uncertainty_status
+    elif modal_assessment.applied_preference is not None:
+        components_used.append("pragmatics_modal_v0.1")
+        acts = [modal_assessment.recommended_act] if modal_assessment.recommended_act else acts
+        uncertainty_status = modal_assessment.uncertainty_status
 
     if args.model is not None:
         if not args.model.exists():
@@ -120,17 +149,19 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     utterance = UtteranceAnalysis(
         text=inp.text,
         language=inp.language,
-        acts=rules["acts"],
+        acts=acts,
         intent_candidates=intent_candidates,
         polarity=rules["polarity"],
         modality=rules["modality"],
         conditions=rules["conditions"],
+        temporal_constraints=rules.get("temporal", []),
+        uncertainty_status=uncertainty_status,
         evidence=rules["evidence"],
     )
 
     output = NCLOutput(
         utterance=utterance,
-        dialogue_update=DialogueUpdate(),
+        dialogue_update=dialogue_update,
         decision=Decision(
             recommended_next_step=recommended_next_step,
             needs_clarification=needs_clarification,
