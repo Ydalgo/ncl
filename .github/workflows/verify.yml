@@ -1,0 +1,50 @@
+# Verify workflow - Pre-push checks
+# Ejecuta todas las verificaciones que deben pasar antes de push/merge
+
+name: Verify (Pre-push)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify All Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install all deps
+        run: |
+          pip install -e .[dev]
+          pip install reuse
+      - name: Format check (ruff)
+        run: ruff format --check .
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Type check (mypy)
+        run: mypy src/ncl
+      - name: Tests with coverage
+        run: pytest --cov=ncl --cov-fail-under=80 -q
+      - name: License compliance (REUSE)
+        run: reuse lint
+      - name: Build verification
+        run: |
+          pip install build
+          python -m build
+          python -m twine check dist/*
+      - name: Security audit
+        run: |
+          pip install pip-audit
+          pip-audit --desc --format=json --output=audit.json || true

@@ -1,0 +1,21 @@
+NCL — Doble Licencia Libre Disyuntiva (EUPL-1.2 OR AGPL-3.0-only)
+==========================================================================
+
+Copyright (c) 2026 Ydalgo <ydalgo@proton.me>
+
+Este proyecto se distribuye bajo un modelo de doble licencia libre disyuntiva.
+Cualquier usuario o entidad que reciba el código puede elegir utilizarlo, modificarlo
+y redistribuirlo bajo los términos de **una** de estas dos licencias alternativas:
+
+1. EUPL-1.2 (European Union Public Licence v. 1.2)
+2. AGPL-3.0-only (GNU Affero General Public License v3.0, estrictamente versión 3)
+
+SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
+
+Los textos oficiales completos de ambas licencias se encuentran en:
+- LICENSES/EUPL-1.2.txt
+- LICENSES/AGPL-3.0-only.txt
+
+La explicación detallada del modelo de doble licencia y decisiones jurídicas está en LICENSING.md.
+
+Para contribuciones, véase CONTRIBUTING.md y DCO (Developer Certificate of Origin v1.1).

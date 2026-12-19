@@ -1,0 +1,96 @@
+NCL — Avisos de Atribución y Terceros
+=======================================
+
+Nombre del producto: NCL (Núcleo de Comprensión Lingüística)
+Versión: 0.1.0-dev
+Copyright (c) 2026 Ydalgo <ydalgo@proton.me>
+
+Licencia: EUPL-1.2 OR AGPL-3.0-only (doble licencia disyuntiva)
+SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
+
+--------------------------------------------------------------------
+Componentes de terceros incluidos / referenciados
+--------------------------------------------------------------------
+
+Este proyecto puede utilizar, referenciar o depender de los siguientes
+componentes de terceros. Cada uno conserva su propia licencia.
+
+1. Model2Vec (minishlab/model2vec)
+   - Licencia: Apache-2.0
+   - Uso: Embeddings estáticos destilados (potion-multilingual-128M)
+   - Copyright: MinishLab contributors
+
+2. fastText (facebookresearch/fastText)
+   - Licencia: MIT
+   - Uso: Baseline de clasificación subword (referencia)
+   - Copyright: Facebook Research
+
+3. Sentence Transformers / SetFit (UKPLab, HuggingFace)
+   - Licencia: Apache-2.0
+   - Uso: Referencia para aprendizaje contrastivo y bi-encoders
+   - Copyright: UKPLab, HuggingFace contributors
+
+4. spaCy (explosion/spaCy)
+   - Licencia: MIT
+   - Uso: Análisis lingüístico opcional (tokenización, dependencias)
+   - Copyright: Explosion AI
+
+5. Stanza (stanfordnlp/stanza)
+   - Licencia: Apache-2.0
+   - Uso: Análisis morfosintáctico multilingüe (referencia)
+   - Copyright: Stanford NLP Group
+
+6. scikit-learn
+   - Licencia: BSD-3-Clause
+   - Uso: Baselines clásicos (TF-IDF, LogReg, LinearSVM)
+   - Copyright: scikit-learn contributors
+
+7. PyTorch (pytorch/pytorch)
+   - Licencia: BSD-3-Clause
+   - Uso: Framework de deep learning para encoders neuronales
+   - Copyright: PyTorch contributors
+
+8. ONNX Runtime (microsoft/onnxruntime)
+   - Licencia: MIT
+   - Uso: Inferencia optimizada y cuantización
+   - Copyright: Microsoft
+
+9. NumPy / SciPy
+   - Licencia: BSD-3-Clause
+   - Uso: Cálculo numérico y científico
+   - Copyright: NumPy/SciPy contributors
+
+10. Universal Dependencies (UD) Spanish-AnCora
+    - Licencia: CC-BY-4.0
+    - Uso: Corpus de referencia morfosintáctico español
+    - Copyright: UD contributors / Universitat de Barcelona
+
+11. MASSIVE Dataset (Amazon Alexa)
+    - Licencia: CC-BY-4.0
+    - Uso: Benchmark de intents/slots multilingüe
+    - Copyright: Amazon.com, Inc.
+
+12. MTOP Dataset
+    - Licencia: Ver repo original
+    - Uso: Parsing semántico orientado a tareas
+    - Copyright: Facebook AI Research
+
+--------------------------------------------------------------------
+Avisos de marca registrada
+--------------------------------------------------------------------
+
+"NCL" y "Núcleo de Comprensión Lingüística" son marcas del proyecto.
+El uso de estas marcas para distribuir versiones modificadas requiere
+cumplir con la licencia y no inducir a confusión sobre el origen.
+
+--------------------------------------------------------------------
+Exportación y cumplimiento normativo
+--------------------------------------------------------------------
+
+Este software incluye funcionalidad criptográfica (hashing, firmas)
+sujeta a regulaciones de exportación en ciertas jurisdicciones.
+El usuario es responsable de cumplir con las leyes aplicables.
+
+--------------------------------------------------------------------
+Fin de NOTICE
+--------------------------------------------------------------------

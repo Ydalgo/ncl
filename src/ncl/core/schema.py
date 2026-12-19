@@ -1,0 +1,166 @@
+"""
+Esquema de salida versionado para NCL.
+Separación estricta: observaciones | predicciones | inferencias contextuales.
+"""
+
+from __future__ import annotations
+from dataclasses import dataclass, field, asdict
+from datetime import datetime
+from typing import Literal, Optional
+from enum import Enum
+import json
+import uuid
+
+
+class Polarity(str, Enum):
+    POSITIVE = "positive"
+    NEGATIVE = "negative"
+    MIXED = "mixed"
+    NEUTRAL = "neutral"
+    UNKNOWN = "unknown"
+
+
+class ModalityType(str, Enum):
+    CONDITIONAL = "conditional"
+    OBLIGATION = "obligation"
+    PERMISSION = "permission"
+    POSSIBILITY = "possibility"
+    ABILITY = "ability"
+    DESIRE = "desire"
+    CERTAINTY = "certainty"
+    DOUBT = "doubt"
+
+
+class CommunicativeAct(str, Enum):
+    INFORM = "informar"
+    QUESTION = "preguntar"
+    REQUEST = "solicitar"
+    ORDER = "ordenar"
+    SUGGEST = "sugerir"
+    PROPOSE = "proponer"
+    ACCEPT = "aceptar"
+    REJECT = "rechazar"
+    CONFIRM = "confirmar"
+    DENY = "negar"
+    CORRECT = "corregir"
+    CLARIFY = "aclarar"
+    THANK = "agradecer"
+    APOLOGIZE = "disculparse"
+    EXPRESS_RESERVATION = "expresar_reserva"
+    DELEGATE = "delegar"
+    CLOSE = "cerrar"
+
+
+@dataclass
+class EvidenceSpan:
+    """Fragmento textual que justifica una inferencia."""
+    text: str
+    role: str
+    start_char: int
+    end_char: int
+    confidence: float = 1.0
+
+
+@dataclass
+class IntentCandidate:
+    label: str
+    confidence: float
+    evidence: list[EvidenceSpan] = field(default_factory=list)
+
+
+@dataclass
+class Entity:
+    text: str
+    type: str
+    start_char: int
+    end_char: int
+    normalized_value: Optional[str] = None
+    confidence: float = 1.0
+    metadata: dict = field(default_factory=dict)
+
+
+@dataclass
+class Reference:
+    text: str
+    type: str
+    resolved_to: Optional[str] = None
+    confidence: float = 0.0
+
+
+@dataclass
+class UtteranceAnalysis:
+    """Análisis de una intervención individual."""
+    text: str
+    language: str = "es"
+    acts: list[CommunicativeAct] = field(default_factory=list)
+    intent_candidates: list[IntentCandidate] = field(default_factory=list)
+    polarity: Polarity = Polarity.UNKNOWN
+    modality: list[ModalityType] = field(default_factory=list)
+    stance: list[str] = field(default_factory=list)
+    conditions: list[str] = field(default_factory=list)
+    entities: list[Entity] = field(default_factory=list)
+    references: list[Reference] = field(default_factory=list)
+    evidence: list[EvidenceSpan] = field(default_factory=list)
+    raw_scores: dict = field(default_factory=dict)
+
+
+@dataclass
+class DialogueUpdate:
+    """Cambios en el estado conversacional tras esta intervención."""
+    pending_question: Optional[str] = None
+    commitments_added: list[str] = field(default_factory=list)
+    preferences_added: list[str] = field(default_factory=list)
+    references_resolved: list[str] = field(default_factory=list)
+    topic_shift: bool = False
+    new_topic: Optional[str] = None
+
+
+@dataclass
+class Decision:
+    """Recomendación de siguiente paso."""
+    recommended_next_step: str
+    needs_clarification: bool = False
+    abstain: bool = False
+    abstain_reason: Optional[str] = None
+    confidence_threshold_met: bool = True
+
+
+@dataclass
+class NCLOutput:
+    """Salida completa del NCL - serializable a JSON."""
+    schema_version: str = "0.1"
+    model_version: str = "0.0.1-dev"
+    timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+    request_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
+
+    utterance: UtteranceAnalysis
+    dialogue_update: DialogueUpdate = field(default_factory=DialogueUpdate)
+    decision: Decision = field(default_factory=lambda: Decision(recommended_next_step="responder"))
+
+    components_used: list[str] = field(default_factory=list)
+    processing_time_ms: float = 0.0
+    linguistic_resources_version: str = "0.1"
+
+    def to_json(self, indent: int = 2) -> str:
+        def clean(obj):
+            if isinstance(obj, dict):
+                return {k: clean(v) for k, v in obj.items() if v not in (None, [], {})}
+            elif isinstance(obj, list):
+                return [clean(v) for v in obj if v not in (None, [], {})]
+            elif hasattr(obj, '__dict__'):
+                return clean(obj.__dict__)
+            elif isinstance(obj, Enum):
+                return obj.value
+            return obj
+
+        return json.dumps(clean(asdict(self)), indent=indent, ensure_ascii=False)
+
+
+@dataclass
+class NCLInput:
+    """Entrada al NCL."""
+    text: str
+    dialogue_history: list[dict] = field(default_factory=list)
+    language: str = "es"
+    inference_budget_ms: Optional[float] = None
+    context: dict = field(default_factory=dict)

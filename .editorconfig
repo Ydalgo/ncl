@@ -1,0 +1,29 @@
+# EditorConfig para NCL
+# https://editorconfig.org/
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 100
+
+[*.{md,txt,yml,yaml,toml,json,jsonl,cfg,ini}]
+indent_size = 2
+
+[*.py]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[*.{sh,bat,cmd}]
+end_of_line = lf
+
+# Archivos generados - no aplicar reglas
+[*.{lock,log,db,sqlite,sqlite3}]
+generated = true

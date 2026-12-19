@@ -1,0 +1,98 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+pytest_cache/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+data/raw/
+data/processed/
+data/manifests/
+models/
+experiments/*/checkpoints/
+experiments/*/logs/
+experiments/*/wandb/
+logs/
+*.log
+
+# Large data / model files
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.safetensors
+*.npy
+*.npz
+
+# OS specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Secrets / credentials (never commit)
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+.secrets
+*.env.local
+*.env.*.local
+
+# Profiling
+*.prof
+*.cpuprofile
+*.heapprofile
+
+# REUSE generated
+.dep5/

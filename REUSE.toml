@@ -1,0 +1,88 @@
+# REUSE Configuration for NCL
+# https://reuse.software/
+# This file declares the licensing of all files in the repository.
+
+version = "3.0"
+
+# Global defaults for files without explicit headers
+[defaults]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# Explicit file-level declarations (override defaults)
+# Source files
+[src/**/*.py]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# Tests
+[tests/**/*.py]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# Experiments
+[experiments/**/*.py]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# Scripts
+[scripts/**/*.py]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# Configuration files (MIT-compatible, no copyright needed)
+[.editorconfig]
+spdx-license-identifier = "CC0-1.0"
+
+[.gitignore]
+spdx-license-identifier = "CC0-1.0"
+
+[pyproject.toml]
+spdx-license-identifier = "CC0-1.0"
+
+[REUSE.toml]
+spdx-license-identifier = "CC0-1.0"
+
+# Documentation
+[README.md]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+[CONTRIBUTING.md]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+[LICENSING.md]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+[CHANGELOG.md]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# License texts (public domain / official texts)
+[LICENSE]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+[LICENSES/EUPL-1.2.txt]
+spdx-license-identifier = "LicenseRef-EUPL-1.2"
+copyright = "European Commission"
+
+[LICENSES/AGPL-3.0-only.txt]
+spdx-license-identifier = "AGPL-3.0-only"
+copyright = "Free Software Foundation, Inc."
+
+# Legal files
+[DCO]
+spdx-license-identifier = "LicenseRef-DCO-1.1"
+copyright = "The Linux Foundation and its contributors"
+
+[NOTICE]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"
+
+# GitHub workflows
+[.github/workflows/*.yml]
+spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
+copyright = "2026 Ydalgo <ydalgo@proton.me>"

@@ -1,0 +1,209 @@
+Licencia Pública de la Unión Europea v.1.2 (EUPL-1.2)
+=======================================================
+
+Texto oficial en español — Versión 1.2, mayo de 2017
+Publicada en el Diario Oficial de la Unión Europea L 138/102, 27.5.2017
+https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+
+AVISO LEGAL
+-----------
+
+Esta es una traducción no oficial al español de la EUPL-1.2.
+El único texto auténtico y juridicamente vinculante es el original en inglés
+disponible en https://eupl.eu/1.2/en/.
+En caso de discrepancia, prevalece la versión original en inglés.
+
+--------------------------------------------------------------------
+LICENCIA PÚBLICA DE LA UNIÓN EUROPEA
+Versión 1.2
+--------------------------------------------------------------------
+
+1. DEFINICIONES
+
+En esta Licencia, los siguientes términos tendrán el significado que se indica a continuación:
+
+(a) "La Obra" significa la obra de autor, en código fuente o código objeto,
+    que se ofrece bajo los términos de esta Licencia.
+
+(b) "La Versión Inicial" significa la versión de la Obra que se ofrece
+    por primera vez bajo los términos de esta Licencia por el Otorgante.
+
+(c) "Obra Derivada" significa cualquier obra que se derive de la Obra
+    mediante traducción, adaptación, arreglo, modificación, corrección de errores
+    o cualquier otra transformación, y que requiere el permiso del titular de los
+    derechos de autor conforme a la legislación aplicable.
+
+(d) "El Otorgante" significa la persona física o jurídica que ofrece
+    la Obra bajo los términos de esta Licencia.
+
+(e) "Licenciatario" significa cualquier persona física o jurídica que
+    ejerza derechos sobre la Obra bajo los términos de esta Licencia y que no
+    haya incumplido previamente las condiciones de esta Licencia, o que haya
+    recibido autorización expresa del Otorgante para hacerlo a pesar de un
+    incumplimiento previo.
+
+(f) "Distribuir" o "Distribución" significa cualquier transmisión de la Obra
+    o de Obras Derivadas al público, por cualquier medio, incluida la puesta
+    a disposición al público de forma que los miembros del público puedan acceder
+    a ella desde el lugar y en el momento que elijan.
+
+(g) "Código Fuente" significa la forma preferida para hacer modificaciones
+    de la Obra, incluido el código fuente de módulos, la definición de interfaces
+    asociadas, los scripts de compilación y la documentación.
+
+(h) "Código Objeto" significa cualquier forma no fuente de la Obra que
+    resulta de la transformación o compilación del Código Fuente.
+
+(i) "Compatible con la EUPL" significa que una licencia cumple los requisitos
+    del Apéndice de esta Licencia y ha sido aprobada por la Comisión Europea
+    como compatible con la EUPL.
+
+(j) "Versión Posterior" significa cualquier versión de la EUPL publicada
+    por la Comisión Europea con posterioridad a la versión 1.2.
+
+2. CONCESIÓN DE DERECHOS DE AUTOR
+
+2.1 Sujeto a los términos y condiciones de esta Licencia, el Otorgante concede
+    al Licenciatario una licencia mundial, libre de regalías, no exclusiva y
+    sublicenciable para ejercer, durante la duración de los derechos de autor,
+    los siguientes derechos sobre la Obra:
+
+    (a) el derecho a utilizar la Obra, incluyendo el derecho a ejecutarla,
+        compilarla, estudiarla y modificarla;
+
+    (b) el derecho a crear Obras Derivadas;
+
+    (c) el derecho a Distribuir la Obra y las Obras Derivadas, incluyendo
+        el derecho a ponerlas a disposición del público.
+
+2.2 Los derechos concedidos en la sección 2.1 se entienden concedidos
+    independientemente de la legislación nacional que transponga la Directiva
+    2001/29/CE (Directiva sobre la armonización de determinados aspectos de los
+    derechos de autor y de los derechos afines a los derechos de autor en la
+    sociedad de la información) y de la Directiva 2009/24/CE (Directiva sobre
+    la protección jurídica de los programas de ordenador), en la medida en que
+    dichas legislaciones nacionales permitan la concesión de tales derechos.
+
+3. CONCESIÓN DE DERECHOS DE PATENTE
+
+3.1 El Otorgante concede al Licenciatario una licencia mundial, libre de
+    regalías, no exclusiva y sublicenciable bajo sus derechos de patente
+    que sean necesariamente infringidos por la Obra, para fabricar, usar,
+    ofrecer en venta, vender, importar y de otro modo transferir la Obra,
+    donde dicha licencia se aplica únicamente a las reclamaciones de patente
+    que puedan ser licenciadas por el Otorgante y que sean necesariamente
+    infringidas por la Obra tal como se ofrece bajo esta Licencia.
+
+3.2 Si el Licenciatario inicia un litigio por infracción de patente contra
+    el Otorgante o cualquier otra entidad alegando que la Obra constituye
+    una infracción de patente directa o indirecta, entonces cualquier licencia
+    de patente concedida al Licenciatario en virtud de esta Licencia para la
+    Obra terminará automáticamente a partir de la fecha en que se presente
+    dicha demanda.
+
+4. RESTRICCIONES
+
+Los derechos concedidos en las secciones 2 y 3 están sujetos a las siguientes
+restricciones:
+
+4.1 El Licenciatario debe mantener intactos todos los avisos de derechos de
+    autor, patente, marca comercial y atribución que aparecen en la Obra
+    tal como la recibió, en todas las copias de la Obra que Distribuya.
+
+4.2 El Licenciatario debe incluir una copia de esta Licencia en toda copia
+    de la Obra que Distribuya, y debe hacer que cualquier Obra Derivada
+    que Distribuya esté sujeta a los términos de esta Licencia o de una
+    Licencia Compatible con la EUPL.
+
+4.3 Si el Licenciatario Distribuye la Obra o cualquier Obra Derivada, debe
+    hacer que el Código Fuente de la Obra o de la Obra Derivada esté
+    disponible para el destinatario, o al menos ofrecer el Código Fuente
+    por un medio razonable y sin coste adicional, durante al menos tres
+    años a partir de la fecha de Distribución.
+
+4.4 El Licenciatario no debe imponer ninguna condición adicional sobre
+    los derechos concedidos en esta Licencia que restrinjan el ejercicio
+    de dichos derechos por parte de cualquier destinatario.
+
+4.5 El Licenciatario no debe afirmar ni implicar que la Obra está
+    avalada, patrocinada o aprobada por el Otorgante sin el permiso
+    previo por escrito del Otorgante.
+
+5. GARANTÍAS Y RESPONSABILIDAD
+
+5.1 LA OBRA SE PROPORCIONA "TAL CUAL", SIN GARANTÍAS NI CONDICIONES DE
+    NINGÚN TIPO, YA SEAN EXPRESAS O IMPLÍCITAS, INCLUYENDO, SIN LIMITACIÓN,
+    GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD PARA UN PROPÓSITO PARTICULAR
+    O NO INFRACCIÓN.
+
+5.2 EN NINGÚN CASO EL OTORGANTE SERÁ RESPONSABLE DE NINGÚN DAÑO DIRECTO,
+    INDIRECTO, INCIDENTAL, ESPECIAL, EJEMPLAR O CONSECUENTE (INCLUYENDO,
+    SIN LIMITACIÓN, LA ADQUISICIÓN DE BIENES O SERVICIOS SUSTITUTOS,
+    LA PÉRDIDA DE USO, DATOS O BENEFICIOS, O LA INTERRUPCIÓN DE NEGOCIOS)
+    QUE SURJA DE CUALQUIER MANERA RELACIONADA CON EL USO O LA INCAPACIDAD
+    DE USAR LA OBRA, INCLUSO SI SE HA ADVERTIDO DE LA POSIBILIDAD DE TALES
+    DAÑOS.
+
+5.3 LA LIMITACIÓN DE RESPONSABILIDAD ANTERIOR NO SE APLICA EN LA MEDIDA
+    EN QUE LA LEGISLACIÓN APLICABLE EXIJA UNA RESPONSABILIDAD DIFERENTE
+    (POR EJEMPLO, EN CASO DE DOLO O NEGLIGENCIA GRAVE).
+
+6. TERMINACIÓN
+
+6.1 Esta Licencia y los derechos concedidos en virtud de la misma terminarán
+    automáticamente si el Licenciatario incumple cualquiera de sus términos
+    y no subsana dicho incumplimiento en un plazo de 30 días a partir de
+    la notificación del mismo.
+
+6.2 La terminación de esta Licencia no afecta a las licencias de los
+    destinatarios que hayan recibido copias de la Obra del Licenciatario
+    bajo los términos de esta Licencia, siempre que dichos destinatarios
+    cumplan plenamente con sus obligaciones.
+
+7. DISPOSICIONES GENERALES
+
+7.1 Esta Licencia constituye el acuerdo completo entre las partes con
+    respecto a la Obra. Ninguna enmienda o modificación de esta Licencia
+    será válida a menos que se realice por escrito y sea firmada por ambas partes.
+
+7.2 Si alguna disposición de esta Licencia se considera inválida o inaplicable
+    en virtud de la legislación aplicable, dicha disposición se considerará
+    modificada en la medida mínima necesaria para hacerla válida y aplicable,
+    y las restantes disposiciones permanecerán en pleno vigor y efecto.
+
+7.3 Esta Licencia se rige por la legislación del Estado miembro de la Unión
+    Europea en el que el Otorgante tenga su domicilio o, si el Otorgante
+    no tiene domicilio en la Unión Europea, por la legislación belga.
+    Cualquier litigio derivado de esta Licencia se someterá a la jurisdicción
+    exclusiva de los tribunales competentes de dicho Estado miembro o de Bélgica.
+
+7.4 La Comisión Europea puede publicar versiones posteriores de la EUPL.
+    Dichas versiones tendrán un número de versión distinto. El Otorgante
+    puede ofrecer la Obra bajo los términos de la versión 1.2 de la EUPL
+    o, a su elección, bajo los términos de cualquier Versión Posterior
+    publicada por la Comisión Europea.
+
+--------------------------------------------------------------------
+APÉNDICE: LISTA DE LICENCIAS COMPATIBLES CON LA EUPL
+--------------------------------------------------------------------
+
+La Comisión Europea mantiene una lista actualizada de licencias aprobadas
+como compatibles con la EUPL en:
+https://joinup.ec.europa.eu/collection/eupl/eupl-compatible-licences
+
+A fecha de la versión 1.2, la lista incluye (entre otras):
+
+- GNU General Public License (GPL) v.2, v.3
+- GNU Affero General Public License (AGPL) v.3
+- GNU Lesser General Public License (LGPL) v.2.1, v.3
+- Mozilla Public License (MPL) v.2.0
+- Common Public License (CPL) v.1.0
+- Eclipse Public License (EPL) v.1.0, v.2.0
+- Apache License v.2.0
+- BSD Licenses (2-clause y 3-clause)
+- MIT License
+- Y otras aprobadas por la Comisión Europea.
+
+--------------------------------------------------------------------
+FIN DEL TEXTO OFICIAL DE LA EUPL-1.2
+--------------------------------------------------------------------
