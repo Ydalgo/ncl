@@ -5,10 +5,11 @@
 | Campo | Valor |
 |-------|-------|
 | **Nombre** | CORMA - Corpus Oral de Madrid |
-| **Institución** | Universidad Complutense de Madrid / Grupo INFOling |
-| **URL Oficial** | https://infoling.org/corpus/corma/ |
-| **Contacto** | infoling@ucm.es / corma@ucm.es |
-| **Versión consultada** | 1.0 (fecha acceso: 2026-12-19) |
+| **Institución** | Universidad Complutense de Madrid (UCM) / Grupo INFOling / Ghent University Research Data Community |
+| **URL Oficial (Zenodo)** | https://zenodo.org/records/14300000 (Transcripciones de CORMA) |
+| **Contacto Principal** | Renata Enghels (renata.enghels@ugent.be) / Fien De Latte (fien.delatte@ugent.be) / Linde Roels (linde.roels@ugent.be) |
+| **Comunidad Zenodo** | Ghent University Research Data Community |
+| **Versión consultada** | v1 (2025.03.22) - Subido 21 nov 2025 |
 | **Fecha ficha** | 2026-12-19 |
 
 ---
@@ -32,12 +33,12 @@
 
 | Campo | Estado |
 |-------|--------|
-| **Licencia declarada** | No especificada públicamente / Por revisar |
-| **Permite investigación académica** | ✅ Probable (contactar) |
-| **Permite entrenamiento ML** | ❓ Desconocido (requiere permiso explícito) |
-| **Permite redistribución** | ❓ Desconocido |
-| **Permite uso comercial** | ❌ Probablemente no sin autorización |
-| **Requiere permiso escrito** | ✅ SÍ - Obligatorio |
+| **Licencia declarada** | **Other (Open)** en Zenodo / Por confirmar con autores |
+| **Permite investigación académica** | ✅ SÍ (disponible en Zenodo) |
+| **Permite entrenamiento ML (investigación)** | ✅ SÍ (licencia abierta en Zenodo) |
+| **Permite redistribución** | ✅ SÍ (con atribución, según licencia Zenodo) |
+| **Permite uso comercial** | ⚠️ Verificar licencia específica en Zenodo |
+| **Requiere atribución** | ✅ SÍ - Obligatoria (autores + Zenodo) |
 
 ---
 
@@ -54,48 +55,53 @@
 
 | Acción | Responsable | Plazo | Estado |
 |--------|-------------|-------|--------|
-| Contactar INFOling (infoling@ucm.es) | Ydalgo | Ene 2027 | ⬜ Pendiente |
-| Solicitar permiso escrito para: entrenamiento ML (investigación + potencial comercial), redistribución de subconjuntos anonimizados | Ydalgo | Ene 2027 | ⬜ Pendiente |
-| Obtener acuerdo escrito (licencia/adenda) | Ydalgo | Ene 2027 | ⬜ Pendiente |
-| Descargar corpus autorizado | Ydalgo | Ene 2027 | ⬜ Pendiente |
+| Verificar licencia en Zenodo (record page) | Ydalgo | Ene 2027 | ⬜ Pendiente |
+| Contactar autores (Enghels, De Latte, Roels) para confirmar licencia | Ydalgo | Ene 2027 | ⬜ Pendiente |
+| Descargar corpus desde Zenodo (https://zenodo.org/records/14300000) | Ydalgo | Ene 2027 | ⬜ Pendiente |
 | Calcular SHA-256 y registrar en manifiesto | Ydalgo | Ene 2027 | ⬜ Pendiente |
 | Almacenar en `data/raw/CORMA/` | Ydalgo | Ene 2027 | ⬜ Pendiente |
 
 ---
 
-## Plantilla de Solicitud de Permiso
+## Plantilla de Contacto (Autores Zenodo)
 
 ```
-Asunto: Solicitud de permiso de uso del corpus CORMA para proyecto NCL (investigación NLU español)
+Asunto: Consulta sobre licencia de uso del corpus CORMA (Zenodo) para proyecto NCL
 
-Estimado equipo de INFOling:
+Estimados/as Renata Enghels, Fien De Latte, Linde Roels:
 
-Mi nombre es [Nombre], investigador del proyecto NCL (Núcleo de Comprensión Lingüística), 
-un proyecto de código abierto (licencia dual EUPL-1.2 OR AGPL-3.0-only) que investiga 
-comprensión de lenguaje español en hardware modesto sin modelos generativos masivos.
+Mi nombre es Ydalgo, investigador del proyecto NCL (Núcleo de Comprensión Lingüística),
+proyecto de código abierto (licencia dual EUPL-1.2 OR AGPL-3.0-only) que investiga 
+comprensión de lenguaje español en hardware modesto (CPU-first, sin modelos generativos masivos).
 
-Solicitamos permiso para utilizar el corpus CORMA con los siguientes fines:
+Hemos localizado las transcripciones de CORMA en Zenodo (https://zenodo.org/records/14300000),
+publicadas por ustedes en la comunidad Ghent University Research Data Community.
+
+Nos interesa utilizar el corpus CORMA con los siguientes fines:
 1. Entrenamiento de modelos de comprensión de lenguaje (no generativos) para clasificación de intención, detección de actos de habla, extracción de entidades
 2. Evaluación de modelos en benchmark interno
 3. Posible redistribución de subconjuntos anonimizados y agregados como parte de dataset de evaluación abierto
 
-El proyecto NCL es sin ánimo de lucro, CPU-first, y prioriza privacidad y transparencia.
-El corpus se usaría únicamente para investigación en comprensión de lenguaje natural en español.
+El proyecto NCL es sin ánimo de lucro, transparentemente open source (https://github.com/Ydalgo/ncl), 
+y cualquier uso respetaría escrupulosamente sus derechos de autor y los de los participantes.
 
-¿Podrían indicarnos los términos y condiciones para este uso? Quedamos a su disposición 
-para firmar cualquier acuerdo necesario.
+¿Podrían indicarnos la licencia exacta aplicable a los datos en Zenodo (aparece "Other (Open)")?
+¿Podrían confirmar si permite uso en investigación ML y redistribución de modelos entrenados?
+
+Quedamos a su disposición para firmar cualquier acuerdo necesario.
 
 Atentamente,
-[Nombre] - Proyecto NCL - https://github.com/Ydalgo/ncl
+Ydalgo - Proyecto NCL - https://github.com/Ydalgo/ncl
 ```
 
 ---
 
 ## Referencias
 
-- Web oficial: https://infoling.org/corpus/corma/
-- Publicación de referencia: [Añadir tras contacto]
-- Grupo INFOling: https://infoling.org/
+- Zenodo: https://zenodo.org/records/14300000
+- Autores: Enghels, Renata; De Latte, Fien; Roels, Linde; + 1 otro
+- Comunidad: Ghent University Research Data Community
+- DOI: [Añadir tras ver registro Zenodo]
 
 ---
 

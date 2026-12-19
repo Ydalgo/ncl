@@ -5,10 +5,11 @@
 | Campo | Valor |
 |-------|-------|
 | **Nombre** | ESLORA - Corpus oral gallego-español |
-| **Institución** | Universidade de Santiago de Compostela (USC) / Grupo LINGUATEC |
+| **Institución** | Universidade de Santiago de Compostela (USC) / Grupo LINGUATEC / Grupo de Gramática del Español |
 | **URL Oficial** | https://eslora.usc.es/ |
-| **Contacto** | eslora@usc.es / linguatec@usc.es |
-| **Versión consultada** | 1.0 (fecha acceso: 2026-12-19) |
+| **URL Descarga** | https://eslora.usc.es/download (formulario) → https://eslora.usc.es/download/corpus (descarga directa corpus textual) |
+| **Contacto** | Formulario web: https://eslora.usc.es/download (asunto: "Solicitud de corpus etiquetado" / "Solicitud de ficheros de audio" / "Información sociolingüística") |
+| **Versión consultada** | 2.5 (fecha acceso: 2026-12-19) |
 | **Fecha ficha** | 2026-12-19 |
 
 ---
@@ -73,7 +74,8 @@
 | Confirmar interpretación CC BY-NC 4.0 con USC | Ydalgo | Ene 2027 | ⬜ Pendiente |
 | Documentar separación de pipelines (investigación vs comercial) | Ydalgo | Ene 2027 | ⬜ Pendiente |
 | Añadir cláusula NC en README y LICENSING.md | Ydalgo | Ene 2027 | ⬜ Pendiente |
-| Descargar corpus (verificar acceso) | Ydalgo | Ene 2027 | ⬜ Pendiente |
+| Descargar corpus textual desde https://eslora.usc.es/download/corpus | Ydalgo | Ene 2027 | ⬜ Pendiente |
+| Solicitar corpus etiquetado/audio via formulario https://eslora.usc.es/download | Ydalgo | Ene 2027 | ⬜ Pendiente |
 | Calcular SHA-256 y registrar en manifiesto | Ydalgo | Ene 2027 | ⬜ Pendiente |
 | Almacenar en `data/raw/ESLORA/` | Ydalgo | Ene 2027 | ⬜ Pendiente |
 

@@ -6,9 +6,9 @@
 |-------|-------|
 | **Nombre** | CORPES XXI - Corpus del Español del Siglo XXI |
 | **Institución** | Real Academia Española (RAE) / Asociación de Academias de la Lengua Española (ASALE) |
-| **URL Oficial** | https://www.rae.es/corpes-xxi |
-| **Contacto** | corpus@rae.es / asale@asale.org |
-| **Versión consultada** | 2023 (fecha acceso: 2026-12-19) |
+| **URL Oficial** | https://www.rae.es/corpes-xxi (página 403 - acceso restringido) / https://www.rae.es/banco-de-datos |
+| **Contacto** | Teléfono: +34 91 420 14 78 / Formulario web: https://www.rae.es/ (sección "Contacte con nosotros") / Email: corpus@rae.es (verificar vigencia) |
+| **Versión consultada** | 2023/2024 (465M+ formas según nota RAE dic 2026) |
 | **Fecha ficha** | 2026-12-19 |
 
 ---
@@ -92,7 +92,7 @@ Asunto: Consulta sobre licencia de uso investigador para CORPES XXI
 
 Estimados/as:
 
-Soy [Nombre], investigador del proyecto NCL (Núcleo de Comprensión Lingüística),
+Soy Ydalgo, investigador del proyecto NCL (Núcleo de Comprensión Lingüística),
 proyecto de código abierto (licencia dual EUPL-1.2 OR AGPL-3.0-only) dedicado a 
 la comprensión de lenguaje español en hardware modesto (CPU-first, sin modelos 
 generativos masivos).
@@ -108,7 +108,15 @@ cualquier uso respetaría escrupulosamente los derechos de la RAE y terceros.
 ¿Existe algún marco de licencia académica/investigación? ¿A quién dirigir la 
 solicitud formal?
 
+Datos de contacto del proyecto: https://github.com/Ydalgo/ncl
+
 Agradecemos su orientación.
+```
+
+**Datos de contacto RAE actualizados:**
+- Teléfono: +34 91 420 14 78
+- Formulario web: https://www.rae.es/ (sección "Contacte con nosotros")
+- Dirección: Felipe IV, 4 - 28014 Madrid
 ```
 
 ---
