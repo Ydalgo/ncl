@@ -47,8 +47,10 @@ from ncl.evaluation import (  # noqa: E402
     append_to_ledger,
     build_record,
     load_ledger,
+    measure_batch_throughput,
     measure_latency,
     measure_python_heap_peak,
+    measure_training,
     sha256_file,
     sha256_json,
 )
@@ -80,11 +82,17 @@ def _semantic_v02_slices(rows: list[dict[str, Any]]) -> dict[str, list[bool]]:
     }
 
 
-def _artifact_size(model: TFIDFBaseline) -> int:
+def _save_load_metrics(model: TFIDFBaseline) -> tuple[int, float]:
+    import time as _time  # noqa: PLC0415
+
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "model.pkl"
         model.save(path)
-        return path.stat().st_size
+        size = path.stat().st_size
+        start = _time.perf_counter()
+        TFIDFBaseline.load(path)
+        load_ms = (_time.perf_counter() - start) * 1000.0
+        return size, round(load_ms, 4)
 
 
 def measure_e001(data_dir: Path) -> list[dict[str, Any]]:
@@ -105,14 +113,17 @@ def measure_e001(data_dir: Path) -> list[dict[str, Any]]:
     for system_id, classifier in (("tfidf_logreg", "logreg"), ("tfidf_svm", "svm")):
         config = BaselineConfig(classifier=classifier, calibrate=True)
         model = TFIDFBaseline(config)
-        model.fit(train_examples, label_key="intent_group")
-        size = _artifact_size(model)
+        _, train_stats = measure_training(lambda m=model: m.fit(train_examples, label_key="intent_group"))
+        size, load_ms = _save_load_metrics(model)
         for split in E001_MEASURED_SPLITS:
             rows = load_split(data_dir, split)
             texts = [r["text"] for r in rows]
             preds = model.predict(texts)
             efficiency = {
+                "training": train_stats,
+                "load_time_ms": load_ms,
                 "latency": measure_latency(model.predict_single, texts),
+                "batch": measure_batch_throughput(model.predict, texts),
                 "python_heap_peak_bytes": measure_python_heap_peak(lambda t=texts: model.predict(t)),
                 "artifact_size_bytes": size,
             }
@@ -262,20 +273,25 @@ def render_history(records: list[dict[str, Any]]) -> str:
             f"## {exp} · `{task}` · `{ds}` / `{split}`",
             "",
             "| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | "
-            "Accuracy [IC95] | Macro-F1 [IC95] | ECE | P99 (ms) |",
-            "|---|---|---|---|---|---|---|---|---|---|",
+            "Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for rec in sorted(recs, key=lambda r: r["timestamp_utc"]):
             m = rec["metrics"]
             cal = rec.get("calibration") or {}
-            lat = (rec.get("efficiency") or {}).get("latency") or {}
+            eff = rec.get("efficiency") or {}
+            lat = eff.get("latency") or {}
+            trn = eff.get("training") or {}
+            mcc = f"{m['mcc']:.4f}" if "mcc" in m else "-"
             ece = f"{cal['ece']:.4f}" if "ece" in cal else "-"
+            aurc = f"{cal['aurc']:.4f}" if "aurc" in cal else "-"
+            train_ms = f"{trn['train_wall_ms']:.1f}" if "train_wall_ms" in trn else "-"
             p99 = f"{lat['p99_ms']:.4f}" if "p99_ms" in lat else "-"
             lines.append(
                 f"| {rec['timestamp_utc'][:19]} | `{rec['system_id']}` | {rec['protocol_version']} | "
                 f"`{rec['dataset']['sha256'][:12]}` | `{rec['code']['code_sha256'][:12]}` | "
                 f"{m['n']} | {_fmt_ci(m['accuracy'], m.get('accuracy_ci95'))} | "
-                f"{_fmt_ci(m['macro_f1'], m.get('macro_f1_ci95'))} | {ece} | {p99} |"
+                f"{_fmt_ci(m['macro_f1'], m.get('macro_f1_ci95'))} | {mcc} | {ece} | {aurc} | {train_ms} | {p99} |"
             )
         lines.append("")
     return "\n".join(lines)

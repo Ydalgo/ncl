@@ -46,12 +46,19 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_support
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    confusion_matrix,
+    f1_score,
+    matthews_corrcoef,
+    precision_recall_fscore_support,
+)
 
 from ncl.bayesian import brier_score_top1, expected_calibration_error, selective_metrics
 
-PROTOCOL_VERSION = "NCL-EVAL-1.0"
-RECORD_SCHEMA_VERSION = 1
+PROTOCOL_VERSION = "NCL-EVAL-1.1"
+RECORD_SCHEMA_VERSION = 2
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 LEDGER_PATH = PROJECT_ROOT / "experiments" / "HISTORIAL_MEDICIONES.jsonl"
 _TRACKED_PACKAGES = ("numpy", "scipy", "scikit-learn")
@@ -229,6 +236,8 @@ def classification_metrics(
         "n": len(gold_s),
         "accuracy": _r(accuracy_score(gold_s, pred_s)) if gold_s else 0.0,
         "accuracy_ci95": bootstrap_ci(gold_s, pred_s, _accuracy, labels, config),
+        "balanced_accuracy": _r(balanced_accuracy_score(gold_s, pred_s)) if gold_s else 0.0,
+        "mcc": _r(matthews_corrcoef(gold_s, pred_s)) if len(set(gold_s)) > 1 else 0.0,
         "macro_f1": _r(f1_score(gold_s, pred_s, labels=labels, average="macro", zero_division=0))
         if gold_s
         else 0.0,
@@ -241,8 +250,28 @@ def classification_metrics(
         )
         if gold_s
         else 0.0,
+        "confusion_matrix": {
+            "labels": labels,
+            "matrix": confusion_matrix(gold_s, pred_s, labels=labels).tolist() if gold_s else [],
+        },
         "per_class": per_class,
     }
+
+
+def area_under_risk_coverage(
+    confidences: Sequence[float],
+    correct: Sequence[bool],
+) -> float:
+    """Área bajo la curva riesgo-cobertura (AURC). Menor es mejor (0.0 ideal)."""
+    n = len(confidences)
+    if n == 0:
+        return 0.0
+    order = np.argsort(-np.asarray(confidences, dtype=float))
+    corr_sorted = np.asarray(correct, dtype=float)[order]
+    cum_errors = np.cumsum(1.0 - corr_sorted)
+    counts = np.arange(1, n + 1, dtype=float)
+    risks = cum_errors / counts
+    return float(np.mean(risks))
 
 
 def calibration_block(
@@ -250,10 +279,11 @@ def calibration_block(
     correct: Sequence[bool],
     config: ProtocolConfig = PROTOCOL,
 ) -> dict[str, Any]:
-    """ECE, Brier y métricas selectivas con umbrales congelados."""
+    """ECE, Brier, AURC y métricas selectivas con umbrales congelados."""
     return {
         "ece": _r(expected_calibration_error(confidences, correct, n_bins=config.ece_bins)),
         "brier_top1": _r(brier_score_top1(confidences, correct)),
+        "aurc": _r(area_under_risk_coverage(confidences, correct)),
         "selective": {
             f"{t:.2f}": {k: _r(v) for k, v in selective_metrics(confidences, correct, t).items()}
             for t in config.selective_thresholds
@@ -326,6 +356,58 @@ def measure_python_heap_peak(fn: Callable[[], Any]) -> int:
     finally:
         tracemalloc.stop()
     return int(peak)
+
+
+def _process_rss_bytes() -> int | None:
+    try:
+        import psutil  # noqa: PLC0415
+
+        return int(psutil.Process().memory_info().rss)
+    except Exception:
+        return None
+
+
+def measure_training(fn: Callable[[], Any]) -> tuple[Any, dict[str, Any]]:
+    """Mide tiempo real, tiempo CPU, pico de heap Python y RSS de un entrenamiento."""
+    rss_before = _process_rss_bytes()
+    tracemalloc.start()
+    wall_start = time.perf_counter()
+    cpu_start = time.process_time()
+    try:
+        result = fn()
+        wall_ms = (time.perf_counter() - wall_start) * 1000.0
+        cpu_ms = (time.process_time() - cpu_start) * 1000.0
+        _, heap_peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    rss_after = _process_rss_bytes()
+    return result, {
+        "train_wall_ms": _r(wall_ms),
+        "train_cpu_ms": _r(cpu_ms),
+        "train_heap_peak_bytes": int(heap_peak),
+        "rss_before_bytes": rss_before,
+        "rss_after_bytes": rss_after,
+    }
+
+
+def measure_batch_throughput(
+    fn: Callable[[Sequence[Any]], Any],
+    inputs: Sequence[Any],
+) -> dict[str, Any]:
+    """Mide throughput por lotes (ejemplos/segundo), separado de latencia lote 1."""
+    if not inputs:
+        return {"batch_size": 0, "batch_wall_ms": 0.0, "throughput_utt_per_sec": 0.0}
+    wall_start = time.perf_counter()
+    cpu_start = time.process_time()
+    fn(inputs)
+    wall_s = time.perf_counter() - wall_start
+    cpu_ms = (time.process_time() - cpu_start) * 1000.0
+    return {
+        "batch_size": len(inputs),
+        "batch_wall_ms": _r(wall_s * 1000.0),
+        "batch_cpu_ms": _r(cpu_ms),
+        "throughput_utt_per_sec": _r(len(inputs) / wall_s) if wall_s > 0 else 0.0,
+    }
 
 
 # --------------------------------------------------------------------------- #
