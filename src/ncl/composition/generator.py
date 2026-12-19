@@ -117,6 +117,67 @@ def generate_all_recipes(  # noqa: PLR0913
     return singles + fused
 
 
+def generate_cascade_recipes(
+    base_names: Sequence[str],
+    *,
+    thresholds: Sequence[float] = (0.50, 0.70, 0.85),
+    min_k: int = 2,
+    max_k: int = 3,
+) -> list[HybridRecipe]:
+    """Genera todas las permutaciones ordenadas de cascadas ``A -> B -> C``."""
+    unique_names = list(dict.fromkeys(base_names))
+    if not unique_names:
+        return []
+    upper = min(max_k, len(unique_names))
+    recipes: list[HybridRecipe] = []
+    for k in range(max(2, min_k), upper + 1):
+        for perm in itertools.permutations(unique_names, k):
+            for thr in thresholds:
+                recipes.append(
+                    HybridRecipe(
+                        encoders=perm,
+                        fusion=f"seq@t{thr:.2f}",
+                        params={"threshold": float(thr)},
+                    )
+                )
+    return recipes
+
+
+def run_cascade(
+    prob_sequence: Sequence[np.ndarray],
+    threshold: float,
+    stage_latencies_ms: Sequence[float] | None = None,
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Ejecuta una cascada secuencial: avanza de etapa solo si ``max(p) < threshold``."""
+    if not prob_sequence:
+        raise ValueError("prob_sequence no puede estar vacía")
+    k = len(prob_sequence)
+    n, n_cls = prob_sequence[0].shape
+    out_probs = np.empty((n, n_cls), dtype=float)
+    exit_stage = np.full(n, k - 1, dtype=int)
+
+    for i in range(n):
+        chosen = k - 1
+        for stage_idx in range(k - 1):
+            if float(prob_sequence[stage_idx][i].max()) >= threshold:
+                chosen = stage_idx
+                break
+        exit_stage[i] = chosen
+        out_probs[i] = prob_sequence[chosen][i]
+
+    exit_rates = [round(float(np.mean(exit_stage == s)), 4) for s in range(k)]
+    stages_run = exit_stage + 1
+    stats: dict[str, Any] = {
+        "threshold": float(threshold),
+        "stage_exit_rates": exit_rates,
+        "mean_stages_executed": round(float(stages_run.mean()), 4),
+    }
+    if stage_latencies_ms is not None:
+        cum_lats = np.cumsum(np.asarray(stage_latencies_ms, dtype=float))
+        stats["expected_latency_ms"] = round(float(np.mean(cum_lats[exit_stage])), 4)
+    return out_probs, stats
+
+
 def compute_hybrid_metrics(
     fused_macro_f1: float,
     constituent_macro_f1s: Sequence[float],

@@ -16,7 +16,9 @@ from ncl.composition import (
     compute_hybrid_metrics,
     discover_negative_patterns,
     generate_all_recipes,
+    generate_cascade_recipes,
     generate_fusion_recipes,
+    run_cascade,
 )
 from ncl.evaluation import build_record
 
@@ -101,3 +103,17 @@ def test_discover_negative_patterns_and_pruning() -> None:
     )
     assert len(unpruned) == 1
     assert pruned == []
+
+
+def test_cascade_permutations_and_routing() -> None:
+    perms = generate_cascade_recipes(["a", "b", "c"], thresholds=(0.7,), min_k=3, max_k=3)
+    assert len(perms) == 6
+
+    p1 = np.array([[0.9, 0.1], [0.55, 0.45]])
+    p2 = np.array([[0.2, 0.8], [0.1, 0.9]])
+    out, stats = run_cascade([p1, p2], threshold=0.7, stage_latencies_ms=[1.0, 5.0])
+    # Fila 0 sale en etapa 0 (0.9 >= 0.7); fila 1 avanza a etapa 1 (0.55 < 0.7)
+    assert np.allclose(out[0], [0.9, 0.1])
+    assert np.allclose(out[1], [0.1, 0.9])
+    assert stats["stage_exit_rates"] == [0.5, 0.5]
+    assert math.isclose(stats["expected_latency_ms"], 3.5)

@@ -34,6 +34,52 @@ hash de dataset. IC al 95 % por bootstrap pareado con semilla fija.
 | 2026-12-19T21:37:40 | `minilm_onnx_int8_logreg` | NCL-EVAL-1.1 | `13cc594517ee` | `888dcb50cb68` | 58 | 0.8621 [0.7759, 0.9483] | 0.7403 [0.5485, 0.8024] | 0.8501 | 0.0960 | 0.0370 | 68.9 | 3.0346 |
 | 2026-12-19T21:37:47 | `minilm_onnx_int8_logreg_ling_plus` | NCL-EVAL-1.1 | `13cc594517ee` | `888dcb50cb68` | 58 | 0.8621 [0.7759, 0.9483] | 0.7403 [0.5485, 0.8024] | 0.8501 | 0.0776 | 0.0153 | 70.3 | 3.1486 |
 
+## CAS · `intent_group` · `semantic_v0.2` / `test`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T22:32:31 | `seq(tfidf+ling26--logreg+ts->minilm_int8--logreg->model2vec--logreg)@t0.50` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8313 [0.7470, 0.9157] | 0.7712 [0.6108, 0.8516] | 0.8158 | 0.0587 | 0.0626 | - | - |
+| 2026-12-19T22:32:34 | `seq(tfidf+ling26--logreg+ts->minilm_int8--logreg->model2vec--logreg)@t0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8313 [0.7470, 0.9036] | 0.7592 [0.5979, 0.8411] | 0.8165 | 0.1053 | 0.0595 | - | - |
+| 2026-12-19T22:32:37 | `seq(tfidf+ling26--logreg+ts->minilm_int8--logreg->model2vec--logreg)@t0.85` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8916 [0.8193, 0.9518] | 0.8422 [0.6948, 0.9085] | 0.8816 | 0.0699 | 0.0359 | - | - |
+| 2026-12-19T22:32:40 | `seq(tfidf+ling26--logreg+ts->model2vec--logreg->minilm_int8--logreg)@t0.50` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8193 [0.7349, 0.9036] | 0.7569 [0.5920, 0.8396] | 0.8030 | 0.0480 | 0.0667 | - | - |
+| 2026-12-19T22:32:43 | `seq(tfidf+ling26--logreg+ts->model2vec--logreg->minilm_int8--logreg)@t0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.7952 [0.6988, 0.8795] | 0.7077 [0.5520, 0.7964] | 0.7774 | 0.0748 | 0.0634 | - | - |
+| 2026-12-19T22:32:47 | `seq(tfidf+ling26--logreg+ts->model2vec--logreg->minilm_int8--logreg)@t0.85` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8193 [0.7349, 0.9036] | 0.7433 [0.5972, 0.8285] | 0.8048 | 0.0854 | 0.0387 | - | - |
+| 2026-12-19T22:32:50 | `seq(minilm_int8--logreg->tfidf+ling26--logreg+ts->model2vec--logreg)@t0.50` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.7952 [0.7108, 0.8795] | 0.7213 [0.5869, 0.7998] | 0.7786 | 0.0984 | 0.0557 | - | - |
+| 2026-12-19T22:32:53 | `seq(minilm_int8--logreg->tfidf+ling26--logreg+ts->model2vec--logreg)@t0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8313 [0.7470, 0.9036] | 0.7653 [0.6052, 0.8435] | 0.8159 | 0.1052 | 0.0575 | - | - |
+| 2026-12-19T22:32:56 | `seq(minilm_int8--logreg->tfidf+ling26--logreg+ts->model2vec--logreg)@t0.85` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8916 [0.8193, 0.9518] | 0.8331 [0.6944, 0.9025] | 0.8819 | 0.0696 | 0.0367 | - | - |
+| 2026-12-19T22:32:59 | `seq(minilm_int8--logreg->model2vec--logreg->tfidf+ling26--logreg+ts)@t0.50` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.7952 [0.7108, 0.8795] | 0.7177 [0.5818, 0.7936] | 0.7785 | 0.0979 | 0.0552 | - | - |
+| 2026-12-19T22:33:02 | `seq(minilm_int8--logreg->model2vec--logreg->tfidf+ling26--logreg+ts)@t0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8313 [0.7470, 0.9036] | 0.7755 [0.6193, 0.8526] | 0.8159 | 0.0833 | 0.0529 | - | - |
+| 2026-12-19T22:33:04 | `seq(minilm_int8--logreg->model2vec--logreg->tfidf+ling26--logreg+ts)@t0.85` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8313 [0.7470, 0.9036] | 0.7593 [0.6116, 0.8352] | 0.8158 | 0.0902 | 0.0472 | - | - |
+| 2026-12-19T22:33:07 | `seq(model2vec--logreg->tfidf+ling26--logreg+ts->minilm_int8--logreg)@t0.50` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8675 [0.7952, 0.9277] | 0.7864 [0.6341, 0.8612] | 0.8558 | 0.0244 | 0.0487 | - | - |
+| 2026-12-19T22:33:10 | `seq(model2vec--logreg->tfidf+ling26--logreg+ts->minilm_int8--logreg)@t0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8434 [0.7590, 0.9157] | 0.7752 [0.6231, 0.8527] | 0.8301 | 0.0347 | 0.0470 | - | - |
+| 2026-12-19T22:33:13 | `seq(model2vec--logreg->tfidf+ling26--logreg+ts->minilm_int8--logreg)@t0.85` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8193 [0.7349, 0.9036] | 0.7390 [0.5985, 0.8267] | 0.8054 | 0.0783 | 0.0425 | - | - |
+| 2026-12-19T22:33:15 | `seq(model2vec--logreg->minilm_int8--logreg->tfidf+ling26--logreg+ts)@t0.50` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8795 [0.8072, 0.9398] | 0.8098 [0.6575, 0.8931] | 0.8689 | 0.0421 | 0.0316 | - | - |
+| 2026-12-19T22:33:18 | `seq(model2vec--logreg->minilm_int8--logreg->tfidf+ling26--logreg+ts)@t0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8675 [0.7831, 0.9277] | 0.8052 [0.6470, 0.8834] | 0.8557 | 0.0447 | 0.0455 | - | - |
+| 2026-12-19T22:33:21 | `seq(model2vec--logreg->minilm_int8--logreg->tfidf+ling26--logreg+ts)@t0.85` | NCL-EVAL-1.1 | `db84f47cf66b` | `0d9367cc6669` | 83 | 0.8434 [0.7590, 0.9157] | 0.7677 [0.6155, 0.8435] | 0.8291 | 0.0741 | 0.0434 | - | - |
+
+## CAS · `intent_group` · `semantic_v0.2` / `transfer`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T22:32:32 | `seq(tfidf+ling26--logreg+ts->minilm_int8--logreg->model2vec--logreg)@t0.50` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6706 [0.4696, 0.7246] | 0.8438 | 0.0824 | 0.0185 | - | - |
+| 2026-12-19T22:32:36 | `seq(tfidf+ling26--logreg+ts->minilm_int8--logreg->model2vec--logreg)@t0.70` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6897 [0.4684, 0.7352] | 0.8438 | 0.0590 | 0.0266 | - | - |
+| 2026-12-19T22:32:39 | `seq(tfidf+ling26--logreg+ts->minilm_int8--logreg->model2vec--logreg)@t0.85` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6801 [0.4661, 0.7288] | 0.8437 | 0.0762 | 0.0233 | - | - |
+| 2026-12-19T22:32:42 | `seq(tfidf+ling26--logreg+ts->model2vec--logreg->minilm_int8--logreg)@t0.50` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6944 [0.4725, 0.7357] | 0.8429 | 0.0802 | 0.0185 | - | - |
+| 2026-12-19T22:32:45 | `seq(tfidf+ling26--logreg+ts->model2vec--logreg->minilm_int8--logreg)@t0.70` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.7041 [0.4857, 0.7435] | 0.8424 | 0.0575 | 0.0516 | - | - |
+| 2026-12-19T22:32:48 | `seq(tfidf+ling26--logreg+ts->model2vec--logreg->minilm_int8--logreg)@t0.85` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8776 [0.7755, 0.9592] | 0.7786 [0.5238, 0.8095] | 0.8660 | 0.0778 | 0.0451 | - | - |
+| 2026-12-19T22:32:52 | `seq(minilm_int8--logreg->tfidf+ling26--logreg+ts->model2vec--logreg)@t0.50` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6706 [0.4696, 0.7246] | 0.8438 | 0.0700 | 0.0263 | - | - |
+| 2026-12-19T22:32:55 | `seq(minilm_int8--logreg->tfidf+ling26--logreg+ts->model2vec--logreg)@t0.70` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6897 [0.4684, 0.7352] | 0.8438 | 0.0575 | 0.0207 | - | - |
+| 2026-12-19T22:32:57 | `seq(minilm_int8--logreg->tfidf+ling26--logreg+ts->model2vec--logreg)@t0.85` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6801 [0.4661, 0.7288] | 0.8437 | 0.0669 | 0.0220 | - | - |
+| 2026-12-19T22:33:00 | `seq(minilm_int8--logreg->model2vec--logreg->tfidf+ling26--logreg+ts)@t0.50` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8980 [0.8163, 0.9796] | 0.7681 [0.5253, 0.8048] | 0.8880 | 0.0853 | 0.0236 | - | - |
+| 2026-12-19T22:33:03 | `seq(minilm_int8--logreg->model2vec--logreg->tfidf+ling26--logreg+ts)@t0.70` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8980 [0.8163, 0.9796] | 0.7723 [0.5302, 0.8071] | 0.8875 | 0.0479 | 0.0176 | - | - |
+| 2026-12-19T22:33:06 | `seq(minilm_int8--logreg->model2vec--logreg->tfidf+ling26--logreg+ts)@t0.85` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8776 [0.7755, 0.9592] | 0.7319 [0.5065, 0.7621] | 0.8660 | 0.0449 | 0.0196 | - | - |
+| 2026-12-19T22:33:09 | `seq(model2vec--logreg->tfidf+ling26--logreg+ts->minilm_int8--logreg)@t0.50` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6903 [0.4778, 0.7333] | 0.8427 | 0.0614 | 0.0398 | - | - |
+| 2026-12-19T22:33:11 | `seq(model2vec--logreg->tfidf+ling26--logreg+ts->minilm_int8--logreg)@t0.70` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8571 [0.7551, 0.9388] | 0.6945 [0.4856, 0.7357] | 0.8423 | 0.0577 | 0.0388 | - | - |
+| 2026-12-19T22:33:14 | `seq(model2vec--logreg->tfidf+ling26--logreg+ts->minilm_int8--logreg)@t0.85` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8776 [0.7755, 0.9592] | 0.7786 [0.5238, 0.8095] | 0.8660 | 0.0718 | 0.0389 | - | - |
+| 2026-12-19T22:33:17 | `seq(model2vec--logreg->minilm_int8--logreg->tfidf+ling26--logreg+ts)@t0.50` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8980 [0.8163, 0.9796] | 0.7736 [0.5336, 0.8072] | 0.8874 | 0.0709 | 0.0385 | - | - |
+| 2026-12-19T22:33:20 | `seq(model2vec--logreg->minilm_int8--logreg->tfidf+ling26--logreg+ts)@t0.70` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8980 [0.8163, 0.9796] | 0.7778 [0.5370, 0.8095] | 0.8873 | 0.0508 | 0.0368 | - | - |
+| 2026-12-19T22:33:22 | `seq(model2vec--logreg->minilm_int8--logreg->tfidf+ling26--logreg+ts)@t0.85` | NCL-EVAL-1.1 | `69de52031acd` | `0d9367cc6669` | 49 | 0.8776 [0.7755, 0.9592] | 0.7374 [0.5119, 0.7663] | 0.8658 | 0.0436 | 0.0395 | - | - |
+
 ## E001 · `intent_group` · `semantic_v0.2` / `test`
 
 | Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
