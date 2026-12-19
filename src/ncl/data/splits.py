@@ -142,6 +142,42 @@ def verify_no_leakage(splits: Dict[str, DataSplit]) -> Dict[str, Any]:
     }
 
 
+def composite_group_key(example: UtteranceExample) -> str:
+    """Clave compuesta anti-fuga: (adversarial_family, conversation_id, source)."""
+    meta = example.metadata if isinstance(example.metadata, dict) else {}
+    family = str(meta.get("adversarial_family", ""))
+    conv_id = str(meta.get("conversation_id", ""))
+    source = str(meta.get("source", ""))
+    if not (family or conv_id):
+        norm = " ".join(example.text.lower().strip().split())
+        return f"text:{norm}"
+    return f"fam={family}|conv={conv_id}|src={source}"
+
+
+def verify_no_group_leakage(splits: Dict[str, DataSplit]) -> Dict[str, Any]:
+    """Verifica que ninguna clave compuesta (familia/conversación/fuente) cruce splits."""
+    group_to_split: Dict[str, str] = {}
+    collisions: List[Dict[str, str]] = []
+
+    for name, split in splits.items():
+        for ex in split.examples:
+            key = composite_group_key(ex)
+            if key in group_to_split and group_to_split[key] != name:
+                collisions.append({
+                    "group": key,
+                    "split_a": group_to_split[key],
+                    "split_b": name,
+                })
+            else:
+                group_to_split[key] = name
+
+    return {
+        "total_groups": len(group_to_split),
+        "collisions": collisions,
+        "clean": len(collisions) == 0,
+    }
+
+
 def save_splits(splits: Dict[str, DataSplit], output_dir: Path):
     """Guarda todas las particiones en directorio."""
     output_dir.mkdir(parents=True, exist_ok=True)

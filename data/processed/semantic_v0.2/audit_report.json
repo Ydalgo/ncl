@@ -1,0 +1,38 @@
+{
+  "clean": true,
+  "total_examples": 560,
+  "splits": {
+    "train": 325,
+    "val": 58,
+    "test": 83,
+    "transfer": 49,
+    "blind": 45
+  },
+  "label_key": "intent_group",
+  "num_classes": 14,
+  "class_counts": {
+    "aceptar": 17,
+    "autorizar": 72,
+    "corregir": 17,
+    "delegar": 15,
+    "evaluar": 26,
+    "expresar_deseo": 48,
+    "informar": 34,
+    "ordenar": 50,
+    "posponer": 17,
+    "preguntar": 78,
+    "prohibir": 75,
+    "rechazar": 15,
+    "solicitar": 48,
+    "sugerir": 48
+  },
+  "imbalance_ratio_max_min": 5.2,
+  "exact_leak_count": 0,
+  "normalized_leak_count": 0,
+  "group_leak_count": 0,
+  "conflicting_label_count": 0,
+  "exact_leaks": [],
+  "normalized_leaks": [],
+  "group_leaks": [],
+  "conflicting_labels": []
+}
