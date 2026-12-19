@@ -15,8 +15,10 @@ import numpy as np
 import pytest
 
 from ncl.bayesian import (
+    apply_temperature_scaling,
     brier_score_top1,
     expected_calibration_error,
+    fit_temperature_scaling,
     risk_coverage_curve,
     selective_metrics,
     should_abstain,
@@ -143,3 +145,15 @@ def test_cli_analyze_uses_real_rules_not_stub() -> None:
     assert "stub" not in payload["components_used"]
     assert "rules_es_v0.1" in payload["components_used"]
     assert payload["utterance"]["polarity"] == "positive"
+
+
+def test_temperature_scaling_preserves_argmax_and_normalizes() -> None:
+    probs = np.array([[0.7, 0.2, 0.1], [0.15, 0.6, 0.25], [0.8, 0.1, 0.1]])
+    gold = [0, 1, 0]
+
+    temp = fit_temperature_scaling(probs, gold)
+    calibrated = apply_temperature_scaling(probs, temp)
+
+    assert temp > 0.0
+    assert np.allclose(calibrated.sum(axis=1), 1.0)
+    assert np.array_equal(calibrated.argmax(axis=1), probs.argmax(axis=1))

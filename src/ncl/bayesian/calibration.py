@@ -123,3 +123,41 @@ def risk_coverage_curve(
 ) -> list[dict[str, float]]:
     """Calcula la curva riesgo-cobertura para una lista de umbrales."""
     return [selective_metrics(confidences, correct, threshold=t) for t in thresholds]
+
+
+def apply_temperature_scaling(
+    probs: np.ndarray,
+    temperature: float,
+    eps: float = 1e-12,
+) -> np.ndarray:
+    """Aplica temperature scaling a una matriz de probabilidades ``(n, C)``."""
+    if temperature <= 0:
+        raise ValueError("temperature debe ser > 0")
+    clipped = np.clip(np.asarray(probs, dtype=float), eps, 1.0)
+    scaled_logits = np.log(clipped) / float(temperature)
+    shifted = scaled_logits - scaled_logits.max(axis=1, keepdims=True)
+    exp_scores = np.exp(shifted)
+    return exp_scores / exp_scores.sum(axis=1, keepdims=True)
+
+
+def fit_temperature_scaling(
+    probs: np.ndarray,
+    gold_indices: Sequence[int],
+    bounds: tuple[float, float] = (0.05, 10.0),
+    eps: float = 1e-12,
+) -> float:
+    """Ajusta ``T > 0`` minimizando NLL sobre un conjunto de validación independiente."""
+    from scipy.optimize import minimize_scalar  # noqa: PLC0415
+
+    y = np.asarray(gold_indices, dtype=int)
+    p = np.asarray(probs, dtype=float)
+    if len(y) == 0 or p.shape[0] != len(y):
+        raise ValueError("probs y gold_indices deben tener igual longitud no vacía")
+
+    def nll(temp: float) -> float:
+        scaled = apply_temperature_scaling(p, temp, eps=eps)
+        chosen = np.clip(scaled[np.arange(len(y)), y], eps, 1.0)
+        return float(-np.mean(np.log(chosen)))
+
+    res = minimize_scalar(nll, bounds=bounds, method="bounded")
+    return float(res.x)

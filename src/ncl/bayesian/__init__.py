@@ -6,16 +6,20 @@ Probabilidad, calibración e incertidumbre Bayesiana para NCL.
 """
 
 from .calibration import (
+    apply_temperature_scaling,
     brier_score_top1,
     expected_calibration_error,
+    fit_temperature_scaling,
     risk_coverage_curve,
     selective_metrics,
     should_abstain,
 )
 
 __all__ = [
+    "apply_temperature_scaling",
     "brier_score_top1",
     "expected_calibration_error",
+    "fit_temperature_scaling",
     "risk_coverage_curve",
     "selective_metrics",
     "should_abstain",
