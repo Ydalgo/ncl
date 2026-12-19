@@ -158,6 +158,7 @@ evaluate_by_phenomenon(predictions, references, phenomena=["negation", "conditio
 - ❌ Añadir dependencias sin justificar en PR
 - ❌ **Subir datasets a Git (REGLA ESTRICTA, sin excepciones):** prohibido versionar `data/raw/`, `data/processed/**/*.jsonl`, `all.jsonl`, `train/val/test/transfer/blind` o corpus de terceros. En Git solo van las **plantillas y scripts reproducibles** para regenerar esos JSONL (`scripts/`), manifiestos SHA-256 (`data/manifests/`) y resúmenes agregados sin textos (`manifest.json`, `audit_report.json`, `*_summary.json`). Verificado automáticamente por `tests/unit/test_no_datasets_in_git.py`.
 - ❌ **Saltarse el protocolo de medición congelado (`NCL-EVAL-1.1`):** toda medición oficial debe pasar por `ncl.evaluation` / `scripts/run_measurements.py` y registrarse en `experiments/HISTORIAL_MEDICIONES.jsonl`. Prohibido modificar parámetros de `ProtocolConfig` sin nueva versión y ADR (ver `docs/DECISIONES/ADR-002-protocolo-medicion-v1-1.md`).
+- ❌ **Hibridar una capa sin medirla sola primero (efecto retroactivo):** toda capa/pieza/gate nuevo debe evaluarse primero de forma aislada como base puro en `NCL-EVAL-1.1` y SQLite (`datos/resultados_hibridos.db`) antes de pasar al generador combinatorio.
 - ❌ Subir modelos grandes a git (`models/`, `*.bin`, `*.pt`, `*.onnx`, etc. en .gitignore)
 - ❌ Desactivar `mypy --strict` o `ruff` sin razón documentada
 - ❌ Mezclar licencias incompatibles (ver `REUSE.toml`)

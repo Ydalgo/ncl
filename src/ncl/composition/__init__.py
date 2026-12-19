@@ -17,6 +17,12 @@ from .generator import (
     run_cascade,
 )
 from .registry import ComponentRegistry, HybridRecipe, canonical_hybrid_name, recipe_hash
+from .topologies import (
+    apply_deontic_constraint_gate,
+    run_consensus_arbiter,
+    run_policy_cascade,
+    run_residual_cascade,
+)
 
 __all__ = [
     "ComponentRegistry",
@@ -35,4 +41,8 @@ __all__ = [
     "log_opinion_pool",
     "recipe_hash",
     "run_cascade",
+    "run_consensus_arbiter",
+    "run_policy_cascade",
+    "run_residual_cascade",
+    "apply_deontic_constraint_gate",
 ]
