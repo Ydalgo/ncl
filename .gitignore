@@ -47,10 +47,14 @@ pytest_cache/
 # Project specific
 data/raw/
 data/processed/*
-# El dataset semántico propio v0.2 (pequeño y determinista) sí se versiona, excepto blind
+# POLITICA ESTRICTA: ningun dataset (.jsonl / textos / splits / blind) se sube a Git.
+# Solo se versionan metadatos trazables (manifest.json, audit_report.json) y data/manifests/.
 !data/processed/semantic_v0.2/
+data/processed/semantic_v0.2/*
+!data/processed/semantic_v0.2/manifest.json
+!data/processed/semantic_v0.2/audit_report.json
+data/processed/**/*.jsonl
 data/processed/*/blind/
-data/processed/semantic_v0.2/blind/
 # Los manifiestos SHA-256 de data/manifests/ SÍ se versionan (trazabilidad)
 /models/
 experiments/*/checkpoints/
