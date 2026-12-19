@@ -33,7 +33,11 @@
 - [x] Textos de licencias de terceros en `LICENSES/` (CC BY 3.0/4.0, CC BY-SA 3.0/4.0, CC BY-NC-4.0, CC BY-NC-SA-4.0, CC BY 2.0 FR)
 - [x] Descarga de 8 recursos abiertos en `data/raw/` (Wikipedia: muestra multistream lote 1) + manifiestos SHA-256 en `data/manifests/` (`INDEX.json`, 8 recursos / 27 archivos)
 - [x] E001 v0.2: TF-IDF + LogReg/SVM + reglas sobre dataset v0.2 (`experiments/E001_baselines_v02/README.md`) con métricas de calibración (ECE, Brier, cobertura selectiva)
-- [x] 44 tests automatizados (`tests/unit/` y `tests/adversarial/`) para dataset v0.2, E001 v0.2, manifiestos, núcleo, calibración, CLI y reglas en español
+- [x] Protocolo congelado `NCL-EVAL-1.1` (`ADR-002`) + historial append-only (`experiments/HISTORIAL_MEDICIONES.jsonl`) con coste de entrenamiento, carga, MCC, AURC y bootstrap IC 95%
+- [x] Ablación `A0+` (H1) + *Temperature Scaling* en `val`: `test` Accuracy **0.8072**, Macro-F1 **0.7247**, MCC **0.7899**, ECE **0.0572**
+- [x] `E002` (alcance de negación + auditoría real en Tatoeba ES), `E003` (CoNLL-U `AnCora UD` con `obl:arg`/`obl:agent`: 329 destinatarios en 62 ms) y `E004` (estado conversacional multiturno 4/4, P50 0.011 ms)
+- [x] Blindaje anti-datasets en Git (`AGENTS.md`, `.gitignore`, `test_no_datasets_in_git.py`; historial purgado de `.jsonl` y `blind`)
+- [x] 90 tests automatizados (`tests/unit/` y `tests/adversarial/`, 0 warnings)
 
 ### Hitos Fase 0 (Dataset Strategy)
 
