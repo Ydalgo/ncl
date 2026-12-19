@@ -16,6 +16,7 @@ from .generator import (
     generate_single_recipes,
     run_cascade,
 )
+from .models_extra import CosinePrototypeClassifier, borda_rank_pool
 from .registry import ComponentRegistry, HybridRecipe, canonical_hybrid_name, recipe_hash
 from .topologies import (
     apply_deontic_constraint_gate,
@@ -45,4 +46,6 @@ __all__ = [
     "run_policy_cascade",
     "run_residual_cascade",
     "apply_deontic_constraint_gate",
+    "borda_rank_pool",
+    "CosinePrototypeClassifier",
 ]
