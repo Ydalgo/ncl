@@ -5,6 +5,7 @@
 Lingüística, alcance, pragmática y rasgos estructurados para español (NCL Micro).
 """
 
+from .deontic import DeonticFormula, DeonticOperator, evaluate_deontic
 from .features import (
     LINGUISTIC_FEATURE_NAMES,
     extract_linguistic_features,
@@ -25,6 +26,9 @@ from .ud_conllu import (
 )
 
 __all__ = [
+    "DeonticFormula",
+    "DeonticOperator",
+    "evaluate_deontic",
     "LINGUISTIC_FEATURE_NAMES",
     "extract_linguistic_features",
     "extract_linguistic_matrix",

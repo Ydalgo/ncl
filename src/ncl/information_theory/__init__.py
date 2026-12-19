@@ -16,6 +16,7 @@ from .entropy import (
     information_bottleneck_objective,
     semantic_distortion,
 )
+from .selection import mutual_information_weights, predictive_entropy, top2_margin
 
 __all__ = [
     "shannon_entropy",
@@ -27,4 +28,7 @@ __all__ = [
     "mdl_score",
     "information_bottleneck_objective",
     "semantic_distortion",
+    "mutual_information_weights",
+    "predictive_entropy",
+    "top2_margin",
 ]

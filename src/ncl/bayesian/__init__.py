@@ -14,6 +14,11 @@ from .calibration import (
     selective_metrics,
     should_abstain,
 )
+from .conformal import (
+    conformal_prediction_sets,
+    evaluate_conformal,
+    fit_conformal_threshold,
+)
 
 __all__ = [
     "apply_temperature_scaling",
@@ -23,4 +28,7 @@ __all__ = [
     "risk_coverage_curve",
     "selective_metrics",
     "should_abstain",
+    "conformal_prediction_sets",
+    "evaluate_conformal",
+    "fit_conformal_threshold",
 ]

@@ -105,3 +105,21 @@ hash de dataset. IC al 95 % por bootstrap pareado con semilla fija.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-19T20:59:49 | `symbolic_dialogue_v0.1` | NCL-EVAL-1.0 | `3f685288550f` | `a74cc20e9501` | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 [1.0000, 1.0000] | - | - | - | - | 0.0186 |
 | 2026-12-19T21:10:56 | `symbolic_dialogue_v0.1` | NCL-EVAL-1.1 | `3f685288550f` | `922b6692a3f2` | 4 | 1.0000 [1.0000, 1.0000] | 1.0000 [1.0000, 1.0000] | 0.0000 | - | - | - | 0.0667 |
+
+## FRK · `intent_group` · `semantic_v0.2` / `test`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T21:52:10 | `minilm_int8|abtt1--logreg` | NCL-EVAL-1.1 | `db84f47cf66b` | `9af7cfd3e28a` | 83 | 0.6867 [0.5904, 0.7831] | 0.6142 [0.4666, 0.6987] | 0.6635 | 0.0913 | 0.1123 | - | - |
+| 2026-12-19T21:52:13 | `minilm_int8|whiten--logreg` | NCL-EVAL-1.1 | `db84f47cf66b` | `9af7cfd3e28a` | 83 | 0.7470 [0.6506, 0.8434] | 0.6067 [0.4848, 0.6810] | 0.7248 | 0.1281 | 0.0620 | - | - |
+| 2026-12-19T21:52:16 | `fuse(tfidf+ling26--logreg+ts,minilm_int8--logreg)+logpool+cp0.10` | NCL-EVAL-1.1 | `db84f47cf66b` | `9af7cfd3e28a` | 83 | 0.8193 [0.7349, 0.9036] | 0.7514 [0.5969, 0.8322] | 0.8047 | 0.0580 | 0.0418 | - | - |
+| 2026-12-19T21:52:19 | `fuse(tfidf+ling26--logreg+ts,minilm_int8--logreg)+linpool+cp0.10` | NCL-EVAL-1.1 | `db84f47cf66b` | `9af7cfd3e28a` | 83 | 0.8313 [0.7470, 0.9157] | 0.7661 [0.6044, 0.8468] | 0.8163 | 0.0941 | 0.0379 | - | - |
+
+## FRK · `intent_group` · `semantic_v0.2` / `transfer`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T21:52:11 | `minilm_int8|abtt1--logreg` | NCL-EVAL-1.1 | `69de52031acd` | `9af7cfd3e28a` | 49 | 0.7755 [0.6531, 0.8776] | 0.6284 [0.4108, 0.6828] | 0.7526 | 0.1068 | 0.0518 | - | - |
+| 2026-12-19T21:52:14 | `minilm_int8|whiten--logreg` | NCL-EVAL-1.1 | `69de52031acd` | `9af7cfd3e28a` | 49 | 0.8163 [0.7143, 0.9184] | 0.5689 [0.4063, 0.6088] | 0.8016 | 0.1591 | 0.0321 | - | - |
+| 2026-12-19T21:52:17 | `fuse(tfidf+ling26--logreg+ts,minilm_int8--logreg)+logpool+cp0.10` | NCL-EVAL-1.1 | `69de52031acd` | `9af7cfd3e28a` | 49 | 0.8571 [0.7551, 0.9388] | 0.6939 [0.4731, 0.7349] | 0.8435 | 0.0699 | 0.0182 | - | - |
+| 2026-12-19T21:52:20 | `fuse(tfidf+ling26--logreg+ts,minilm_int8--logreg)+linpool+cp0.10` | NCL-EVAL-1.1 | `69de52031acd` | `9af7cfd3e28a` | 49 | 0.8776 [0.7755, 0.9592] | 0.7415 [0.4975, 0.7810] | 0.8666 | 0.1088 | 0.0142 | - | - |

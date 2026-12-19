@@ -19,6 +19,7 @@ from .embeddings import (
     anisotropy_direction,
     whiten_embeddings,
 )
+from .geometry import AllButTheTop, MahalanobisOOD, Whitener
 
 __all__ = [
     "EmbeddingModel",
@@ -33,4 +34,7 @@ __all__ = [
     "isotropy_score",
     "anisotropy_direction",
     "whiten_embeddings",
+    "AllButTheTop",
+    "MahalanobisOOD",
+    "Whitener",
 ]
