@@ -190,16 +190,24 @@ def extract_action_frames_ud(result: LinguisticResult) -> list[SemanticAction]:
 
         for child_idx in children.get(idx, ()):
             child = tokens[child_idx]
-            dep = child.dep.split(":")[0]
-            if dep == "nsubj" and actor is None:
+            dep = child.dep
+            base_dep = dep.split(":")[0]
+            if dep in ("nsubj", "obl:agent") and actor is None:
                 actor = " ".join(tokens[i].text for i in _subtree_indices(child_idx, children))
-            elif dep == "obj" and obj is None:
+            elif base_dep == "obj" and obj is None:
                 obj = " ".join(tokens[i].text for i in _subtree_indices(child_idx, children))
-            elif dep == "iobj" and recipient is None:
+            elif dep in ("iobj", "obl:arg") and recipient is None:
                 recipient = " ".join(tokens[i].text for i in _subtree_indices(child_idx, children))
-            elif child.dep == "obl:tmod" and temporal is None:
+            elif dep == "obl" and recipient is None:
+                sub_idxs = _subtree_indices(child_idx, children)
+                if any(
+                    tokens[i].dep == "case" and tokens[i].lemma.lower() in ("a", "para")
+                    for i in sub_idxs
+                ):
+                    recipient = " ".join(tokens[i].text for i in sub_idxs)
+            elif dep == "obl:tmod" and temporal is None:
                 temporal = " ".join(tokens[i].text for i in _subtree_indices(child_idx, children))
-            elif child.lemma.lower() in _NEGATION_LEMMAS and dep == "advmod":
+            elif child.lemma.lower() in _NEGATION_LEMMAS and base_dep == "advmod":
                 status = DialogueItemStatus.REJECTED
 
         if actor is not None or obj is not None or recipient is not None:

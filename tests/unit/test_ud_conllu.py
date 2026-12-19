@@ -54,3 +54,29 @@ def test_parse_conllu_negation_scope_and_action_frame(tmp_path: Path) -> None:
     assert act.object == "el informe"
     assert act.recipient == "a Juan"
     assert act.status == DialogueItemStatus.REJECTED
+
+
+def test_ancora_style_obl_arg_and_obl_agent_roles(tmp_path: Path) -> None:
+    conllu = tmp_path / "ancora_style.conllu"
+    conllu.write_text(
+        "\n".join(
+            [
+                "# text = Fue enviado por María a Juan.",
+                "1\tFue\tser\tAUX\t_\t_\t2\taux:pass\t_\t_",
+                "2\tenviado\tenviar\tVERB\t_\t_\t0\troot\t_\t_",
+                "3\tpor\tpor\tADP\t_\t_\t4\tcase\t_\t_",
+                "4\tMaría\tMaría\tPROPN\t_\t_\t2\tobl:agent\t_\t_",
+                "5\ta\ta\tADP\t_\t_\t6\tcase\t_\t_",
+                "6\tJuan\tJuan\tPROPN\t_\t_\t2\tobl:arg\t_\t_",
+                "7\t.\t.\tPUNCT\t_\t_\t2\tpunct\t_\t_",
+                "",
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    results = list(parse_conllu_sentences(conllu))
+    actions = extract_action_frames_ud(results[0])
+    assert len(actions) == 1
+    assert actions[0].actor == "por María"
+    assert actions[0].recipient == "a Juan"

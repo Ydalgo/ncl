@@ -5,8 +5,8 @@
   "source_sha256": "83033c89b18594a8c7d1571a0f259721714fd989974ca51bd9776bc69faba40c",
   "sentences_processed": 500,
   "tokens_processed": 16279,
-  "elapsed_ms": 66.81,
-  "sentences_per_sec": 7484.2,
+  "elapsed_ms": 61.99,
+  "sentences_per_sec": 8066.1,
   "negation": {
     "sentences_with_negation": 117,
     "total_scopes": 156,
@@ -19,10 +19,10 @@
     }
   },
   "actions": {
-    "total_frames": 1118,
-    "with_actor_nsubj": 716,
+    "total_frames": 1211,
+    "with_actor_nsubj": 712,
     "with_object_obj": 723,
-    "with_recipient_iobj": 0,
-    "negated_frames": 85
+    "with_recipient_iobj": 329,
+    "negated_frames": 92
   }
 }
