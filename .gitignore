@@ -47,8 +47,10 @@ pytest_cache/
 # Project specific
 data/raw/
 data/processed/*
-# El dataset semántico propio v0.2 (pequeño y determinista) sí se versiona
+# El dataset semántico propio v0.2 (pequeño y determinista) sí se versiona, excepto blind
 !data/processed/semantic_v0.2/
+data/processed/*/blind/
+data/processed/semantic_v0.2/blind/
 # Los manifiestos SHA-256 de data/manifests/ SÍ se versionan (trazabilidad)
 /models/
 experiments/*/checkpoints/
