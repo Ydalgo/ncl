@@ -16,9 +16,9 @@
 
 ---
 
-## Fase 0: Definición y Protocolo (Dic 2026) ✅ EN PROGRESO
+## Fase 0: Definición y Protocolo (Dic 2026 - Ene 2027) ✅ EN PROGRESO
 
-### Entregables
+### Entregables Completados
 - [x] Documento fundacional `NUCLEO_COMPRENSION_LINGUISTICA.md` v0.1
 - [x] Esquema de salida versionado (`NCLOutput`, `NCLInput`)
 - [x] Ontología inicial actos/intenciones/entidades
@@ -26,11 +26,38 @@
 - [x] Política de licencias y procedencia (dual EUPL-1.2 OR AGPL-3.0-only)
 - [x] Hardware de referencia y protocolo benchmark CPU
 - [x] Repositorio GitHub con CI/CD, licencias, DCO, REUSE
+- [x] Experimento E001: Baselines A0/A1 + reglas lingüísticas
 
-### Próximos
-- [ ] Dataset de desarrollo curado (1000+ utterances, fenómenos críticos)
-- [ ] Particiones train/val/test/transfer/blind sin fuga
-- [ ] Métricas base por fenómeno (negación, condición, modalidad, referencias)
+### Entregables Pendientes (Fase 0 - Dataset Strategy)
+
+#### 0.1 Inventario y Trazabilidad Jurídica (Ene 2027)
+- [ ] Completar fichas de procedencia para 6 recursos prioritarios (ver `docs/INVENTARIO_DATASETS.md`)
+  - CORMA, ESLORA, CORPES XXI, Spanish WordNet, AnCora, EvalEs
+- [ ] Solicitar permisos / revisar licencias: CORMA, ESLORA (CC BY-NC), CORLEC, CORPES XXI
+- [ ] Descargar, hashear (SHA-256) y almacenar recursos permitidos en `data/raw/`
+- [ ] Registrar manifiestos en `data/manifests/` con versión, licencia, hash, campos
+
+#### 0.2 Dataset Semántico Propio v0.1 (Feb 2027)
+- [ ] Definir esquema de anotación semántica (intención, condición, polaridad, negación, referencias, ambigüedad)
+- [ ] Extraer patrones base de CORMA/ESLORA/CORLEC (con permiso)
+- [ ] Construir 500+ ejemplos semilla + familias adversariales (pares mínimos: negación, condición, modalidad, sujeto, tiempo)
+- [ ] Anotación humana: mínimo 2 anotadores, resolver desacuerdos, registrar acuerdo
+- [ ] Expansión controlada: paráfrasis composicionales (no solo sinónimos)
+- [ ] Meta: **2,000-5,000 ejemplos anotados** para Fase 1
+
+#### 0.3 Particiones Sin Fuga + Métricas Base (Feb 2027)
+- [ ] Particiones train/val/test/transfer/blind **sin fuga** (agrupar por familia/plantilla/fuente)
+- [ ] Verificación automática: 0 colisiones exactas, 0 solapamiento semántico
+- [ ] Manifiestos JSON con hashes SHA-256 por partición
+- [ ] Métricas base por fenómeno: negación, condición, modalidad, referencias, elipsis, ambigüedad
+- [ ] Benchmark CPU: latencia P50/P99, RAM, throughput en hardware objetivo
+
+### Criterios de Salida Fase 0
+> - Inventario legal completo para 6 recursos prioritarios
+> - Dataset semántico v0.1 ≥ 2,000 ejemplos con anotaciones completas
+> - Particiones verificadas sin fuga + manifiestos SHA-256
+> - Métricas base por fenómeno establecidas
+> - Baselines E001 reproducibles en nuevo dataset
 
 ---
 

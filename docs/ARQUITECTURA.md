@@ -210,7 +210,73 @@ Donde:
 | **SQuAD-es / MLQA** | QA | Variables | Varias |
 | **Corpus conversacionales propios** | **CRÍTICO** | Crear | Propia |
 
+> **Inventario completo con trazabilidad jurídica**: ver `docs/INVENTARIO_DATASETS.md`
+> Incluye 5 niveles: (1) Fundamentos RAE/ASALE, (2) Conversación real (CORMA, ESLORA, CORLEC, esCorpiusDialog), (3) Estructura conversacional, (4) Bases semánticas (WordNet, AnCora, FreeLing, EvalEs), (5) Dataset semántico propio.
+
 ---
+
+## ESTRATEGIA DE DATOS (Niveles 1-5)
+
+### Nivel 1 — Fundamentos Léxicos/Gramaticales
+- **CORPES XXI** (RAE): significado en contexto, variación geográfica
+- **DLE/DPD** (RAE): base léxica, desambiguación, validación gramatical
+- **Corpus ASALE v0.3**: 16M+ formas, perspectiva panhispánica
+
+### Nivel 2 — Conversación Real (Prioridad Máxima)
+| Recurso | Licencia | Clave |
+|---------|----------|-------|
+| **CORMA** (Madrid) | Revisar | 106 conversaciones espontáneas, 57h, 469K palabras |
+| **ESLORA** (USC) | **CC BY-NC 4.0** | 84h, anotación pragmática + actos de habla → **solo investigación** |
+| **CORLEC** (UAM) | Revisar | Registros formales/informales, ámbitos especializados |
+| **esCorpiusDialog v1.3** | **CC BY 4.0 (parcial)** | Estructuras turnos/relaciones; textos terceros **no** cubiertos |
+
+> ⚠️ **ESLORA CC BY-NC**: Solo investigación. Separar pipeline para versión comercial.
+
+### Nivel 3 — Estructura Conversacional
+- esCorpiusDialog (estructura turnos/referencias)
+- MASSIVE/MTOP (benchmark NLU estándar)
+- MultiWOZ/SGD (diálogos multi-turno, mayormente EN)
+
+### Nivel 4 — Bases Semánticas y Evaluación
+- **Spanish WordNet (MCR 3.0)**: CC BY 3.0 ✅ comercial
+- **AnCora / Spanish GSD (UD)**: CC BY 4.0 ✅
+- **FreeLing**: GPL/LGPL (auxiliar)
+- **EvalEs**: Evaluación similitud/implicación, benchmark independiente
+
+### Nivel 5 — Dataset Semántico Propio (CRÍTICO)
+> **Meta**: 2,000-5,000 ejemplos anotados con esquema completo:
+> - Intención primaria/secundaria, condición, polaridad, negación, referencias, ambigüedad
+> - Pares adversariales obligatorios (familias mínimas: negación, condición, modalidad, sujeto, tiempo)
+> - Particiones train/val/test/transfer/blind **sin fuga** (agrupar por familia/plantilla/fuente)
+> - Manifiestos SHA-256, anotación humana 2+ anotadores
+
+---
+
+## RECURSOS PRIORITARIOS INICIALES (6)
+
+| Orden | Fuente | Nivel | Justificación |
+|-------|--------|-------|---------------|
+| 1 | **CORMA** | 2 | Conversación espontánea real, coloquialismos, interrupciones |
+| 2 | **ESLORA** | 2 | Pragmática, actos de habla, intención vs estructura (CC BY-NC) |
+| 3 | **CORPES XXI** | 1 | Significado en contexto, variación geográfica, uso real |
+| 4 | **Spanish WordNet (MCR 3.0)** | 4 | Relaciones semánticas, sinonimia, jerarquías (CC BY 3.0) |
+| 5 | **AnCora (UD)** | 4 | Sintaxis, dependencias, NER (CC BY 4.0) |
+| 6 | **EvalEs** | 4 | Evaluación similitud/implicación, benchmark independiente |
+
+---
+
+## NOTA DE LICENCIA CRÍTICA
+
+| Recurso | Licencia | Implicación NCL |
+|---------|----------|-----------------|
+| **ESLORA** | CC BY-NC 4.0 | **Solo investigación**. Modelo comercial → separar pipeline |
+| **esCorpiusDialog v1.3** | CC BY 4.0 (parcial) | Solo metadatos/estructura; textos terceros no cubiertos |
+| **CORMA / CORLEC / CORPES** | Por revisar | Contactar proveedores antes de entrenar |
+| **Spanish WordNet** | CC BY 3.0 | ✅ Uso comercial permitido |
+| **AnCora / UD** | CC BY 4.0 | ✅ Uso comercial permitido |
+| **MASSIVE / MTOP** | CC BY 4.0 / Varias | ✅ Benchmark estándar |
+
+> **Regla**: No incorporar dataset hasta ficha completa (versión, licencia, restricciones, campos, duplicados, hash SHA-256).
 
 ## HOJA DE RUTA DE INVESTIGACIÓN PRIORIZADA
 
