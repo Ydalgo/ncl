@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "protocol_version": "NCL-EVAL-1.1",
+  "source_runs_total": 1273,
+  "source_hybrid_runs": 1180,
+  "generated_at_utc": "2026-12-19T23:05:00Z",
+  "policy": "Las capas en pruned_tokens se excluyen automaticamente de generate_all_recipes(), generate_fusion_recipes() y generate_topology_recipes() salvo que se pase use_default_pruning=False.",
+  "pruned_tokens": [
+    {
+      "token": "|abtt1",
+      "category": "geometry",
+      "scope": "global",
+      "n": 6,
+      "mean_delta_f1_vs_base": -0.0882,
+      "reason": "Degrada de forma consistente tanto minilm_int8 (0.6470->0.6142 test, 0.7731->0.6284 transfer) como model2vec (0.8149->0.7138 test, 0.7176->0.6253 transfer)."
+    },
+    {
+      "token": "|whiten",
+      "category": "geometry",
+      "scope": "global",
+      "n": 6,
+      "mean_delta_f1_vs_base": -0.1452,
+      "reason": "Degrada de forma severa tanto minilm_int8 (0.6470->0.6067 test, 0.7731->0.5689 transfer) como model2vec (0.8149->0.6176 test, 0.7176->0.5783 transfer)."
+    },
+    {
+      "token": "ling26_mi",
+      "category": "feature_selection",
+      "scope": "global",
+      "n": 312,
+      "mean_synergy_gain_f1": -0.0309,
+      "neg_rate_pct": 75.3,
+      "reason": "Estrictamente dominado por ling26 completo (0.7247 vs 0.7004 en puro) con 75.3% de combinaciones en sinergia negativa."
+    },
+    {
+      "token": "+deontic",
+      "category": "post_gate",
+      "scope": "global",
+      "n": 30,
+      "mean_synergy_gain_f1": -0.0412,
+      "test_max_synergy": 0.0266,
+      "reason": "Aporte nulo (0.0000 F1) respecto a la misma receta sin +deontic en semantic_v0.2; añade coste sin ganancia medible."
+    },
+    {
+      "token": "seq@t0.50",
+      "category": "cascade_threshold",
+      "scope": "cascade",
+      "n": 12,
+      "mean_synergy_gain_f1": -0.0581,
+      "pos_rate_pct": 0.0,
+      "test_max_synergy": -0.0051,
+      "reason": "0.0% de combinaciones con sinergia positiva; umbral demasiado bajo, dominado por seq@t0.85."
+    },
+    {
+      "token": "seq@t0.70",
+      "category": "cascade_threshold",
+      "scope": "cascade",
+      "n": 12,
+      "mean_synergy_gain_f1": -0.0510,
+      "pos_rate_pct": 8.3,
+      "test_max_synergy": -0.0098,
+      "reason": "Solo 8.3% positivas y test_max negativo (-0.0098); dominado por seq@t0.85 (record 0.8506 F1)."
+    }
+  ],
+  "conditional_warnings": [
+    {
+      "token": "borda",
+      "category": "fusion",
+      "n": 10,
+      "mean_ece": 0.7067,
+      "note": "No descartar para ranking discreto, pero NO usar para calibracion/abstencion sin recalibrado posterior (ECE medio 0.7067 vs 0.0847 logpool)."
+    }
+  ],
+  "retained_despite_low_mean": [
+    {
+      "token": "cos_proto",
+      "reason": "Debil en solitario (0.4487 F1 test), pero clave en el record historico #1 Macro-F1 (0.8506) y #1 AURC (0.0144)."
+    },
+    {
+      "token": "comp_nb",
+      "reason": "Debil en solitario (0.5709 F1 test), pero clave en el record historico #1 MCC (0.8955)."
+    },
+    {
+      "token": "mlp64",
+      "reason": "Aporta diversidad alta (sinergia hasta +0.0983 / +0.0818 en test)."
+    }
+  ]
+}

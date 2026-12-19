@@ -15,12 +15,48 @@ válidas de:
 from __future__ import annotations
 
 import itertools
+import json
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from .registry import HybridRecipe, canonical_hybrid_name
+
+DEFAULT_PRUNED_TOKENS: tuple[str, ...] = (
+    "|abtt1",
+    "|whiten",
+    "ling26_mi",
+    "+deontic",
+    "seq@t0.50",
+    "seq@t0.70",
+)
+_PRUNED_PATTERNS_PATH = (
+    Path(__file__).resolve().parents[3] / "experiments" / "PRUNED_PATTERNS.json"
+)
+
+
+def load_pruned_tokens(path: Path | None = None) -> tuple[str, ...]:
+    """Carga los tokens descartados desde ``experiments/PRUNED_PATTERNS.json``."""
+    target = path or _PRUNED_PATTERNS_PATH
+    if not target.exists():
+        return DEFAULT_PRUNED_TOKENS
+    try:
+        payload = json.loads(target.read_text(encoding="utf-8"))
+        tokens = tuple(str(item["token"]) for item in payload.get("pruned_tokens", []))
+        return tokens or DEFAULT_PRUNED_TOKENS
+    except (OSError, ValueError, KeyError, TypeError):
+        return DEFAULT_PRUNED_TOKENS
+
+
+def _effective_pruned_tokens(
+    pruned_tokens: Sequence[str],
+    use_default_pruning: bool,
+) -> tuple[str, ...]:
+    if not use_default_pruning:
+        return tuple(dict.fromkeys(pruned_tokens))
+    return tuple(dict.fromkeys((*load_pruned_tokens(), *pruned_tokens)))
 
 
 def generate_single_recipes(
@@ -57,6 +93,7 @@ def generate_fusion_recipes(
     max_k: int = 4,
     require_diverse_families: bool = True,
     pruned_tokens: Sequence[str] = (),
+    use_default_pruning: bool = True,
 ) -> list[HybridRecipe]:
     """Genera todas las fusiones ``k``-arias (``min_k..max_k``) de recetas base."""
     unique_names = list(dict.fromkeys(base_names))
@@ -64,7 +101,7 @@ def generate_fusion_recipes(
         return []
     upper = min(max_k, len(unique_names))
     recipes: list[HybridRecipe] = []
-    banned = tuple(pruned_tokens)
+    banned = _effective_pruned_tokens(pruned_tokens, use_default_pruning)
 
     for k in range(max(2, min_k), upper + 1):
         for combo in itertools.combinations(unique_names, k):
@@ -97,6 +134,7 @@ def generate_topology_recipes(  # noqa: PLR0913
     max_k: int = 3,
     require_diverse_families: bool = False,
     pruned_tokens: Sequence[str] = (),
+    use_default_pruning: bool = True,
 ) -> list[HybridRecipe]:
     """Genera todas las permutaciones ordenadas para cascadas y árbitros.
 
@@ -111,7 +149,7 @@ def generate_topology_recipes(  # noqa: PLR0913
     if not unique_names:
         return []
     upper = min(max_k, len(unique_names))
-    banned = tuple(pruned_tokens)
+    banned = _effective_pruned_tokens(pruned_tokens, use_default_pruning)
     recipes: list[HybridRecipe] = []
 
     for k in range(max(2, min_k), upper + 1):
@@ -123,10 +161,13 @@ def generate_topology_recipes(  # noqa: PLR0913
             if banned and any(tok in name for name in perm for tok in banned):
                 continue
             for thr in seq_thresholds:
+                fusion_tag = f"seq@t{thr:.2f}"
+                if fusion_tag in banned:
+                    continue
                 recipes.append(
                     HybridRecipe(
                         encoders=perm,
-                        fusion=f"seq@t{thr:.2f}",
+                        fusion=fusion_tag,
                         params={"topology": "seq", "threshold": float(thr)},
                     )
                 )
@@ -180,6 +221,7 @@ def generate_all_recipes(  # noqa: PLR0913
     include_topologies: bool = True,
     topology_max_k: int = 3,
     pruned_tokens: Sequence[str] = (),
+    use_default_pruning: bool = True,
 ) -> list[HybridRecipe]:
     """Genera en una sola llamada: puras + fusiones sin orden + permutaciones con orden."""
     singles = generate_single_recipes(
@@ -198,6 +240,7 @@ def generate_all_recipes(  # noqa: PLR0913
         max_k=max_k,
         require_diverse_families=require_diverse_families,
         pruned_tokens=pruned_tokens,
+        use_default_pruning=use_default_pruning,
     )
     if not include_topologies:
         return singles + fused
@@ -207,6 +250,7 @@ def generate_all_recipes(  # noqa: PLR0913
         max_k=min(topology_max_k, max_k),
         require_diverse_families=require_diverse_families,
         pruned_tokens=pruned_tokens,
+        use_default_pruning=use_default_pruning,
     )
     return singles + fused + topologies
 
@@ -217,20 +261,28 @@ def generate_cascade_recipes(
     thresholds: Sequence[float] = (0.50, 0.70, 0.85),
     min_k: int = 2,
     max_k: int = 3,
+    pruned_tokens: Sequence[str] = (),
+    use_default_pruning: bool = True,
 ) -> list[HybridRecipe]:
     """Genera todas las permutaciones ordenadas de cascadas ``A -> B -> C``."""
     unique_names = list(dict.fromkeys(base_names))
     if not unique_names:
         return []
     upper = min(max_k, len(unique_names))
+    banned = _effective_pruned_tokens(pruned_tokens, use_default_pruning)
     recipes: list[HybridRecipe] = []
     for k in range(max(2, min_k), upper + 1):
         for perm in itertools.permutations(unique_names, k):
+            if banned and any(tok in name for name in perm for tok in banned):
+                continue
             for thr in thresholds:
+                fusion_tag = f"seq@t{thr:.2f}"
+                if fusion_tag in banned:
+                    continue
                 recipes.append(
                     HybridRecipe(
                         encoders=perm,
-                        fusion=f"seq@t{thr:.2f}",
+                        fusion=fusion_tag,
                         params={"threshold": float(thr)},
                     )
                 )

@@ -12,6 +12,7 @@ import numpy as np
 import pytest
 
 from ncl.composition import (
+    DEFAULT_PRUNED_TOKENS,
     ResultsDB,
     compute_hybrid_metrics,
     discover_negative_patterns,
@@ -19,6 +20,7 @@ from ncl.composition import (
     generate_cascade_recipes,
     generate_fusion_recipes,
     generate_topology_recipes,
+    load_pruned_tokens,
     run_cascade,
 )
 from ncl.evaluation import build_record
@@ -98,7 +100,9 @@ def test_discover_negative_patterns_and_pruning() -> None:
     patterns = {f["pattern"] for f in findings}
     assert "token:|whiten" in patterns
 
-    unpruned = generate_fusion_recipes(["a|whiten", "b"], fusions=("linpool",), max_k=2)
+    unpruned = generate_fusion_recipes(
+        ["a|whiten", "b"], fusions=("linpool",), max_k=2, use_default_pruning=False
+    )
     pruned = generate_fusion_recipes(
         ["a|whiten", "b"], fusions=("linpool",), max_k=2, pruned_tokens=("|whiten",)
     )
@@ -107,8 +111,15 @@ def test_discover_negative_patterns_and_pruning() -> None:
 
 
 def test_cascade_permutations_and_routing() -> None:
-    perms = generate_cascade_recipes(["a", "b", "c"], thresholds=(0.7,), min_k=3, max_k=3)
+    perms = generate_cascade_recipes(["a", "b", "c"], thresholds=(0.85,), min_k=3, max_k=3)
     assert len(perms) == 6
+    # Los umbrales descartados (0.50, 0.70) se omiten automaticamente por defecto
+    pruned_perms = generate_cascade_recipes(["a", "b", "c"], thresholds=(0.50, 0.70, 0.85), min_k=3, max_k=3)
+    assert len(pruned_perms) == 6
+    unpruned_perms = generate_cascade_recipes(
+        ["a", "b", "c"], thresholds=(0.50, 0.70, 0.85), min_k=3, max_k=3, use_default_pruning=False
+    )
+    assert len(unpruned_perms) == 18
 
     p1 = np.array([[0.9, 0.1], [0.55, 0.45]])
     p2 = np.array([[0.2, 0.8], [0.1, 0.9]])
@@ -136,4 +147,33 @@ def test_unified_generator_includes_ordered_topologies() -> None:
     assert len(with_topo) > len(without_topo)
     # Incluye tanto k=2 (6 perms * 4 cascadas = 24) como k=3 (6 perms * 6 topologías = 36)
     assert len(with_topo) - len(without_topo) == 60
+
+
+def test_default_pruning_registry_blocks_negative_layers() -> None:
+    loaded = load_pruned_tokens()
+    for token in DEFAULT_PRUNED_TOKENS:
+        assert token in loaded
+
+    candidates = [
+        "tfidf+ling26--logreg+ts",
+        "tfidf+ling26_mi--logreg+ts",
+        "minilm_int8|abtt1--logreg",
+        "model2vec|whiten--logreg",
+        "model2vec--logreg+deontic",
+        "model2vec--logreg",
+    ]
+    fused_default = generate_fusion_recipes(candidates, fusions=("logpool",), max_k=2)
+    assert fused_default
+    for rec in fused_default:
+        joined = " ".join(rec.encoders)
+        assert "|abtt1" not in joined
+        assert "|whiten" not in joined
+        assert "ling26_mi" not in joined
+        assert "+deontic" not in joined
+
+    fused_all = generate_fusion_recipes(
+        candidates, fusions=("logpool",), max_k=2, use_default_pruning=False
+    )
+    assert len(fused_all) > len(fused_default)
+
 
