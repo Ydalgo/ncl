@@ -1,0 +1,102 @@
+{
+  "experiment": "E004_dialogue_state",
+  "scenarios_total": 4,
+  "scenarios_passed": 4,
+  "scenario_pass_rate": 1.0,
+  "turn_latency_ms": {
+    "mean": 0.0136,
+    "p50": 0.0111,
+    "p95": 0.021,
+    "p99": 0.0762
+  },
+  "scenarios": [
+    {
+      "id": "booking_replace_and_revert",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "slots": true,
+        "constraints": true,
+        "superseded": true
+      },
+      "snapshot": {
+        "turn_count": 4,
+        "active_action": "search",
+        "active_slots": {
+          "entity": "hotel",
+          "location": "Madrid",
+          "date": "viernes"
+        },
+        "constraints": {
+          "max_price": "100 EUR"
+        },
+        "preferences": []
+      },
+      "superseded_events": 2
+    },
+    {
+      "id": "reserve_change_date_and_city",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "slots": true,
+        "constraints": true,
+        "superseded": true
+      },
+      "snapshot": {
+        "turn_count": 3,
+        "active_action": "reserve",
+        "active_slots": {
+          "entity": "hotel",
+          "location": "Valencia",
+          "date": "martes"
+        },
+        "constraints": {},
+        "preferences": []
+      },
+      "superseded_events": 3
+    },
+    {
+      "id": "flight_price_constraint",
+      "passed": true,
+      "checks": {
+        "action": true,
+        "slots": true,
+        "constraints": true,
+        "superseded": true
+      },
+      "snapshot": {
+        "turn_count": 2,
+        "active_action": "search",
+        "active_slots": {
+          "entity": "vuelo",
+          "location": "Barcelona",
+          "date": "mañana"
+        },
+        "constraints": {
+          "max_price": "80 EUR"
+        },
+        "preferences": []
+      },
+      "superseded_events": 0
+    },
+    {
+      "id": "modal_correction_persistence",
+      "passed": true,
+      "checks": {
+        "preference": true,
+        "final_modal_act": true
+      },
+      "snapshot": {
+        "turn_count": 3,
+        "active_action": null,
+        "active_slots": {},
+        "constraints": {},
+        "preferences": [
+          "interpret_ambiguous_modal_as_capability_question"
+        ]
+      },
+      "superseded_events": 1
+    }
+  ]
+}
