@@ -5,6 +5,29 @@
 Solo son comparables directamente las filas con el mismo protocolo y el mismo
 hash de dataset. IC al 95 % por bootstrap pareado con semilla fija.
 
+## A2 · `intent_group` · `semantic_v0.2` / `test`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T21:33:06 | `model2vec_logreg` | NCL-EVAL-1.1 | `db84f47cf66b` | `888dcb50cb68` | 83 | 0.8916 [0.8193, 0.9518] | 0.8149 [0.6696, 0.8944] | 0.8813 | 0.0717 | 0.0273 | 68.1 | 0.4018 |
+| 2026-12-19T21:33:10 | `model2vec_logreg_ling_plus` | NCL-EVAL-1.1 | `db84f47cf66b` | `888dcb50cb68` | 83 | 0.8675 [0.7952, 0.9277] | 0.7811 [0.6457, 0.8563] | 0.8553 | 0.0592 | 0.0260 | 58.4 | 0.6527 |
+| 2026-12-19T21:33:13 | `model2vec_logreg_ling_plus_temp` | NCL-EVAL-1.1 | `db84f47cf66b` | `888dcb50cb68` | 83 | 0.8675 [0.7952, 0.9277] | 0.7811 [0.6457, 0.8563] | 0.8553 | 0.0741 | 0.0256 | 58.4 | 0.5059 |
+
+## A2 · `intent_group` · `semantic_v0.2` / `transfer`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T21:33:07 | `model2vec_logreg` | NCL-EVAL-1.1 | `69de52031acd` | `888dcb50cb68` | 49 | 0.8571 [0.7551, 0.9388] | 0.6848 [0.4740, 0.7309] | 0.8428 | 0.0681 | 0.0425 | 68.1 | 0.4159 |
+| 2026-12-19T21:33:12 | `model2vec_logreg_ling_plus` | NCL-EVAL-1.1 | `69de52031acd` | `888dcb50cb68` | 49 | 0.8571 [0.7551, 0.9388] | 0.6636 [0.4741, 0.7262] | 0.8453 | 0.0464 | 0.0218 | 58.4 | 0.6027 |
+| 2026-12-19T21:33:15 | `model2vec_logreg_ling_plus_temp` | NCL-EVAL-1.1 | `69de52031acd` | `888dcb50cb68` | 49 | 0.8571 [0.7551, 0.9388] | 0.6636 [0.4741, 0.7262] | 0.8453 | 0.0775 | 0.0224 | 58.4 | 0.6052 |
+
+## A2 · `intent_group` · `semantic_v0.2` / `val`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-19T21:33:04 | `model2vec_logreg` | NCL-EVAL-1.1 | `13cc594517ee` | `888dcb50cb68` | 58 | 0.7414 [0.6207, 0.8621] | 0.5601 [0.4088, 0.6453] | 0.7170 | 0.0892 | 0.0722 | 68.1 | 0.4694 |
+| 2026-12-19T21:33:09 | `model2vec_logreg_ling_plus` | NCL-EVAL-1.1 | `13cc594517ee` | `888dcb50cb68` | 58 | 0.8276 [0.7241, 0.9138] | 0.6497 [0.5050, 0.7186] | 0.8125 | 0.0526 | 0.0451 | 58.4 | 0.6320 |
+
 ## E001 · `intent_group` · `semantic_v0.2` / `test`
 
 | Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
