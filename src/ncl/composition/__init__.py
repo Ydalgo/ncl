@@ -14,6 +14,7 @@ from .generator import (
     generate_cascade_recipes,
     generate_fusion_recipes,
     generate_single_recipes,
+    generate_topology_recipes,
     run_cascade,
 )
 from .models_extra import CosinePrototypeClassifier, borda_rank_pool
@@ -38,6 +39,7 @@ __all__ = [
     "generate_cascade_recipes",
     "generate_fusion_recipes",
     "generate_single_recipes",
+    "generate_topology_recipes",
     "linear_prob_pool",
     "log_opinion_pool",
     "recipe_hash",

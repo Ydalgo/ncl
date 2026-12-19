@@ -85,6 +85,87 @@ def generate_fusion_recipes(
     return recipes
 
 
+def generate_topology_recipes(  # noqa: PLR0913
+    base_names: Sequence[str],
+    *,
+    seq_thresholds: Sequence[float] = (0.85,),
+    residual_thresholds: Sequence[float] = (0.85,),
+    entropy_thresholds: Sequence[float] = (0.70,),
+    margin_thresholds: Sequence[float] = (0.50,),
+    arbiter_modes: Sequence[str] = ("replace", "logpool"),
+    min_k: int = 2,
+    max_k: int = 3,
+    require_diverse_families: bool = False,
+    pruned_tokens: Sequence[str] = (),
+) -> list[HybridRecipe]:
+    """Genera todas las permutaciones ordenadas para cascadas y árbitros.
+
+    Cubre de forma unificada las topologías sensibles al orden:
+    - ``seq@tXX`` (cascada secuencial por ``max_prob``);
+    - ``res_seq@tXX`` (cascada con fusión residual acumulada);
+    - ``entropy_seq@hXX`` (salida por entropía predictiva);
+    - ``margin_seq@dXX`` (salida por margen top-1 vs top-2);
+    - ``agree_replace`` / ``agree_logpool`` (consenso 2+1 con árbitro, solo ``k == 3``).
+    """
+    unique_names = list(dict.fromkeys(base_names))
+    if not unique_names:
+        return []
+    upper = min(max_k, len(unique_names))
+    banned = tuple(pruned_tokens)
+    recipes: list[HybridRecipe] = []
+
+    for k in range(max(2, min_k), upper + 1):
+        for perm in itertools.permutations(unique_names, k):
+            if require_diverse_families:
+                families = {name.split("+")[0].split("|")[0].split("--")[0] for name in perm}
+                if len(families) < 2:
+                    continue
+            if banned and any(tok in name for name in perm for tok in banned):
+                continue
+            for thr in seq_thresholds:
+                recipes.append(
+                    HybridRecipe(
+                        encoders=perm,
+                        fusion=f"seq@t{thr:.2f}",
+                        params={"topology": "seq", "threshold": float(thr)},
+                    )
+                )
+            for thr in residual_thresholds:
+                recipes.append(
+                    HybridRecipe(
+                        encoders=perm,
+                        fusion=f"res_seq@t{thr:.2f}",
+                        params={"topology": "res_seq", "threshold": float(thr)},
+                    )
+                )
+            for thr in entropy_thresholds:
+                recipes.append(
+                    HybridRecipe(
+                        encoders=perm,
+                        fusion=f"entropy_seq@h{thr:.2f}",
+                        params={"topology": "entropy_seq", "threshold": float(thr)},
+                    )
+                )
+            for thr in margin_thresholds:
+                recipes.append(
+                    HybridRecipe(
+                        encoders=perm,
+                        fusion=f"margin_seq@d{thr:.2f}",
+                        params={"topology": "margin_seq", "threshold": float(thr)},
+                    )
+                )
+            if k == 3:
+                for mode in arbiter_modes:
+                    recipes.append(
+                        HybridRecipe(
+                            encoders=perm,
+                            fusion=f"agree_{mode}",
+                            params={"topology": f"agree_{mode}", "arbiter_mode": mode},
+                        )
+                    )
+    return recipes
+
+
 def generate_all_recipes(  # noqa: PLR0913
     encoders: Sequence[str],
     *,
@@ -96,8 +177,11 @@ def generate_all_recipes(  # noqa: PLR0913
     fusion_calibration: tuple[str, ...] = ("cp0.10",),
     max_k: int = 3,
     require_diverse_families: bool = True,
+    include_topologies: bool = True,
+    topology_max_k: int = 3,
+    pruned_tokens: Sequence[str] = (),
 ) -> list[HybridRecipe]:
-    """Genera en una llamada todas las recetas simples y fusionadas."""
+    """Genera en una sola llamada: puras + fusiones sin orden + permutaciones con orden."""
     singles = generate_single_recipes(
         encoders,
         features_options=features_options,
@@ -113,8 +197,18 @@ def generate_all_recipes(  # noqa: PLR0913
         min_k=2,
         max_k=max_k,
         require_diverse_families=require_diverse_families,
+        pruned_tokens=pruned_tokens,
     )
-    return singles + fused
+    if not include_topologies:
+        return singles + fused
+    topologies = generate_topology_recipes(
+        single_names,
+        min_k=2,
+        max_k=min(topology_max_k, max_k),
+        require_diverse_families=require_diverse_families,
+        pruned_tokens=pruned_tokens,
+    )
+    return singles + fused + topologies
 
 
 def generate_cascade_recipes(

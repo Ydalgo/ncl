@@ -18,6 +18,7 @@ from ncl.composition import (
     generate_all_recipes,
     generate_cascade_recipes,
     generate_fusion_recipes,
+    generate_topology_recipes,
     run_cascade,
 )
 from ncl.evaluation import build_record
@@ -117,3 +118,22 @@ def test_cascade_permutations_and_routing() -> None:
     assert np.allclose(out[1], [0.1, 0.9])
     assert stats["stage_exit_rates"] == [0.5, 0.5]
     assert math.isclose(stats["expected_latency_ms"], 3.5)
+
+
+def test_unified_generator_includes_ordered_topologies() -> None:
+    topo = generate_topology_recipes(["a", "b", "c"], min_k=3, max_k=3)
+    # 6 permutaciones * (seq + res_seq + entropy_seq + margin_seq + agree_replace + agree_logpool)
+    assert len(topo) == 36
+    topologies = {r.params["topology"] for r in topo}
+    assert topologies == {"seq", "res_seq", "entropy_seq", "margin_seq", "agree_replace", "agree_logpool"}
+
+    with_topo = generate_all_recipes(
+        ["a", "b", "c"], heads=("logreg",), fusions=("logpool",), max_k=3, include_topologies=True
+    )
+    without_topo = generate_all_recipes(
+        ["a", "b", "c"], heads=("logreg",), fusions=("logpool",), max_k=3, include_topologies=False
+    )
+    assert len(with_topo) > len(without_topo)
+    # Incluye tanto k=2 (6 perms * 4 cascadas = 24) como k=3 (6 perms * 6 topologías = 36)
+    assert len(with_topo) - len(without_topo) == 60
+
