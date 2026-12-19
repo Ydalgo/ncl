@@ -9,7 +9,7 @@ y organizaciones. Aquí reconocemos sus aportaciones.
 
 | Nombre | Rol | Contacto |
 |--------|-----|----------|
-| Ydalgo | Fundador, Arquitecto, Desarrollador principal | [@Ydalgo](https://github.com/Ydalgo) · ydalgo@proton.me |
+| Ydalgo | Fundador, Arquitecto, Desarrollador principal | [@Ydalgo](https://github.com/Ydalgo) |
 
 *¿Quieres aparecer aquí? Haz una contribución y firma el DCO.*
 
