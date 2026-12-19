@@ -9,6 +9,7 @@ from .db import DEFAULT_DB_PATH, ResultsDB
 from .fusion import fit_pool_weights, linear_prob_pool, log_opinion_pool
 from .generator import (
     compute_hybrid_metrics,
+    discover_negative_patterns,
     generate_all_recipes,
     generate_fusion_recipes,
     generate_single_recipes,
@@ -22,6 +23,7 @@ __all__ = [
     "ResultsDB",
     "canonical_hybrid_name",
     "compute_hybrid_metrics",
+    "discover_negative_patterns",
     "fit_pool_weights",
     "generate_all_recipes",
     "generate_fusion_recipes",

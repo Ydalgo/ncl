@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import itertools
 from collections.abc import Sequence
+from typing import Any
 
 import numpy as np
 
@@ -53,8 +54,9 @@ def generate_fusion_recipes(
     fusions: Sequence[str] = ("linpool", "logpool"),
     calibration: tuple[str, ...] = ("cp0.10",),
     min_k: int = 2,
-    max_k: int = 3,
+    max_k: int = 4,
     require_diverse_families: bool = True,
+    pruned_tokens: Sequence[str] = (),
 ) -> list[HybridRecipe]:
     """Genera todas las fusiones ``k``-arias (``min_k..max_k``) de recetas base."""
     unique_names = list(dict.fromkeys(base_names))
@@ -62,6 +64,7 @@ def generate_fusion_recipes(
         return []
     upper = min(max_k, len(unique_names))
     recipes: list[HybridRecipe] = []
+    banned = tuple(pruned_tokens)
 
     for k in range(max(2, min_k), upper + 1):
         for combo in itertools.combinations(unique_names, k):
@@ -69,6 +72,8 @@ def generate_fusion_recipes(
                 families = {name.split("+")[0].split("|")[0].split("--")[0] for name in combo}
                 if len(families) < 2:
                     continue
+            if banned and any(tok in name for name in combo for tok in banned):
+                continue
             for fusion_mode in fusions:
                 recipes.append(
                     HybridRecipe(
@@ -150,3 +155,44 @@ def compute_hybrid_metrics(
         "mean_pairwise_disagreement": round(disagreement, 4),
         "f1_per_log_mb": eff_score,
     }
+
+
+def discover_negative_patterns(
+    rows: Sequence[dict[str, Any]],
+    *,
+    min_observations: int = 4,
+    max_mean_synergy: float = -0.015,
+) -> list[dict[str, Any]]:
+    """Detecta piezas/modos con sinergia media sistemáticamente negativa.
+
+    Solo propone descartar un patrón cuando existe evidencia suficiente
+    (``n >= min_observations``) y pérdida media clara
+    (``mean(synergy_gain_f1) <= max_mean_synergy``).
+    """
+    buckets: dict[str, list[float]] = {}
+    for row in rows:
+        syn = row.get("synergy_gain_f1")
+        if syn is None:
+            continue
+        sys_id = str(row.get("system_id", ""))
+        fusion_mode = row.get("fusion_mode")
+        if fusion_mode:
+            buckets.setdefault(f"fusion:{fusion_mode}", []).append(float(syn))
+        for token in ("|abtt1", "|whiten", "ling26_mi"):
+            if token in sys_id:
+                buckets.setdefault(f"token:{token}", []).append(float(syn))
+
+    findings: list[dict[str, Any]] = []
+    for pattern, vals in sorted(buckets.items()):
+        if len(vals) < min_observations:
+            continue
+        mean_syn = float(np.mean(vals))
+        if mean_syn <= max_mean_synergy:
+            findings.append(
+                {
+                    "pattern": pattern,
+                    "n": len(vals),
+                    "mean_synergy_gain_f1": round(mean_syn, 4),
+                }
+            )
+    return findings

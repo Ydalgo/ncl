@@ -14,6 +14,7 @@ import pytest
 from ncl.composition import (
     ResultsDB,
     compute_hybrid_metrics,
+    discover_negative_patterns,
     generate_all_recipes,
     generate_fusion_recipes,
 )
@@ -83,3 +84,20 @@ def test_results_db_is_idempotent_and_ranks_correctly(tmp_path: Path) -> None:
         board = db.leaderboard(split="test", limit=2)
         assert board[0]["system_id"] == "sys_b"
         assert board[1]["system_id"] == "sys_a"
+
+
+def test_discover_negative_patterns_and_pruning() -> None:
+    rows = [
+        {"system_id": "fuse(a|whiten,b)+linpool", "fusion_mode": "linpool", "synergy_gain_f1": -0.05}
+        for _ in range(4)
+    ]
+    findings = discover_negative_patterns(rows, min_observations=4, max_mean_synergy=-0.015)
+    patterns = {f["pattern"] for f in findings}
+    assert "token:|whiten" in patterns
+
+    unpruned = generate_fusion_recipes(["a|whiten", "b"], fusions=("linpool",), max_k=2)
+    pruned = generate_fusion_recipes(
+        ["a|whiten", "b"], fusions=("linpool",), max_k=2, pruned_tokens=("|whiten",)
+    )
+    assert len(unpruned) == 1
+    assert pruned == []

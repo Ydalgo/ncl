@@ -22,6 +22,7 @@ Nunca accede a ``blind``.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -59,6 +60,7 @@ from ncl.composition import (  # noqa: E402
     ResultsDB,
     canonical_hybrid_name,
     compute_hybrid_metrics,
+    discover_negative_patterns,
     fit_pool_weights,
     generate_fusion_recipes,
     linear_prob_pool,
@@ -253,7 +255,12 @@ def _render_report(
     return "\n".join(lines)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--max-k", type=int, default=4, help="Tamaño máximo de combinación k-aria (default: 4)")
+    parser.add_argument("--no-prune", action="store_true", help="Desactivar poda automática basada en evidencia")
+    args = parser.parse_args(argv)
+
     data_dir = DEFAULT_DATA_DIR
     with ResultsDB(DEFAULT_DB_PATH) as db:
         backfilled = db.backfill_from_ledger(LEDGER_PATH)
@@ -269,7 +276,7 @@ def main() -> int:
                 pred = [classes[int(i)] for i in np.argmax(pmap[sp], axis=1)]
                 single_f1[name][sp] = float(f1_score(gold, pred, average="macro", zero_division=0))
 
-        # Selección combinatoria de las piezas representativas (2..3 familias diversas)
+        # Selección combinatoria dinámica basada en evidencia previa de la DB
         core_pool = [
             "tfidf+ling26--logreg+ts",
             "tfidf+ling26--svm+ts",
@@ -279,13 +286,21 @@ def main() -> int:
             "model2vec--logreg",
             "model2vec+ling26--logreg",
         ]
+        hist_rows = db.leaderboard(split="test", limit=500)
+        neg_patterns = [] if args.no_prune else discover_negative_patterns(hist_rows)
+        pruned_tokens = [
+            p["pattern"].split(":", 1)[1]
+            for p in neg_patterns
+            if p["pattern"].startswith("token:")
+        ]
         fusion_recipes = generate_fusion_recipes(
             core_pool,
             fusions=("linpool", "logpool"),
             calibration=("cp0.10",),
             min_k=2,
-            max_k=3,
+            max_k=args.max_k,
             require_diverse_families=True,
+            pruned_tokens=pruned_tokens,
         )
 
         new_records: list[dict[str, Any]] = []
