@@ -17,6 +17,12 @@ from .pragmatics import (
     assess_modal_ambiguity,
     detect_retrospective_correction,
 )
+from .ud_conllu import (
+    UDSyntacticNegation,
+    extract_action_frames_ud,
+    extract_negation_scopes_ud,
+    parse_conllu_sentences,
+)
 
 __all__ = [
     "LINGUISTIC_FEATURE_NAMES",
@@ -29,4 +35,8 @@ __all__ = [
     "ModalAmbiguityAssessment",
     "assess_modal_ambiguity",
     "detect_retrospective_correction",
+    "UDSyntacticNegation",
+    "extract_action_frames_ud",
+    "extract_negation_scopes_ud",
+    "parse_conllu_sentences",
 ]

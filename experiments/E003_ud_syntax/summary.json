@@ -1,0 +1,28 @@
+{
+  "experiment": "E003_ud_syntax",
+  "source": "AnCora_UD_Spanish (es_ancora-ud-dev.conllu)",
+  "license": "CC-BY-4.0",
+  "source_sha256": "83033c89b18594a8c7d1571a0f259721714fd989974ca51bd9776bc69faba40c",
+  "sentences_processed": 500,
+  "tokens_processed": 16279,
+  "elapsed_ms": 66.81,
+  "sentences_per_sec": 7484.2,
+  "negation": {
+    "sentences_with_negation": 117,
+    "total_scopes": 156,
+    "trigger_counts": {
+      "ni": 17,
+      "ninguno": 4,
+      "no": 122,
+      "nunca": 9,
+      "tampoco": 4
+    }
+  },
+  "actions": {
+    "total_frames": 1118,
+    "with_actor_nsubj": 716,
+    "with_object_obj": 723,
+    "with_recipient_iobj": 0,
+    "negated_frames": 85
+  }
+}
