@@ -2,8 +2,53 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Evaluación y Métricas.
+Evaluación y protocolo de medición congelado (NCL-EVAL).
 """
 
-# Placeholder - implementar metrics.py, benchmarks.py, test_suites.py
-__all__ = []
+from .protocol import (
+    LEDGER_PATH,
+    PROTOCOL,
+    PROTOCOL_VERSION,
+    BlindSplitAccessError,
+    ProtocolConfig,
+    append_to_ledger,
+    bootstrap_ci,
+    build_record,
+    calibration_block,
+    classification_metrics,
+    code_fingerprint,
+    comparable,
+    environment_fingerprint,
+    load_ledger,
+    measure_latency,
+    measure_python_heap_peak,
+    protocol_fingerprint,
+    record_identity,
+    sha256_file,
+    sha256_json,
+    slice_block,
+)
+
+__all__ = [
+    "LEDGER_PATH",
+    "PROTOCOL",
+    "PROTOCOL_VERSION",
+    "BlindSplitAccessError",
+    "ProtocolConfig",
+    "append_to_ledger",
+    "bootstrap_ci",
+    "build_record",
+    "calibration_block",
+    "classification_metrics",
+    "code_fingerprint",
+    "comparable",
+    "environment_fingerprint",
+    "load_ledger",
+    "measure_latency",
+    "measure_python_heap_peak",
+    "protocol_fingerprint",
+    "record_identity",
+    "sha256_file",
+    "sha256_json",
+    "slice_block",
+]
