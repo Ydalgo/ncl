@@ -2,9 +2,14 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Lingüística y análisis de alcance para español (NCL Micro).
+Lingüística, alcance, pragmática y rasgos estructurados para español (NCL Micro).
 """
 
+from .features import (
+    LINGUISTIC_FEATURE_NAMES,
+    extract_linguistic_features,
+    extract_linguistic_matrix,
+)
 from .negation import NegationSpan, NegationType, analyze_negation_scope
 from .pragmatics import (
     PREF_AMBIGUOUS_MODAL_AS_CAPABILITY,
@@ -14,6 +19,9 @@ from .pragmatics import (
 )
 
 __all__ = [
+    "LINGUISTIC_FEATURE_NAMES",
+    "extract_linguistic_features",
+    "extract_linguistic_matrix",
     "NegationSpan",
     "NegationType",
     "analyze_negation_scope",
