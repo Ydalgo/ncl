@@ -1,0 +1,70 @@
+{
+  "experiment": "E001_baselines",
+  "model": "tfidf_logreg",
+  "config": {
+    "tfidf_word_ngram_range": [
+      1,
+      2
+    ],
+    "tfidf_char_ngram_range": [
+      3,
+      5
+    ],
+    "tfidf_max_features": 10000,
+    "tfidf_min_df": 2,
+    "classifier": "logreg",
+    "calibrate": true,
+    "confidence_threshold": 0.7
+  },
+  "macro_f1_test": 0.0,
+  "micro_f1_test": 0.0,
+  "weighted_f1_test": 0.0,
+  "per_class_f1": {
+    "ambiguo_banco": 0.0,
+    "ejecutar_a_pesar_de": 0.0,
+    "ejecutar_acción": 0.0,
+    "ir_banco_entidad": 0.0
+  },
+  "n_train": 29,
+  "n_test": 2,
+  "splits_manifest": {
+    "splits": {
+      "train": {
+        "stratify_by": "phenomena",
+        "seed": 42,
+        "count": 29,
+        "hash": "15b80a3d4af7d30d"
+      },
+      "val": {
+        "stratify_by": "phenomena",
+        "seed": 42,
+        "count": 0,
+        "hash": "e3b0c44298fc1c14"
+      },
+      "test": {
+        "stratify_by": "phenomena",
+        "seed": 42,
+        "count": 2,
+        "hash": "48501def5b37c1bc"
+      },
+      "transfer": {
+        "stratify_by": "phenomena",
+        "seed": 42,
+        "count": 0,
+        "hash": "e3b0c44298fc1c14"
+      },
+      "blind": {
+        "stratify_by": "phenomena",
+        "seed": 42,
+        "count": 0,
+        "hash": "e3b0c44298fc1c14"
+      }
+    },
+    "verification": {
+      "total_unique_texts": 31,
+      "total_examples": 31,
+      "collisions": [],
+      "clean": true
+    }
+  }
+}

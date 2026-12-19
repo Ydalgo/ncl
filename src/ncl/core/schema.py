@@ -135,11 +135,9 @@ class NCLOutput:
     model_version: str = "0.0.1-dev"
     timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
     request_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
-
-    utterance: UtteranceAnalysis
+    utterance: UtteranceAnalysis = field(default_factory=UtteranceAnalysis)
     dialogue_update: DialogueUpdate = field(default_factory=DialogueUpdate)
     decision: Decision = field(default_factory=lambda: Decision(recommended_next_step="responder"))
-
     components_used: list[str] = field(default_factory=list)
     processing_time_ms: float = 0.0
     linguistic_resources_version: str = "0.1"
