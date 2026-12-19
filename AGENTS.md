@@ -156,7 +156,7 @@ evaluate_by_phenomenon(predictions, references, phenomena=["negation", "conditio
 - ❌ Archivos `.py` sin cabeceras SPDX
 - ❌ Hardcodear rutas absolutas
 - ❌ Añadir dependencias sin justificar en PR
-- ❌ **Subir datasets a Git (REGLA ESTRICTA, sin excepciones):** prohibido versionar `data/raw/`, `data/processed/**/*.jsonl`, `all.jsonl`, `train/val/test/transfer/blind` o corpus de terceros. En Git solo van scripts reproducibles, manifiestos SHA-256 (`data/manifests/`) y resúmenes agregados sin textos (`manifest.json`, `audit_report.json`, `*_summary.json`). Verificado automáticamente por `tests/unit/test_no_datasets_in_git.py`.
+- ❌ **Subir datasets a Git (REGLA ESTRICTA, sin excepciones):** prohibido versionar `data/raw/`, `data/processed/**/*.jsonl`, `all.jsonl`, `train/val/test/transfer/blind` o corpus de terceros. En Git solo van las **plantillas y scripts reproducibles** para regenerar esos JSONL (`scripts/`), manifiestos SHA-256 (`data/manifests/`) y resúmenes agregados sin textos (`manifest.json`, `audit_report.json`, `*_summary.json`). Verificado automáticamente por `tests/unit/test_no_datasets_in_git.py`.
 - ❌ Subir modelos grandes a git (`models/`, `*.bin`, `*.pt`, `*.onnx`, etc. en .gitignore)
 - ❌ Desactivar `mypy --strict` o `ruff` sin razón documentada
 - ❌ Mezclar licencias incompatibles (ver `REUSE.toml`)
