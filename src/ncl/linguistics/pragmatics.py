@@ -29,7 +29,7 @@ from ncl.core.schema import (
 PREF_AMBIGUOUS_MODAL_AS_CAPABILITY = "interpret_ambiguous_modal_as_capability_question"
 
 _AMBIGUOUS_MODAL_RE = re.compile(
-    r"^\s*¿?\s*(?:puedes|podr[ií]as|puede)\s+\w+",
+    r"^\s*¿?\s*(?:puedes|podr[ií]as|puede)\s+(?!que\b|ser\b)\w+",
     re.IGNORECASE,
 )
 _RETROSPECTIVE_CORRECTION_RE = re.compile(

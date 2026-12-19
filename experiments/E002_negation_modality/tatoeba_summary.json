@@ -3,7 +3,7 @@
   "license": "CC-BY-2.0-FR",
   "scanned_lines": 200000,
   "skipped_length": 2460,
-  "mined_count": 1528,
+  "mined_count": 1517,
   "per_phenomenon_limit": 150,
   "bucket_counts": {
     "condition_concessive": 150,
@@ -14,7 +14,7 @@
     "negation:contrastive": 150,
     "negation:deontic_non_obligation": 150,
     "negation:implicit": 49,
-    "negation:interrogative_polite": 56,
+    "negation:interrogative_polite": 38,
     "negation:litotes": 37,
     "negation:propositional_raising": 150,
     "question": 150,
@@ -24,11 +24,11 @@
     "additive_only": 106,
     "contrastive": 152,
     "deontic_non_obligation": 150,
-    "direct": 263,
+    "direct": 261,
     "implicit": 49,
-    "interrogative_polite": 56,
+    "interrogative_polite": 38,
     "litotes": 37,
     "propositional_raising": 150
   },
-  "candidates_sha256": "c5a6fd2800f96fb6f2c265ce68bd6bfc912e348f2497afe9bef12e8f4899aaa5"
+  "candidates_sha256": "8793cc5bd6b48007dcd67f0ad19c70d763a653c674f6a83b2d875821961c5298"
 }

@@ -55,7 +55,7 @@ NEGATION_PATTERNS = [
 ]
 
 CONDITION_PATTERNS = [
-    r"\bsi\b(?!\s*te\s+gusta)",  # "si" condicional (no "sí" afirmativo)
+    r"(?<!no\s[sS][eé]\s)(?<!preguntarme\s)(?<!pregunto\s)(?<!saber\s)\bsi\b(?!\s*te\s+gusta)",  # "si" condicional (no "sí", ni "no sé si", ni "me pregunto si")
     r"\baunque\b",
     r"\ba\s+pesar\s+de\b",
     r"\bsiempre\s+que\b",
@@ -98,7 +98,7 @@ QUESTION_PATTERNS = [
 ]
 
 IMPERATIVE_PATTERNS = [
-    r"^\s*(?P<verb>haz(?:lo|la|me)?|ve|ven|di(?:me|lo)?|pon(?:lo|la)?|deja(?:lo|la)?|para|cancela(?:lo|la)?|"
+    r"^\s*(?P<verb>haz(?:lo|la|me)?|ve|ven|di(?:me|lo)?|pon(?:lo|la)?|deja(?:lo|la)?|cancela(?:lo|la)?|"
     r"env[ií]a(?:lo|la|me)?|manda(?:lo|la|me)?|abre|cierra|borra(?:lo|la)?|crea|guarda(?:lo|la)?|"
     r"busca|muestra(?:me)?|explica(?:me)?|repite(?:lo)?|confirma(?:lo)?|espera|sigue|det[eé]n)\b",
 ]

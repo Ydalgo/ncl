@@ -68,7 +68,8 @@ _NON_OBLIGATION_RE = re.compile(
     re.IGNORECASE,
 )
 _POLITE_QUESTION_RE = re.compile(
-    r"^\s*¿?\s*no\s+(?:podr[ií]as?|puedes?|te\s+importar[ií]a|sabes?|te\s+parece)\b",
+    r"^\s*¿?\s*no\s+(?:(?:podr[ií]as?|puedes?(?!\s+o\s+no\b)|te\s+importar[ií]a|te\s+parece)\b"
+    r"|(?:sabes|sabe)\b(?!\s+que\b)[^¿?,]*\?)",
     re.IGNORECASE,
 )
 _CONTRAST_RE = re.compile(
