@@ -20,7 +20,7 @@ y organizaciones. Aquí reconocemos sus aportaciones.
 | Modelo | Proveedor | Rol en el Proyecto |
 |--------|-----------|-------------------|
 | **Nemotron 3 Ultra** (550B A55B) | NVIDIA | Co-autor del documento fundacional `NUCLEO_COMPRENSION_LINGUISTICA.md`, arquitectura de 6 pilares matemáticos, diseño de esquema de salida, estructura de repositorio, licenciamiento dual, CI/CD, y configuración inicial completa del repositorio |
-| **ChatGPT / GPT-6** | OpenAI | Co-autor del documento fundacional `NUCLEO_COMPRENSION_LINGUISTICA.md`, visión del proyecto, hipótesis central, alcance y límites, ontología inicial, hoja de ruta de 8 fases, y decisiones de ingeniería |
+| **ChatGPT (OpenAI)** | OpenAI | Colaborador técnico de investigación — Modelo: ChatGPT (OpenAI), GPT-6. Co-autor del documento fundacional `NUCLEO_COMPRENSION_LINGUISTICA.md`, visión del proyecto, hipótesis central, alcance y límites, ontología inicial, hoja de ruta de 8 fases, y decisiones de ingeniería |
 
 *Estos modelos de IA participaron activamente en la concepción, diseño arquitectónico y redacción del documento fundacional. La autoría final y responsabilidad del proyecto recae en el mantenedor humano (Ydalgo).*
 

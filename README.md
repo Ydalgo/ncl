@@ -252,8 +252,7 @@ Consulta [CREDITS.md](CREDITS.md) para la lista completa de:
 
 Si NCL te resulta útil o interesante, puedes apoyar el desarrollo:
 
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Donate-orange?logo=kofi)](https://ko-fi.com/ydalgo)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-pink?logo=github)](https://github.com/sponsors/Ydalgo)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-blue?logo=paypal)](https://paypal.me/ydalgo)
 
 ---
 
