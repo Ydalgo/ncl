@@ -27,6 +27,7 @@ htmlcov/
 .coverage.*
 coverage.xml
 *.cover
+.pytest_cache/
 pytest_cache/
 .tox/
 .mypy_cache/
@@ -45,9 +46,11 @@ pytest_cache/
 
 # Project specific
 data/raw/
-data/processed/
+data/processed/*
+# El dataset semántico propio v0.2 (pequeño y determinista) sí se versiona
+!data/processed/semantic_v0.2/
 # Los manifiestos SHA-256 de data/manifests/ SÍ se versionan (trazabilidad)
-models/
+/models/
 experiments/*/checkpoints/
 experiments/*/logs/
 experiments/*/wandb/

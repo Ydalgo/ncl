@@ -65,14 +65,17 @@ class Model2VecWrapper(EmbeddingModel):
 
     @property
     def model_size_mb(self) -> float:
-        # Aproximado: pesos + vocab
-        return 50.0
+        embedding = getattr(self.model, "embedding", None)
+        if embedding is not None and hasattr(embedding, "nbytes"):
+            return float(embedding.nbytes) / (1024 * 1024)
+        return 0.0
 
 
 class FastTextWrapper(EmbeddingModel):
     """Wrapper para fastText (subword n-grams, muy ligero)."""
 
     def __init__(self, model_path: str):
+        self.model_path = model_path
         try:
             import fasttext
             self.model = fasttext.load_model(model_path)
@@ -91,8 +94,8 @@ class FastTextWrapper(EmbeddingModel):
 
     @property
     def model_size_mb(self) -> float:
-        import os
-        return os.path.getsize(self.model_path) / (1024 * 1024) if hasattr(self, 'model_path') else 0
+        path = Path(self.model_path)
+        return path.stat().st_size / (1024 * 1024) if path.exists() else 0.0
 
 
 class StaticEmbeddingIndex:
@@ -114,9 +117,10 @@ class StaticEmbeddingIndex:
         centroid = centroid / (np.linalg.norm(centroid) + 1e-8)
 
         if label in self.prototypes:
-            # Actualización incremental
+            # Actualización incremental y re-normalización a norma unitaria
             n = self.prototype_counts[label]
-            self.prototypes[label] = (self.prototypes[label] * n + centroid * len(texts)) / (n + len(texts))
+            updated = (self.prototypes[label] * n + centroid * len(texts)) / (n + len(texts))
+            self.prototypes[label] = updated / (np.linalg.norm(updated) + 1e-8)
             self.prototype_counts[label] += len(texts)
         else:
             self.prototypes[label] = centroid

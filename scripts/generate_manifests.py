@@ -164,22 +164,31 @@ SOURCES: list[dict[str, Any]] = [
             "Texto subyacente de Wikipedia: añadir atribución a contribuidores de Wikipedia."
         ),
     },
-]
-
-PENDING: list[dict[str, Any]] = [
     {
         "key": "wikipedia_es",
-        "name": "Wikipedia ES dump (eswiki)",
+        "name": "Wikipedia ES dump (eswiki, lote multistream 1)",
+        "local_dir": "Wikipedia_ES",
         "license": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "authors": "Wikimedia Foundation / contribuidores de Wikipedia en español",
         "source_url": "https://dumps.wikimedia.org/eswiki/latest/",
+        "version": "eswiki-latest multistream lote 1 (p1p159400, dump 2026-12-02)",
         "level": 4,
-        "status": "pending_size",
+        "stats": {
+            "index_entries": 70084,
+            "pages_range": "p1-p159400",
+            "coverage": "muestra parcial (lote 1 de N; dump completo multi-GB no descargado)",
+        },
         "notes": (
-            "Dump completo eswiki (multi-GB) no descargado en Fase 0 por tamaño. "
-            "Pendiente: descarga selectiva o muestra de páginas para vocabulario general."
+            "Muestra representativa: chunk XML multistream1 (322,8 MB bz2) + índice 1 "
+            "(70.084 entradas). Licencia CC BY-SA 4.0 (+ GFDL en contribuciones históricas): "
+            "atribución a contribuidores de Wikipedia y ShareAlike; verificar compatibilidad "
+            "con EUPL-1.2 antes de distribuir derivados. No redistribuir textos raw."
         ),
     },
 ]
+
+PENDING: list[dict[str, Any]] = []
 
 
 def sha256_file(path: Path) -> str:

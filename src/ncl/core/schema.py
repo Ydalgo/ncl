@@ -8,7 +8,7 @@ Separación estricta: observaciones | predicciones | inferencias contextuales.
 
 from __future__ import annotations
 from dataclasses import dataclass, field, asdict
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Literal, Optional
 from enum import Enum
 import json
@@ -93,7 +93,7 @@ class Reference:
 @dataclass
 class UtteranceAnalysis:
     """Análisis de una intervención individual."""
-    text: str
+    text: str = ""
     language: str = "es"
     acts: list[CommunicativeAct] = field(default_factory=list)
     intent_candidates: list[IntentCandidate] = field(default_factory=list)
@@ -133,7 +133,9 @@ class NCLOutput:
     """Salida completa del NCL - serializable a JSON."""
     schema_version: str = "0.1"
     model_version: str = "0.0.1-dev"
-    timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+    timestamp: str = field(
+        default_factory=lambda: datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    )
     request_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
     utterance: UtteranceAnalysis = field(default_factory=UtteranceAnalysis)
     dialogue_update: DialogueUpdate = field(default_factory=DialogueUpdate)
@@ -142,16 +144,24 @@ class NCLOutput:
     processing_time_ms: float = 0.0
     linguistic_resources_version: str = "0.1"
 
-    def to_json(self, indent: int = 2) -> str:
+    def to_json(self, indent: int = 2, drop_empty: bool = True) -> str:
         def clean(obj):
-            if isinstance(obj, dict):
-                return {k: clean(v) for k, v in obj.items() if v not in (None, [], {})}
+            if isinstance(obj, Enum):
+                return obj.value
+            elif isinstance(obj, dict):
+                return {
+                    k: clean(v)
+                    for k, v in obj.items()
+                    if not drop_empty or v not in (None, [], {})
+                }
             elif isinstance(obj, list):
-                return [clean(v) for v in obj if v not in (None, [], {})]
+                return [
+                    clean(v)
+                    for v in obj
+                    if not drop_empty or v not in (None, [], {})
+                ]
             elif hasattr(obj, '__dict__'):
                 return clean(obj.__dict__)
-            elif isinstance(obj, Enum):
-                return obj.value
             return obj
 
         return json.dumps(clean(asdict(self)), indent=indent, ensure_ascii=False)

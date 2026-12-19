@@ -2,8 +2,21 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Probabilidad y Estadística Bayesiana para NCL.
+Probabilidad, calibración e incertidumbre Bayesiana para NCL.
 """
 
-# Placeholder - implementar calibration.py, uncertainty.py, disambiguation.py
-__all__ = []
+from .calibration import (
+    brier_score_top1,
+    expected_calibration_error,
+    risk_coverage_curve,
+    selective_metrics,
+    should_abstain,
+)
+
+__all__ = [
+    "brier_score_top1",
+    "expected_calibration_error",
+    "risk_coverage_curve",
+    "selective_metrics",
+    "should_abstain",
+]

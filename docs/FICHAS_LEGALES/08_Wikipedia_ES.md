@@ -9,9 +9,9 @@
 | **URL Oficial** | https://dumps.wikimedia.org/eswiki/latest/ |
 | **Política de licencias** | https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use |
 | **Contacto** | https://www.mediawiki.org/wiki/Communication (sin correo directo) |
-| **Versión** | Pendiente de descarga (dump `latest`, fecha acceso prevista 2026-12-19) |
-| **Estado** | ⏳ **Pendiente de descarga** — dump completo multi-GB, no almacenado en Fase 0 |
-| **Ubicación prevista** | `data/raw/Wikipedia_ES/` → lógico `dataset/general/wikipedia/` |
+| **Versión** | `eswiki-latest` multistream lote 1 (`p1p159400`, dump 2026-12-02) |
+| **Estado** | ✅ **Muestra parcial descargada y verificada** — 2 archivos, 323.419.235 bytes, 70.084 entradas de índice |
+| **Ubicación** | `data/raw/Wikipedia_ES/` → lógico `dataset/general/wikipedia/` |
 
 ---
 
@@ -23,7 +23,7 @@
 | **Idioma** | Español |
 | **Formato** | XML (pages-articles / multistream), disponibles también en `bz2` |
 | **Contenido útil NCL** | Texto plano enciclopédico: vocabulario general, definiciones, terminología |
-| **Tamaño** | Decenas de GB (dump completo); se recomienda descarga selectiva o muestra de páginas |
+| **Tamaño** | Muestra lote 1: 322,8 MB XML bz2 + 0,62 MB índice bz2 (dump completo multi-GB no descargado) |
 | **Licencia del texto** | **CC BY-SA 4.0** (desde junio 2023) + GFDL para contenido antiguo según términos |
 
 ---
@@ -77,17 +77,24 @@ y GFDL en contribuciones históricas. Contribuidores de Wikipedia, Wikimedia Fou
 
 ## Plan de Descarga (Fase 0)
 
-1. Opción A (ligera): descargar una muestra de páginas del dump multistream y registrar SHA-256.
-2. Opción B (completa): `eswiki-latest-pages-articles.xml.bz2` (~multi-GB) → `data/raw/Wikipedia_ES/`.
-3. Calcular SHA-256 y registrar manifiesto en `data/manifests/wikipedia_es.manifest.json` con `scripts/generate_manifests.py`.
+1. ✅ Opción A (ligera, ejecutada): muestra del dump multistream lote 1 → `data/raw/Wikipedia_ES/`:
+   - `eswiki-latest-pages-articles-multistream1.xml-p1p159400.bz2` (322.796.308 bytes; prefijo XML MediaWiki 0.11 validado, `p1`–`p159400`).
+   - `eswiki-latest-pages-articles-multistream-index1.txt-p1p159400.bz2` (622.927 bytes; 70.084 entradas de índice).
+2. Opción B (completa, no ejecutada): `eswiki-latest-pages-articles.xml.bz2` (~multi-GB) → `data/raw/Wikipedia_ES/`.
+3. ✅ SHA-256 registrado en `data/manifests/wikipedia_es.manifest.json` con `scripts/generate_manifests.py`.
 
 ---
 
 ## Verificación de Integridad
 
-Pendiente hasta completar descarga; el manifiesto deberá incluir versión del dump (`latest` y fecha) y SHA-256 por archivo.
+Registrada en `data/manifests/wikipedia_es.manifest.json` (2026-12-19) y verificable con
+`python scripts/generate_manifests.py --check --resource wikipedia_es`:
+
+- XML multistream 1: SHA-256 `d0a11f7a69c84d8ff5803dfbc0f55245c67f2433e13233febe324b31f4a24d1d` (322.796.308 bytes).
+- Índice 1: SHA-256 `59a4ce764710e73d1e1f4bd35b5113a565a50727a06e333b7baefe59b9b7778b` (622.927 bytes).
+- Índice global `data/manifests/INDEX.json`: 8 recursos, 27 archivos, 2.183.075.749 bytes.
 
 ---
 
 *Última actualización: 19-12-2026*
-*Estado legal: ✅ VERDE (CC BY-SA 4.0 + GFDL); descarga pendiente por tamaño*
+*Estado legal: ✅ VERDE (CC BY-SA 4.0 + GFDL); muestra parcial lote 1 descargada, hasheada y verificada*

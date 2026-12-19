@@ -13,7 +13,7 @@
 | 05 | **AnCora UD Spanish** | 4 | **CC BY 4.0** | ✅ **VERDE** | ✅ Sí | Descargado; manifiesto |
 | 06 | **EvalEs** | 4 | Variable por subtarea | 🟡 **Solo evaluación** | N/A | Auditar cada subtarea antes de usar |
 | 07 | **Spanish GSD (UD)** | 4 | **CC BY-SA 4.0** | ✅ **VERDE** (verificar SA 4.0) | ✅ Sí (ShareAlike) | Descargado; manifiesto |
-| 08 | **Wikipedia ES dump** | 4 | **CC BY-SA 4.0** (+GFDL) | ✅ **VERDE** (verificar SA 4.0) | ✅ Sí (ShareAlike) | ⏳ Pendiente descarga (tamaño) |
+| 08 | **Wikipedia ES dump** | 4 | **CC BY-SA 4.0** (+GFDL) | ✅ **VERDE** (verificar SA 4.0) | ✅ Sí (ShareAlike) | ✅ Muestra lote 1 descargada; manifiesto |
 | 09 | **Tatoeba ES** | 4 | **CC BY 2.0 FR** | ✅ **VERDE** (audio excluido) | ✅ Sí | Descargado; manifiesto |
 | 10 | **TDX Thesis Spanish Corpus** | 4 | **CC BY 4.0** | ✅ **VERDE** | ✅ Sí | Descargado; manifiesto |
 | 11 | **Spanish NLP Corpus** | 4 | **CC BY 4.0** | ✅ **VERDE** (atribuir Wikipedia) | ✅ Sí | Descargado; manifiesto |
@@ -50,7 +50,7 @@
 | AnCora UD | ✅ Sí | ✅ Sí* | ✅ Sí* | ❌ No (textos base de terceros) |
 | Spanish GSD | ✅ Sí | ✅ Sí | ✅ Sí (ShareAlike) | ⚠️ Con CC BY-SA 4.0 |
 | Spanish PUD | ✅ Sí | ✅ Sí | ✅ Sí (ShareAlike) | ⚠️ Con CC BY-SA 3.0 |
-| Wikipedia ES | ✅ Sí (pendiente tamaño) | ✅ Sí | ✅ Sí (ShareAlike) | ⚠️ Con CC BY-SA 4.0 + historial |
+| Wikipedia ES | ✅ Sí (muestra lote 1) | ✅ Sí | ✅ Sí (ShareAlike) | ⚠️ Con CC BY-SA 4.0 + historial |
 | Tatoeba ES (frases) | ✅ Sí | ✅ Sí | ✅ Sí | ✅ Con atribución (audio NO) |
 | TDX Thesis Corpus | ✅ Sí | ✅ Sí | ✅ Sí | ❌ No (tesis de terceros) |
 | Spanish NLP Corpus | ✅ Sí | ✅ Sí | ✅ Sí | ⚠️ Atribuir también a Wikipedia |
@@ -88,7 +88,7 @@ docs/FICHAS_LEGALES/
 
 1. Contactar CORMA (autores vía Zenodo) y RAE (formulario web / teléfono público) para permisos.
 2. Confirmar con UPC la vigencia de CC BY 3.0 para el paquete MCR 3.0 transformado antes de redistribuirlo.
-3. Descargar Wikipedia ES (dump completo o muestra) y registrar manifiesto SHA-256.
+3. ✅ Wikipedia ES: muestra parcial lote 1 descargada, hasheada y registrada en `data/manifests/wikipedia_es.manifest.json` (dump completo no descargado).
 4. Auditar subtareas de EvalEs (licencia individual) antes de usar en evaluación.
 5. Mantener actualizado `data/manifests/INDEX.json` y `dataset/SOURCES.md` con cada alta.
 

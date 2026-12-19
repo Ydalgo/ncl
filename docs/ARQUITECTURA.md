@@ -211,7 +211,7 @@ Donde:
 | **Tatoeba ES** | Frases + enlaces spa-eng | 444.524 frases | CC BY 2.0 FR (audio excluido) |
 | **TDX Thesis Spanish Corpus** | Terminología académica | 248,7M tokens / 8,16M oraciones | CC BY 4.0 |
 | **Spanish NLP Corpus (Wiki 2009)** | Vocabulario general escrito | ~499 MB / 6,08M líneas | CC BY 4.0 |
-| **Wikipedia ES dump** | Vocabulario general | Multi-GB (pendiente) | CC BY-SA 4.0 + GFDL |
+| **Wikipedia ES dump** | Vocabulario general | Muestra lote 1: 322,8 MB XML + 0,62 MB índice (70.084 entradas); dump completo multi-GB no descargado | CC BY-SA 4.0 + GFDL |
 | **XNLI (es)** | NLI / Entailment | ~7.5k/es | MIT |
 | **PAWS-X (es)** | Paráfrasis | ~50k/es | CC BY 4.0 |
 | **SQuAD-es / MLQA** | QA | Variables | Varias |
@@ -251,7 +251,7 @@ Donde:
 - **AnCora (UD)**: CC BY 4.0 ✅ (descargado; no redistribuir textos base)
 - **Spanish GSD (UD)**: CC BY-SA 4.0 ✅ (descargado; ShareAlike 4.0 requiere verificación con EUPL)
 - **Spanish PUD (UD)**: CC BY-SA 3.0 ✅ (descargado; SA 3.0 compatible con EUPL)
-- **Wikipedia ES dump**: CC BY-SA 4.0 + GFDL (pendiente descarga por tamaño)
+- **Wikipedia ES dump**: CC BY-SA 4.0 + GFDL ✅ (muestra multistream lote 1 descargada y verificada; dump completo no descargado)
 - **Tatoeba ES**: CC BY 2.0 FR ✅ (frases; audio excluido)
 - **TDX Thesis Corpus**: CC BY 4.0 ✅ (no redistribuir textos raw de tesis)
 - **Spanish NLP Corpus (Wiki 2009)**: CC BY 4.0 ✅ (añadir atribución a Wikipedia)
@@ -264,6 +264,8 @@ Donde:
 > - Pares adversariales obligatorios (familias mínimas: negación, condición, modalidad, sujeto, tiempo)
 > - Particiones train/val/test/transfer/blind **sin fuga** (agrupar por familia/plantilla/fuente)
 > - Manifiestos SHA-256, anotación humana 2+ anotadores
+>
+> **Estado v0.2 (2026-12-19)**: `data/processed/semantic_v0.2/` con 560 ejemplos, 185 familias y 14 clases `intent_group`; particiones sin fuga (train=325 / val=58 / test=83 / transfer=49 / blind=45) y manifiesto SHA-256 verificable. E001 v0.2 en `experiments/E001_baselines_v02/README.md` (test macro-F1 0.6574 con SVM). Etiquetas generadas por reglas/plantillas: pendiente anotación humana y ampliación a 2.000-5.000 ejemplos.
 
 ---
 
@@ -274,7 +276,7 @@ Donde:
 | 1 | **Spanish WordNet (MCR 3.0)** | CC BY 3.0 | 4 | Relaciones semánticas, sinonimia, jerarquías (descargado) |
 | 2 | **AnCora (UD)** | CC BY 4.0 | 4 | Sintaxis, dependencias, NER (descargado) |
 | 3 | **Spanish GSD (UD)** | CC BY-SA 4.0 | 4 | Sintaxis cross-domain (descargado) |
-| 4 | **Wikipedia ES dump** | CC BY-SA 4.0 | 4 | Vocabulario general, definiciones (pendiente tamaño) |
+| 4 | **Wikipedia ES dump** | CC BY-SA 4.0 | 4 | Vocabulario general, definiciones (muestra multistream lote 1 descargada; dump completo no) |
 | 5 | **Tatoeba ES** | CC BY 2.0 FR | 4 | Equivalencias semánticas, traducciones (descargado, sin audio) |
 | 6 | **TDX Thesis Corpus** | CC BY 4.0 | 4 | Terminología académica especializada (descargado) |
 | 7 | **Spanish NLP Corpus (Wiki)** | CC BY 4.0 | 4 | Vocabulario general escrito (descargado) |

@@ -1,0 +1,33 @@
+{
+  "key": "wikipedia_es",
+  "name": "Wikipedia ES dump (eswiki, lote multistream 1)",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "authors": "Wikimedia Foundation / contribuidores de Wikipedia en español",
+  "source_url": "https://dumps.wikimedia.org/eswiki/latest/",
+  "version": "eswiki-latest multistream lote 1 (p1p159400, dump 2026-12-02)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/Wikipedia_ES",
+  "status": "downloaded",
+  "file_count": 2,
+  "total_bytes": 323419235,
+  "files": [
+    {
+      "path": "eswiki-latest-pages-articles-multistream-index1.txt-p1p159400.bz2",
+      "bytes": 622927,
+      "sha256": "59a4ce764710e73d1e1f4bd35b5113a565a50727a06e333b7baefe59b9b7778b"
+    },
+    {
+      "path": "eswiki-latest-pages-articles-multistream1.xml-p1p159400.bz2",
+      "bytes": 322796308,
+      "sha256": "d0a11f7a69c84d8ff5803dfbc0f55245c67f2433e13233febe324b31f4a24d1d"
+    }
+  ],
+  "stats": {
+    "index_entries": 70084,
+    "pages_range": "p1-p159400",
+    "coverage": "muestra parcial (lote 1 de N; dump completo multi-GB no descargado)"
+  },
+  "notes": "Muestra representativa: chunk XML multistream1 (322,8 MB bz2) + índice 1 (70.084 entradas). Licencia CC BY-SA 4.0 (+ GFDL en contribuciones históricas): atribución a contribuidores de Wikipedia y ShareAlike; verificar compatibilidad con EUPL-1.2 antes de distribuir derivados. No redistribuir textos raw."
+}

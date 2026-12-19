@@ -14,7 +14,7 @@
 | Tatoeba ES (frases + enlaces spa-eng) | CC BY 2.0 FR | Tatoeba contributors | https://downloads.tatoeba.org/exports/per_language/spa/ | Export 2026-12-19 (audio excluido) | `data/raw/Tatoeba_ES/` | `tatoeba_es.manifest.json` |
 | TDX Thesis Spanish Corpus | CC BY 4.0 | Petrea, de Gibert Bonet, Rodriguez-Penagos, Villegas (SEDIA) | https://zenodo.org/records/7313149 (DOI 10.5281/zenodo.7313149) | v1 2022-10-26 | `data/raw/TDX_Thesis_Spanish_Corpus/` | `tdx_thesis_es.manifest.json` |
 | Spanish NLP Corpus (Wiki 2009) | CC BY 4.0 | Héctor Fabio Cadavid Rengifo | https://zenodo.org/records/4319957 (DOI 10.5281/zenodo.4319957) | v1 2009-12-01 | `data/raw/Spanish_NLP_Corpus/` | `spanish_nlp_corpus.manifest.json` |
-| Wikipedia ES dump | CC BY-SA 4.0 (+GFDL) | Wikimedia Foundation / contribuidores | https://dumps.wikimedia.org/eswiki/latest/ | Pendiente (tamaño) | `data/raw/Wikipedia_ES/` (pendiente) | pendiente |
+| Wikipedia ES dump (`eswiki`) | CC BY-SA 4.0 (+GFDL) | Wikimedia Foundation / contribuidores | https://dumps.wikimedia.org/eswiki/latest/ | Muestra multistream lote 1 (`p1p159400`, dump 2026-12-02) | `data/raw/Wikipedia_ES/` | `wikipedia_es.manifest.json` |
 
 ## Recursos condicionados / restringidos (no descargados en v1.0)
 

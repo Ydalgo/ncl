@@ -35,6 +35,7 @@ class SemanticExample:
     
     # Anotación semántica core
     primary_intent: str = ""
+    intent_group: str = ""  # taxonomía gruesa para clasificación (v0.2+)
     secondary_intents: List[str] = field(default_factory=list)
     condition_type: str = "direct"  # direct / conditional_si / conditional_aunque / indirect / uncertainty / implicit / context_dependent
     polarity: str = "neutral"  # positive / negative / mixed / neutral

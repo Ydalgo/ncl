@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "generated_on": "2026-12-19",
   "hash_algorithm": "SHA-256",
-  "manifest_count": 7,
-  "downloaded_count": 7,
-  "total_files": 25,
-  "total_bytes": 1859656514,
+  "manifest_count": 8,
+  "downloaded_count": 8,
+  "total_files": 27,
+  "total_bytes": 2183075749,
   "resources": [
     {
       "key": "spanish_wordnet_mcr3",
@@ -76,17 +76,17 @@
       "file_count": 1,
       "total_bytes": 154761085,
       "manifest": "data/manifests/spanish_nlp_corpus.manifest.json"
-    }
-  ],
-  "pending": [
+    },
     {
       "key": "wikipedia_es",
-      "name": "Wikipedia ES dump (eswiki)",
+      "name": "Wikipedia ES dump (eswiki, lote multistream 1)",
       "license": "CC-BY-SA-4.0",
-      "source_url": "https://dumps.wikimedia.org/eswiki/latest/",
-      "level": 4,
-      "status": "pending_size",
-      "notes": "Dump completo eswiki (multi-GB) no descargado en Fase 0 por tamaño. Pendiente: descarga selectiva o muestra de páginas para vocabulario general."
+      "version": "eswiki-latest multistream lote 1 (p1p159400, dump 2026-12-02)",
+      "status": "downloaded",
+      "file_count": 2,
+      "total_bytes": 323419235,
+      "manifest": "data/manifests/wikipedia_es.manifest.json"
     }
-  ]
+  ],
+  "pending": []
 }

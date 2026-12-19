@@ -27,11 +27,13 @@
 - [x] Hardware de referencia y protocolo benchmark CPU
 - [x] Repositorio GitHub con CI/CD, licencias, DCO, REUSE
 - [x] Experimento E001: Baselines A0/A1 + reglas lingüísticas
-- [x] Dataset semántico propio v0.1 (48 ejemplos, 28 familias adversariales, 5 particiones sin fuga)
-- [x] Inventario de datasets v2.1 (`docs/INVENTARIO_DATASETS.md`) + catálogo `dataset/SOURCES.md`
+- [x] Dataset semántico propio v0.1 (48 ejemplos) → v0.2 (560 ejemplos, 185 familias, 14 `intent_group`)
+- [x] Inventario de datasets v2.2 (`docs/INVENTARIO_DATASETS.md`) + catálogo `dataset/SOURCES.md`
 - [x] 12 fichas legales en `docs/FICHAS_LEGALES/` (6 originales + 6 recursos nuevos)
 - [x] Textos de licencias de terceros en `LICENSES/` (CC BY 3.0/4.0, CC BY-SA 3.0/4.0, CC BY-NC-4.0, CC BY-NC-SA-4.0, CC BY 2.0 FR)
-- [x] Descarga de 7 recursos abiertos en `data/raw/` + manifiestos SHA-256 en `data/manifests/` (`INDEX.json`)
+- [x] Descarga de 8 recursos abiertos en `data/raw/` (Wikipedia: muestra multistream lote 1) + manifiestos SHA-256 en `data/manifests/` (`INDEX.json`, 8 recursos / 27 archivos)
+- [x] E001 v0.2: TF-IDF + LogReg/SVM + reglas sobre dataset v0.2 (`experiments/E001_baselines_v02/README.md`) con métricas de calibración (ECE, Brier, cobertura selectiva)
+- [x] 44 tests automatizados (`tests/unit/` y `tests/adversarial/`) para dataset v0.2, E001 v0.2, manifiestos, núcleo, calibración, CLI y reglas en español
 
 ### Hitos Fase 0 (Dataset Strategy)
 
@@ -40,7 +42,7 @@
 - [x] Fichas adicionales para CORPES XXI, EvalEs, Wikipedia ES y Spanish NLP Corpus
 - [x] Clasificación corregida de licencias (CORMA precaución, ESLORA solo investigación, CORPES propietario RAE)
 
-#### 0.2 Descarga y hashing de recursos abiertos (Ene 2027) — ✅ 7/8
+#### 0.2 Descarga y hashing de recursos abiertos (Ene 2027) — ✅ 8/8
 - [x] Spanish WordNet MCR 3.0 (CC BY 3.0) — espejo NLTK `wn-mcr-transform`; verificar licencia del empaque con UPC
 - [x] AnCora UD Spanish (CC BY 4.0) — 17.662 oraciones / 580.808 tokens
 - [x] Spanish GSD UD (CC BY-SA 4.0) — 16.013 oraciones / 440.184 tokens
@@ -48,7 +50,7 @@
 - [x] Tatoeba ES (CC BY 2.0 FR) — 444.524 frases + enlaces spa-eng; audio excluido
 - [x] TDX Thesis Spanish Corpus (CC BY 4.0) — 248,7M tokens / 8,16M oraciones (1,59 GB)
 - [x] Spanish NLP Corpus (CC BY 4.0) — `sentences.txt` (498,6 MB / 6.075.660 líneas)
-- [ ] Wikipedia ES dump (CC BY-SA 4.0) — pendiente (dump multi-GB; descarga selectiva o muestra)
+- [x] Wikipedia ES dump (CC BY-SA 4.0 + GFDL) — muestra multistream lote 1 (`p1p159400`: 322,8 MB XML + 0,62 MB índice, 70.084 entradas); dump completo multi-GB no descargado
 
 #### 0.3 Contactos y permisos (Ene 2027) — ⏳ Pendiente
 - [ ] CORMA → autores vía Zenodo (licencia "Other (Open)" por confirmar)
@@ -62,31 +64,33 @@
 - [x] Verificación reproducible: `python scripts/generate_manifests.py --check`
 - [x] Checksums MD5 del proveedor (Zenodo) contrastados en los manifiestos
 
-#### 0.5 Dataset semántico v0.1 → expansión (Feb 2027)
+#### 0.5 Dataset semántico v0.1 → v0.2 → expansión (Feb 2027) — 🟡 v0.2
 - [x] Esquema de anotación semántica (intención, condición, polaridad, negación, referencias, ambigüedad)
-- [x] v0.1: 48 ejemplos, 28 familias adversariales, splits train=29 / val=7 / test=5 / transfer=3 / blind=4
+- [x] v0.1: 48 ejemplos, 28 familias adversariales (detectada fuga por familia: 12 familias divididas entre splits; corregida en v0.2)
+- [x] v0.2: **560 ejemplos**, **185 familias**, 14 clases `intent_group`; splits train=325 / val=58 / test=83 / transfer=49 / blind=45; familias completas en una sola partición
 - [ ] Extraer patrones base de CORMA/ESLORA/CORLEC (con permiso) y recursos CC BY (Tatoeba, TDX, Wikipedia)
-- [ ] Construir 500+ ejemplos semilla + familias adversariales (negación, condición, modalidad, sujeto, tiempo)
-- [ ] Anotación humana: mínimo 2 anotadores, resolver desacuerdos, registrar acuerdo
-- [ ] Expansión controlada: paráfrasis composicionales (no solo sinónimos)
-- [ ] Meta: **2.000-5.000 ejemplos anotados** para Fase 1
+- [x] Construir ≥500 ejemplos semilla + familias adversariales (negación, condición, modalidad, sujeto, tiempo) — v0.2 generado por plantillas curadas; fuentes externas pendientes
+- [ ] Anotación humana: mínimo 2 anotadores, resolver desacuerdos, registrar acuerdo (v0.2 es rule-labeled)
+- [ ] Expansión controlada: paráfrasis composicionales (no solo sinónimos) con recursos CC BY
+- [ ] Meta: **2.000-5.000 ejemplos anotados** para Fase 1 (actual: 560 sin anotación humana)
 
-#### 0.6 Particiones sin fuga + métricas base (Feb 2027)
-- [x] Particiones train/val/test/transfer/blind sin fuga en v0.1 (agrupar por familia/plantilla/fuente)
-- [x] Verificación automática: 0 colisiones exactas, 0 solapamiento semántico entre splits
-- [ ] Manifiestos JSON con hashes SHA-256 por partición del dataset expandido
-- [ ] Métricas base por fenómeno: negación, condición, modalidad, referencias, elipsis, ambigüedad
-- [ ] Benchmark CPU: latencia P50/P99, RAM, throughput en hardware objetivo
+#### 0.6 Particiones sin fuga + métricas base (Feb 2027) — 🟡 v0.2
+- [x] Particiones train/val/test/transfer/blind sin fuga en v0.1 (agrupación insuficiente por hash de texto)
+- [x] v0.2: familias completas en una partición; verificación automática 0 colisiones exactas/normalizadas/de familia
+- [x] Manifiestos JSON con hashes SHA-256 por partición del dataset v0.2 (`data/processed/semantic_v0.2/manifest.json`; verificar con `scripts/build_semantic_v02.py --verify`)
+- [x] Métricas base por fenómeno en v0.2: negación, condición (si/aunque/indirecta), modalidad, referencias, ambigüedad, litotes (`experiments/E001_baselines_v02/README.md`)
+- [x] Benchmark CPU en v0.2: latencia P50/P95/P99 y throughput (P99 ~9,4–10 ms; modelo ~793 KB)
+- [ ] Métricas de elipsis (no anotada específicamente en v0.2) y ampliación a recursos externos
 
-#### 0.7 Benchmark baselines E001 en dataset expandido (Mar 2027)
-- [ ] Re-ejecutar E001 (TF-IDF + LogReg/SVM + reglas + híbrido) sobre el dataset expandido
-- [ ] Comparar contra baselines v0.1 y registrar métricas por fenómeno y partición
-- [ ] Documentar resultados y decisiones de arquitectura para Fase 1
+#### 0.7 Benchmark baselines E001 en dataset expandido (Mar 2027) — 🟡 v0.2
+- [x] Re-ejecutar E001 (TF-IDF + LogReg/SVM + reglas) sobre v0.2 (`scripts/eval_semantic_v02.py`)
+- [x] Registrar métricas por partición y fenómeno: test macro-F1 0.6574 / accuracy 0.7590 (SVM); 0.6230 / 0.6627 (LogReg); transfer 0.6432 / blind 0.5693 (SVM); reglas negación F1 0.967, pregunta F1 0.833
+- [ ] Híbrido E001, comparación formal v0.1→v0.2 y decisiones de arquitectura para Fase 1 (v0.1 tenía etiquetas únicas no vistas; macro-F1 0.0)
 
 ### Criterios de Salida Fase 0
 > - Inventario legal completo para los 10 recursos prioritarios curados
 > - Recursos abiertos descargados, hasheados (SHA-256) y verificables mediante manifiestos
-> - Dataset semántico ≥ 2.000 ejemplos con anotaciones completas (v0.1: 48, en expansión)
+> - Dataset semántico ≥ 2.000 ejemplos con anotaciones completas (v0.2: 560 rule-labeled; anotación humana pendiente)
 > - Particiones verificadas sin fuga + manifiestos SHA-256
 > - Métricas base por fenómeno establecidas
 > - Baselines E001 reproducibles en nuevo dataset

@@ -45,6 +45,17 @@ Ejemplos:
     )
     analyze.add_argument("--lang", default="es", help="Idioma (default: es)")
     analyze.add_argument("--budget", type=float, help="Presupuesto inferencia (ms)")
+    analyze.add_argument(
+        "--model",
+        type=Path,
+        help="Ruta opcional a modelo TFIDFBaseline (.pkl) para intención",
+    )
+    analyze.add_argument(
+        "--abstain-threshold",
+        type=float,
+        default=0.7,
+        help="Umbral de confianza para abstención (default: 0.7)",
+    )
     analyze.add_argument("--json", action="store_true", help="Salida JSON compacta")
 
     # version
@@ -70,22 +81,65 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         inference_budget_ms=args.budget,
     )
 
-    # TODO: Pipeline real - por ahora salida vacía de ejemplo
-    from ncl.core.schema import UtteranceAnalysis, DialogueUpdate, Decision
-    from ncl.core.schema import CommunicativeAct, Polarity
+    import time
 
+    from ncl.bayesian import should_abstain
+    from ncl.core.schema import Decision, DialogueUpdate, IntentCandidate, UtteranceAnalysis
+    from ncl.models.baseline import TFIDFBaseline, rule_based_analysis
+
+    start = time.perf_counter()
+    rules = rule_based_analysis(inp.text)
+    components_used = ["rules_es_v0.1"]
+    intent_candidates: list[IntentCandidate] = []
+    abstain = False
+    abstain_reason: str | None = None
+    recommended_next_step = "responder"
+    needs_clarification = False
+
+    if args.model is not None:
+        if not args.model.exists():
+            print(f"Modelo no encontrado: {args.model}", file=sys.stderr)
+            return 1
+        model = TFIDFBaseline.load(args.model)
+        ml_result = model.predict_single(inp.text)
+        components_used.append("tfidf_baseline")
+        intent_candidates = [
+            IntentCandidate(label=alt["label"], confidence=round(float(alt["confidence"]), 4))
+            for alt in ml_result["alternatives"]
+        ]
+        top_conf = float(ml_result["confidence"])
+        if should_abstain(top_conf, threshold=args.abstain_threshold):
+            abstain = True
+            needs_clarification = True
+            abstain_reason = (
+                f"confianza {top_conf:.3f} inferior al umbral {args.abstain_threshold:.3f}"
+            )
+            recommended_next_step = "pedir_aclaracion"
+
+    elapsed_ms = (time.perf_counter() - start) * 1000.0
     utterance = UtteranceAnalysis(
-        text=args.text,
-        language=args.lang,
-        acts=[CommunicativeAct.QUESTION] if "?" in args.text else [CommunicativeAct.INFORM],
-        polarity=Polarity.UNKNOWN,
+        text=inp.text,
+        language=inp.language,
+        acts=rules["acts"],
+        intent_candidates=intent_candidates,
+        polarity=rules["polarity"],
+        modality=rules["modality"],
+        conditions=rules["conditions"],
+        evidence=rules["evidence"],
     )
 
     output = NCLOutput(
         utterance=utterance,
         dialogue_update=DialogueUpdate(),
-        decision=Decision(recommended_next_step="responder"),
-        components_used=["stub"],
+        decision=Decision(
+            recommended_next_step=recommended_next_step,
+            needs_clarification=needs_clarification,
+            abstain=abstain,
+            abstain_reason=abstain_reason,
+            confidence_threshold_met=not abstain,
+        ),
+        components_used=components_used,
+        processing_time_ms=round(elapsed_ms, 3),
     )
 
     if args.json:

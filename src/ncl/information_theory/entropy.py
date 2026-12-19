@@ -22,13 +22,13 @@ def shannon_entropy(probs: List[float]) -> float:
 
 
 def conditional_entropy(joint_probs: Dict[Tuple, float], marginal_probs: Dict[any, float]) -> float:
-    """Entropía condicional H(Y|X)."""
+    """Entropía condicional H(Y|X) = -Σ p(x,y) log₂ p(y|x) = Σ p(x,y) log₂ (p(x)/p(x,y))."""
     h = 0.0
-    for (x, y), p_xy in joint_probs.items():
-        p_x = marginal_probs.get(x, 0)
+    for (x, _y), p_xy in joint_probs.items():
+        p_x = marginal_probs.get(x, 0.0)
         if p_x > 0 and p_xy > 0:
             h += p_xy * math.log2(p_x / p_xy)
-    return -h
+    return h
 
 
 def mutual_information(joint_probs: Dict[Tuple, float],

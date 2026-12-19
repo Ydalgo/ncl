@@ -2,7 +2,7 @@
 
 > **Principio**: No se incorpora ningún dataset al entrenamiento hasta disponer de ficha de procedencia completa (versión, licencia, restricciones, campos, duplicados, hash SHA-256).
 
-> **Estado**: v2.1 — 2026-12-19. Datos descargados en `data/raw/`, manifiestos SHA-256 versionados en `data/manifests/` (ver `data/manifests/INDEX.json`) y catálogo legible en `dataset/SOURCES.md`.
+> **Estado**: v2.2 — 2026-12-19. Datos descargados en `data/raw/` (8 recursos; Wikipedia: muestra lote 1), manifiestos SHA-256 versionados en `data/manifests/` (ver `data/manifests/INDEX.json`), catálogo legible en `dataset/SOURCES.md` y dataset semántico v0.2 en `data/processed/semantic_v0.2/`.
 
 ---
 
@@ -156,6 +156,16 @@
 5. **Particiones**: Train/Val/Test/Transfer/Blind **sin fuga** (agrupar por familia/plantilla/fuente).
 6. **Trazabilidad**: SHA-256 de cada partición, manifiesto JSON.
 
+### Estado v0.2 (2026-12-19)
+
+- **Dataset**: `data/processed/semantic_v0.2/` — **560 ejemplos**, **185 familias adversariales**, taxonomía gruesa `intent_group` de **14 clases**.
+- **Particiones sin fuga** (familias completas en una sola partición): train=325 · val=58 · test=83 · transfer=49 · blind=45. Verificación: 0 colisiones exactas, 0 normalizadas, 0 de familia, 0 IDs duplicados.
+- **Cobertura**: todos los grupos con ≥2 ejemplos en test y ≥3 en train; 177 ejemplos con negación, 168 con condición no directa, 403 con modalidad, 34 con referencias, 2 ambiguos y 2 litotes.
+- **Corrección v0.1**: v0.1 dividía por hash del texto y filtraba familias adversariales entre particiones; v0.2 agrupa por `adversarial_family` y lo verifica automáticamente.
+- **Trazabilidad**: `data/processed/semantic_v0.2/manifest.json` con SHA-256 por archivo y verificación `python scripts/build_semantic_v02.py --verify`.
+- **E001 v0.2** (`experiments/E001_baselines_v02/README.md`): test macro-F1 0.6574 / accuracy 0.7590 con TF-IDF + LinearSVM calibrado (LogReg: 0.6230 / 0.6627); reglas E001: negación F1 0.967, pregunta F1 0.833, condición F1 0.143 (detecta solo disparadores léxicos). Latencia P99 < 15 ms en CPU.
+- **Limitación**: etiquetas anotadas por reglas/plantillas (sin revisión humana independiente todavía); test válido como baseline reproducible, no como evaluación ciega definitiva.
+
 ---
 
 ## Estructura de Dataset Recomendada para NCL
@@ -180,12 +190,14 @@ NCL/
 ├── SOURCES.md                   # Catálogo de fuentes (raíz)
 ├── data/
 │   ├── raw/                     # Descargas locales (ignorado por git)
-│   └── manifests/               # Manifiestos SHA-256 versionados
+│   ├── manifests/               # Manifiestos SHA-256 versionados
+│   └── processed/
+│       └── semantic_v0.2/       # Dataset semántico propio versionado (560 ejemplos)
 ```
 
 > **Nota Windows**: en el layout original `licenses/` y `LICENSES/` colisionan en sistemas de archivos insensibles a mayúsculas; se usa el directorio `LICENSES/` existente (estándar REUSE) para todos los textos de licencia.
 >
-> **Nota de almacenamiento**: `dataset/` contiene el esqueleto documental y los README por carpeta (versionados); los corpus pesados se almacenan en `data/raw/<Recurso>/` (ignorado por git) y se mapean a las carpetas lógicas de `dataset/`.
+> **Nota de almacenamiento**: `dataset/` contiene el esqueleto documental y los README por carpeta (versionados); los corpus externos pesados se almacenan en `data/raw/<Recurso>/` (ignorado por git) y se mapean a las carpetas lógicas de `dataset/`. Los manifiestos SHA-256 y el dataset semántico propio v0.2 (tamaño reducido y generación determinista) sí se versionan.
 
 ### Metadatos mínimos por registro
 
@@ -211,7 +223,7 @@ NCL/
 | 1 | **Spanish WordNet MCR 3.0** | CC BY 3.0 | 4 | ✅ Descargado (espejo NLTK) | Relaciones semánticas, sinonimia, jerarquías |
 | 2 | **AnCora UD Spanish** | CC BY 4.0 | 4 | ✅ Descargado | Sintaxis, dependencias, NER |
 | 3 | **Spanish GSD (UD)** | CC BY-SA 4.0 | 4 | ✅ Descargado | Sintaxis, dependencias cross-domain |
-| 4 | **Wikipedia ES dump** | CC BY-SA 4.0 | 4 | ⏳ Pendiente (tamaño) | Vocabulario general, definiciones |
+| 4 | **Wikipedia ES dump** | CC BY-SA 4.0 | 4 | ✅ Descargado (muestra lote 1, 2 archivos / 323,4 MB) | Vocabulario general, definiciones |
 | 5 | **Tatoeba ES** | CC BY 2.0 FR | 4 | ✅ Descargado (sin audio) | Equivalencias semánticas, traducciones |
 | 6 | **TDX Thesis Corpus** | CC BY 4.0 | 4 | ✅ Descargado | Terminología académica especializada |
 | 7 | **Spanish NLP Corpus (Wiki)** | CC BY 4.0 | 4 | ✅ Descargado | Vocabulario general escrito |
@@ -234,9 +246,9 @@ NCL/
 | Tatoeba ES | 3 | 17,7 MB | `data/manifests/tatoeba_es.manifest.json` |
 | Spanish NLP Corpus | 1 | 154,8 MB | `data/manifests/spanish_nlp_corpus.manifest.json` |
 | TDX Thesis Spanish Corpus | 1 | 1,59 GB | `data/manifests/tdx_thesis_es.manifest.json` |
-| Wikipedia ES dump | 0 | — | ⏳ Pendiente (dump multi-GB) |
+| Wikipedia ES dump (muestra multistream lote 1) | 2 | 323,4 MB | `data/manifests/wikipedia_es.manifest.json` |
 
-Los hashes SHA-256 se recalculan con `python scripts/generate_manifests.py --check` y el índice agregado está en `data/manifests/INDEX.json` (7 recursos, 25 archivos, ~1,86 GB).
+Los hashes SHA-256 se recalculan con `python scripts/generate_manifests.py --check` y el índice agregado está en `data/manifests/INDEX.json` (8 recursos, 27 archivos, 2.183.075.749 bytes). La muestra de Wikipedia cubre `p1`–`p159400` (70.084 entradas de índice) y su dump completo multi-GB no se descarga en Fase 0.
 
 ---
 
@@ -303,14 +315,14 @@ Para cada recurso incorporado, rellenar:
 | Hito | Descripción | Responsable | Fecha objetivo | Estado |
 |------|-------------|-------------|----------------|--------|
 | 0.1 | Completar fichas procedencia de los 10 recursos prioritarios | Ydalgo | Ene 2027 | ✅ 12 fichas creadas |
-| 0.2 | Descargar recursos CC BY/CC BY-SA/CC0 (WordNet, AnCora, GSD, PUD, Tatoeba, TDX, NLP Corpus) | Ydalgo | Ene 2027 | ✅ 7/8 (falta Wikipedia) |
+| 0.2 | Descargar recursos CC BY/CC BY-SA/CC0 (WordNet, AnCora, GSD, PUD, Tatoeba, TDX, NLP Corpus, Wikipedia) | Ydalgo | Ene 2027 | ✅ 8/8 (Wikipedia: muestra lote 1) |
 | 0.3 | Contactar CORMA (autores Zenodo) / RAE (CORPES) / ESLORA (formulario) | Ydalgo | Ene 2027 | ⏳ Pendiente (formularios web/teléfono; sin emails) |
 | 0.4 | Descargar, hashear (SHA-256), almacenar en `data/raw/` | Ydalgo | Ene 2027 | ✅ Completado |
 | 0.5 | Registrar manifiestos en `data/manifests/` con SHA-256 | Ydalgo | Ene 2027 | ✅ Completado |
-| 0.6 | Descargar Wikipedia ES (dump completo o muestra representativa) y registrar manifiesto | Ydalgo | Ene 2027 | ⏳ Pendiente |
-| 0.7 | Expandir dataset semántico v0.1 → 2.000-5.000 (patrones + CC BY + sintético) | Ydalgo | Feb 2027 | ⏳ Pendiente |
-| 0.8 | Particiones train/val/test/transfer/blind sin fuga + manifiestos SHA-256 + benchmark E001 | Ydalgo | Feb-Mar 2027 | ⏳ Pendiente |
+| 0.6 | Descargar Wikipedia ES (dump completo o muestra representativa) y registrar manifiesto | Ydalgo | Ene 2027 | ✅ Muestra lote 1 (70.084 entradas) descargada y verificada |
+| 0.7 | Expandir dataset semántico v0.1 → 2.000-5.000 (patrones + CC BY + sintético) | Ydalgo | Feb 2027 | 🟡 v0.2: 560 ejemplos (14 clases, 185 familias); pendiente ampliación y anotación humana |
+| 0.8 | Particiones train/val/test/transfer/blind sin fuga + manifiestos SHA-256 + benchmark E001 | Ydalgo | Feb-Mar 2027 | 🟡 v0.2 ejecutado (test provisional sin anotación humana) |
 
 ---
 
-*Última actualización: 2026-12-19 — v2.1 (limpieza de duplicados + estado real de descargas/manifiestos).*
+*Última actualización: 2026-12-19 — v2.2 (Wikipedia lote 1, dataset semántico v0.2 y E001 v0.2).*

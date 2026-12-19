@@ -17,7 +17,7 @@ dataset/
 ├── sentences/
 │   └── tatoeba/                   # Tatoeba ES frases + enlaces (CC BY 2.0 FR)
 ├── general/
-│   ├── wikipedia/                 # Wikipedia ES dump (CC BY-SA 4.0) — pendiente
+│   ├── wikipedia/                 # Wikipedia ES dump (CC BY-SA 4.0) — muestra lote 1
 │   └── spanish_nlp_corpus/        # Spanish NLP Corpus (CC BY 4.0)
 └── academic/
     └── tdx/                       # TDX Thesis Spanish Corpus (CC BY 4.0)
@@ -32,7 +32,7 @@ dataset/
 | `syntax/spanish_gsd/` | `Spanish_GSD_UD/` | `spanish_gsd_ud.manifest.json` |
 | `syntax/spanish_pud/` | `Spanish_PUD_UD/` | `spanish_pud_ud.manifest.json` |
 | `sentences/tatoeba/` | `Tatoeba_ES/` | `tatoeba_es.manifest.json` |
-| `general/wikipedia/` | `Wikipedia_ES/` (pendiente) | `wikipedia_es.manifest.json` (pendiente) |
+| `general/wikipedia/` | `Wikipedia_ES/` (muestra lote 1) | `wikipedia_es.manifest.json` |
 | `general/spanish_nlp_corpus/` | `Spanish_NLP_Corpus/` | `spanish_nlp_corpus.manifest.json` |
 | `academic/tdx/` | `TDX_Thesis_Spanish_Corpus/` | `tdx_thesis_es.manifest.json` |
 
@@ -40,7 +40,8 @@ Los textos de licencias de terceros están en `LICENSES/` (raíz del repositorio
 
 ## Reglas
 
-1. Ningún corpus se copia al repositorio git; solo se versionan README, catálogo de fuentes y manifiestos SHA-256.
+1. Ningún corpus externo se copia al repositorio git; se versionan README, catálogo de fuentes, manifiestos SHA-256 y el dataset semántico propio v0.2 (`data/processed/semantic_v0.2/`, reducido y determinista); el resto de `data/processed/` está ignorado.
 2. Cada alta nueva requiere: ficha legal en `docs/FICHAS_LEGALES/`, entrada en `dataset/SOURCES.md`, descarga en `data/raw/` y manifiesto generado con `python scripts/generate_manifests.py`.
 3. Los pipelines de investigación (CC BY-NC / permisos especiales) y comercial (CC BY / CC0 / CC BY-SA con ShareAlike cumplido) se mantienen separados.
 4. Licencias NC/ND no se mezclan con el pipeline comercial; los textos raw con copyright de terceros (AnCora, TDX, Wikipedia) no se redistribuyen.
+5. Dataset semántico propio v0.2 (560 ejemplos, 14 clases `intent_group`, particiones sin fuga y manifiesto SHA-256): `data/processed/semantic_v0.2/`; generador `scripts/build_semantic_v02.py`; evaluación E001 v0.2 en `experiments/E001_baselines_v02/`.

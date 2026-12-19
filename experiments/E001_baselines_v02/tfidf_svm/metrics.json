@@ -1,0 +1,823 @@
+{
+  "experiment": "E001_baselines_v02",
+  "model": "tfidf_svm",
+  "config": {
+    "tfidf_word_ngram_range": [
+      1,
+      2
+    ],
+    "tfidf_char_ngram_range": [
+      3,
+      5
+    ],
+    "tfidf_max_features": 10000,
+    "tfidf_min_df": 2,
+    "classifier": "svm",
+    "calibrate": true,
+    "confidence_threshold": 0.7
+  },
+  "dataset_version": "0.2.0",
+  "n_train": 325,
+  "n_test": 83,
+  "class_labels": [
+    "aceptar",
+    "autorizar",
+    "corregir",
+    "delegar",
+    "evaluar",
+    "expresar_deseo",
+    "informar",
+    "ordenar",
+    "posponer",
+    "preguntar",
+    "prohibir",
+    "rechazar",
+    "solicitar",
+    "sugerir"
+  ],
+  "per_split": {
+    "test": {
+      "count": 83,
+      "macro_f1": 0.6574380350226215,
+      "micro_f1": 0.7590361445783133,
+      "weighted_f1": 0.7192912456387408,
+      "accuracy": 0.7590361445783133,
+      "calibration": {
+        "ece": 0.2504,
+        "brier_top1": 0.1851,
+        "selective_at_0_5": {
+          "threshold": 0.5,
+          "coverage": 0.6024096385542169,
+          "abstain_rate": 0.3975903614457831,
+          "selective_accuracy": 0.92,
+          "selective_risk": 0.07999999999999996
+        }
+      },
+      "classification_report": {
+        "aceptar": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "autorizar": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        },
+        "corregir": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "delegar": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "evaluar": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 4.0
+        },
+        "expresar_deseo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "informar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "ordenar": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1-score": 0.5454545454545454,
+          "support": 6.0
+        },
+        "posponer": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 3.0
+        },
+        "preguntar": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1-score": 0.9,
+          "support": 10.0
+        },
+        "prohibir": {
+          "precision": 0.55,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.6875,
+          "support": 12.0
+        },
+        "rechazar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "solicitar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "sugerir": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "accuracy": 0.7590361445783133,
+        "macro avg": {
+          "precision": 0.6523809523809524,
+          "recall": 0.6940476190476191,
+          "f1-score": 0.6574380350226215,
+          "support": 83.0
+        },
+        "weighted avg": {
+          "precision": 0.7042168674698795,
+          "recall": 0.7590361445783133,
+          "f1-score": 0.7192912456387408,
+          "support": 83.0
+        }
+      },
+      "phenomena": {
+        "all": {
+          "count": 83,
+          "accuracy": 0.7590361445783133,
+          "macro_f1": 0.6574380350226215
+        },
+        "has_negation": {
+          "count": 29,
+          "accuracy": 0.6206896551724138,
+          "macro_f1": 0.47916666666666663
+        },
+        "no_negation": {
+          "count": 54,
+          "accuracy": 0.8333333333333334,
+          "macro_f1": 0.7781582054309326
+        },
+        "condition_non_direct": {
+          "count": 26,
+          "accuracy": 0.7307692307692307,
+          "macro_f1": 0.54
+        },
+        "condition_si": {
+          "count": 2,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "condition_aunque": {
+          "count": 4,
+          "accuracy": 0.5,
+          "macro_f1": 0.3333333333333333
+        },
+        "indirect": {
+          "count": 11,
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "has_modality": {
+          "count": 59,
+          "accuracy": 0.864406779661017,
+          "macro_f1": 0.6612065878983172
+        },
+        "has_references": {
+          "count": 15,
+          "accuracy": 0.7333333333333333,
+          "macro_f1": 0.7047619047619047
+        },
+        "ambiguous": {
+          "count": 0,
+          "accuracy": null,
+          "macro_f1": null
+        },
+        "litotes": {
+          "count": 0,
+          "accuracy": null,
+          "macro_f1": null
+        }
+      }
+    },
+    "val": {
+      "count": 58,
+      "macro_f1": 0.6544017607042817,
+      "micro_f1": 0.8275862068965517,
+      "weighted_f1": 0.7920844199748864,
+      "accuracy": 0.8275862068965517,
+      "calibration": {
+        "ece": 0.2705,
+        "brier_top1": 0.1872,
+        "selective_at_0_5": {
+          "threshold": 0.5,
+          "coverage": 0.603448275862069,
+          "abstain_rate": 0.39655172413793105,
+          "selective_accuracy": 0.9428571428571428,
+          "selective_risk": 0.05714285714285716
+        }
+      },
+      "classification_report": {
+        "aceptar": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "autorizar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "corregir": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "delegar": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "evaluar": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1-score": 0.5714285714285714,
+          "support": 2.0
+        },
+        "expresar_deseo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "informar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "ordenar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "posponer": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "preguntar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        },
+        "prohibir": {
+          "precision": 0.7,
+          "recall": 1.0,
+          "f1-score": 0.8235294117647058,
+          "support": 7.0
+        },
+        "rechazar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "solicitar": {
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1-score": 0.9333333333333333,
+          "support": 7.0
+        },
+        "sugerir": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "accuracy": 0.8275862068965517,
+        "macro avg": {
+          "precision": 0.6767857142857144,
+          "recall": 0.7023809523809523,
+          "f1-score": 0.6544017607042817,
+          "support": 58.0
+        },
+        "weighted avg": {
+          "precision": 0.7987068965517242,
+          "recall": 0.8275862068965517,
+          "f1-score": 0.7920844199748864,
+          "support": 58.0
+        }
+      }
+    },
+    "transfer": {
+      "count": 49,
+      "macro_f1": 0.6431772709083633,
+      "micro_f1": 0.8163265306122449,
+      "weighted_f1": 0.7579717601326244,
+      "accuracy": 0.8163265306122449,
+      "calibration": {
+        "ece": 0.2591,
+        "brier_top1": 0.1554,
+        "selective_at_0_5": {
+          "threshold": 0.5,
+          "coverage": 0.7346938775510204,
+          "abstain_rate": 0.26530612244897955,
+          "selective_accuracy": 0.9444444444444444,
+          "selective_risk": 0.05555555555555558
+        }
+      },
+      "classification_report": {
+        "aceptar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "autorizar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "corregir": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "delegar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1.0
+        },
+        "evaluar": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "expresar_deseo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "informar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "ordenar": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 6.0
+        },
+        "posponer": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 1.0
+        },
+        "preguntar": {
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1-score": 0.8235294117647058,
+          "support": 8.0
+        },
+        "prohibir": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 6.0
+        },
+        "rechazar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "solicitar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1.0
+        },
+        "sugerir": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "accuracy": 0.8163265306122449,
+        "macro avg": {
+          "precision": 0.603174603174603,
+          "recall": 0.7053571428571429,
+          "f1-score": 0.6431772709083633,
+          "support": 49.0
+        },
+        "weighted avg": {
+          "precision": 0.7154195011337868,
+          "recall": 0.8163265306122449,
+          "f1-score": 0.7579717601326244,
+          "support": 49.0
+        }
+      }
+    },
+    "blind": {
+      "count": 45,
+      "macro_f1": 0.5693354264782836,
+      "micro_f1": 0.8,
+      "weighted_f1": 0.7505901505901506,
+      "accuracy": 0.8,
+      "calibration": {
+        "ece": 0.281,
+        "brier_top1": 0.1526,
+        "selective_at_0_5": {
+          "threshold": 0.5,
+          "coverage": 0.6666666666666666,
+          "abstain_rate": 0.33333333333333337,
+          "selective_accuracy": 0.9666666666666667,
+          "selective_risk": 0.033333333333333326
+        }
+      },
+      "classification_report": {
+        "aceptar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "autorizar": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 4.0
+        },
+        "corregir": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "delegar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "evaluar": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "expresar_deseo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "informar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "ordenar": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "posponer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1.0
+        },
+        "preguntar": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1-score": 0.9230769230769231,
+          "support": 6.0
+        },
+        "prohibir": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 6.0
+        },
+        "rechazar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "solicitar": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "sugerir": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "accuracy": 0.8,
+        "macro avg": {
+          "precision": 0.5433673469387755,
+          "recall": 0.625,
+          "f1-score": 0.5693354264782836,
+          "support": 45.0
+        },
+        "weighted avg": {
+          "precision": 0.7253968253968253,
+          "recall": 0.8,
+          "f1-score": 0.7505901505901506,
+          "support": 45.0
+        }
+      }
+    }
+  },
+  "test_phenomena": {
+    "all": {
+      "count": 83,
+      "accuracy": 0.7590361445783133,
+      "macro_f1": 0.6574380350226215
+    },
+    "has_negation": {
+      "count": 29,
+      "accuracy": 0.6206896551724138,
+      "macro_f1": 0.47916666666666663
+    },
+    "no_negation": {
+      "count": 54,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.7781582054309326
+    },
+    "condition_non_direct": {
+      "count": 26,
+      "accuracy": 0.7307692307692307,
+      "macro_f1": 0.54
+    },
+    "condition_si": {
+      "count": 2,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "condition_aunque": {
+      "count": 4,
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333
+    },
+    "indirect": {
+      "count": 11,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "has_modality": {
+      "count": 59,
+      "accuracy": 0.864406779661017,
+      "macro_f1": 0.6612065878983172
+    },
+    "has_references": {
+      "count": 15,
+      "accuracy": 0.7333333333333333,
+      "macro_f1": 0.7047619047619047
+    },
+    "ambiguous": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null
+    },
+    "litotes": {
+      "count": 0,
+      "accuracy": null,
+      "macro_f1": null
+    }
+  },
+  "rules_on_test": {
+    "negation_detection": {
+      "precision": 0.9354838709677419,
+      "recall": 1.0,
+      "f1": 0.9666666666666667,
+      "support": 29,
+      "predicted": 31
+    },
+    "condition_detection": {
+      "precision": 1.0,
+      "recall": 0.23076923076923078,
+      "f1": 0.375,
+      "support": 26,
+      "predicted": 6
+    },
+    "question_detection": {
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1": 0.8333333333333334,
+      "support": 10,
+      "predicted": 14
+    }
+  },
+  "benchmark_test": {
+    "train_seconds": 0.118919,
+    "single_predict_repeats": 200,
+    "latency_ms": {
+      "mean": 7.183,
+      "p50": 6.9357,
+      "p95": 8.9331,
+      "p99": 10.0792,
+      "min": 6.1656,
+      "max": 11.3193
+    },
+    "batch_size": 83,
+    "batch_seconds": 0.013505,
+    "throughput_examples_per_second": 6145.78
+  },
+  "model_size_bytes": 811801,
+  "errors_test": [
+    {
+      "id": "v02_00384",
+      "text": "Me apunto.",
+      "gold": "aceptar",
+      "predicted": "evaluar",
+      "confidence": 0.518,
+      "family": "acc_09"
+    },
+    {
+      "id": "v02_00385",
+      "text": "No me apunto.",
+      "gold": "rechazar",
+      "predicted": "evaluar",
+      "confidence": 0.4095,
+      "family": "acc_09"
+    },
+    {
+      "id": "v02_00394",
+      "text": "Puedes usar el ordenador.",
+      "gold": "autorizar",
+      "predicted": "ordenar",
+      "confidence": 0.2764,
+      "family": "perm_usar_ordenador"
+    },
+    {
+      "id": "v02_00402",
+      "text": "Más bien es azul, no verde.",
+      "gold": "corregir",
+      "predicted": "prohibir",
+      "confidence": 0.1929,
+      "family": "corr_color"
+    },
+    {
+      "id": "v02_00403",
+      "text": "No son las tres, son las dos.",
+      "gold": "corregir",
+      "predicted": "prohibir",
+      "confidence": 0.5673,
+      "family": "corr_hora"
+    },
+    {
+      "id": "v02_00404",
+      "text": "Corrección: son las dos, no las tres.",
+      "gold": "corregir",
+      "predicted": "prohibir",
+      "confidence": 0.5855,
+      "family": "corr_hora"
+    },
+    {
+      "id": "v02_00421",
+      "text": "La tienda cierra a las nueve.",
+      "gold": "informar",
+      "predicted": "ordenar",
+      "confidence": 0.4111,
+      "family": "info_11"
+    },
+    {
+      "id": "v02_00422",
+      "text": "La tienda no cierra a las nueve.",
+      "gold": "informar",
+      "predicted": "prohibir",
+      "confidence": 0.4036,
+      "family": "info_11"
+    },
+    {
+      "id": "v02_00423",
+      "text": "El tren sale a las ocho.",
+      "gold": "informar",
+      "predicted": "preguntar",
+      "confidence": 0.4061,
+      "family": "info_02"
+    },
+    {
+      "id": "v02_00424",
+      "text": "El tren no sale a las ocho.",
+      "gold": "informar",
+      "predicted": "prohibir",
+      "confidence": 0.3594,
+      "family": "info_02"
+    },
+    {
+      "id": "v02_00425",
+      "text": "María trabaja en Madrid.",
+      "gold": "informar",
+      "predicted": "delegar",
+      "confidence": 0.3326,
+      "family": "info_09"
+    },
+    {
+      "id": "v02_00426",
+      "text": "María no trabaja en Madrid.",
+      "gold": "informar",
+      "predicted": "prohibir",
+      "confidence": 0.3522,
+      "family": "info_09"
+    },
+    {
+      "id": "v02_00427",
+      "text": "Hazlo mañana.",
+      "gold": "ordenar",
+      "predicted": "informar",
+      "confidence": 0.44,
+      "family": "temp_hazlo"
+    },
+    {
+      "id": "v02_00428",
+      "text": "No lo hagas mañana.",
+      "gold": "prohibir",
+      "predicted": "informar",
+      "confidence": 0.314,
+      "family": "temp_hazlo"
+    },
+    {
+      "id": "v02_00429",
+      "text": "Hazlo ahora.",
+      "gold": "ordenar",
+      "predicted": "informar",
+      "confidence": 0.2943,
+      "family": "temp_hazlo"
+    },
+    {
+      "id": "v02_00437",
+      "text": "Hazlo.",
+      "gold": "ordenar",
+      "predicted": "informar",
+      "confidence": 0.1692,
+      "family": "imp_hacerlo"
+    },
+    {
+      "id": "v02_00454",
+      "text": "¿Hablas inglés?",
+      "gold": "preguntar",
+      "predicted": "posponer",
+      "confidence": 0.2121,
+      "family": "q_misc_7"
+    },
+    {
+      "id": "v02_00455",
+      "text": "Aunque haya alternativa, prefiero no.",
+      "gold": "rechazar",
+      "predicted": "prohibir",
+      "confidence": 0.5506,
+      "family": "rech_condicional"
+    },
+    {
+      "id": "v02_00456",
+      "text": "Aunque sea fácil, no quiero.",
+      "gold": "rechazar",
+      "predicted": "prohibir",
+      "confidence": 0.2896,
+      "family": "rech_condicional"
+    },
+    {
+      "id": "v02_00466",
+      "text": "No, mejor no.",
+      "gold": "rechazar",
+      "predicted": "prohibir",
+      "confidence": 0.258,
+      "family": "acc_01"
+    }
+  ]
+}
