@@ -2,22 +2,35 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-NCL Core — Esquemas, ontología y pipeline principal.
+NCL Core — Esquemas, interfaces, perfiles de ejecución y pipeline principal.
 """
 
+from .interfaces import (
+    ConfidenceEstimator,
+    DialogueStateManager,
+    ExecutionProfile,
+    LinguisticAnalyzer,
+    LinguisticResult,
+    SemanticInterpreter,
+    TokenInfo,
+)
 from .schema import (
-    NCLInput,
-    NCLOutput,
-    UtteranceAnalysis,
-    DialogueUpdate,
+    CommunicativeAct,
     Decision,
+    DialogueItemStatus,
+    DialogueUpdate,
+    Entity,
     EvidenceSpan,
     IntentCandidate,
-    Entity,
-    Reference,
-    CommunicativeAct,
-    Polarity,
     ModalityType,
+    NCLInput,
+    NCLOutput,
+    Polarity,
+    Reference,
+    SemanticAction,
+    SemanticCondition,
+    UncertaintyStatus,
+    UtteranceAnalysis,
 )
 
 __all__ = [
@@ -33,4 +46,15 @@ __all__ = [
     "CommunicativeAct",
     "Polarity",
     "ModalityType",
+    "UncertaintyStatus",
+    "DialogueItemStatus",
+    "SemanticCondition",
+    "SemanticAction",
+    "ExecutionProfile",
+    "TokenInfo",
+    "LinguisticResult",
+    "LinguisticAnalyzer",
+    "SemanticInterpreter",
+    "DialogueStateManager",
+    "ConfidenceEstimator",
 ]

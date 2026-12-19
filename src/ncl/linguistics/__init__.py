@@ -2,8 +2,13 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Lingüística y Reglas para Español.
+Lingüística y análisis de alcance para español (NCL Micro).
 """
 
-# Placeholder - implementar spanish_rules.py, morphology.py, patterns.py
-__all__ = []
+from .negation import NegationSpan, NegationType, analyze_negation_scope
+
+__all__ = [
+    "NegationSpan",
+    "NegationType",
+    "analyze_negation_scope",
+]

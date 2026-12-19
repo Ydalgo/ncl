@@ -64,9 +64,20 @@ CONDITION_PATTERNS = [
     r"\bcon\s+tal\s+de\b",
     r"\bexcepto\s+si\b",
     r"\bsolo\s+si\b",
+    r"\ben\s+caso\s+de\b",
+]
+
+TEMPORAL_PATTERNS = [
     r"\bcuando\b",
     r"\bmientras\b",
-    r"\ben\s+caso\s+de\b",
+    r"\bantes\s+de\b",
+    r"\bdespu[eé]s\s+de\b",
+    r"\bhasta\s+que\b",
+    r"\bdesde\s+que\b",
+    r"\bma[nñ]ana\b",
+    r"\bahora\b",
+    r"\bhoy\b",
+    r"\bayer\b",
 ]
 
 MODALITY_OBLIGATION = [r"\bdebe[rs]?\b", r"\btengo\s+que\b", r"\bhay\s+que\b", r"\bes\s+obligatorio\b"]
@@ -87,7 +98,7 @@ QUESTION_PATTERNS = [
 ]
 
 IMPERATIVE_PATTERNS = [
-    r"^\s*(?:haz(?:lo|la|me)?|ve|ven|di(?:me|lo)?|pon(?:lo|la)?|deja(?:lo|la)?|para|cancela(?:lo|la)?|"
+    r"^\s*(?P<verb>haz(?:lo|la|me)?|ve|ven|di(?:me|lo)?|pon(?:lo|la)?|deja(?:lo|la)?|para|cancela(?:lo|la)?|"
     r"env[ií]a(?:lo|la|me)?|manda(?:lo|la|me)?|abre|cierra|borra(?:lo|la)?|crea|guarda(?:lo|la)?|"
     r"busca|muestra(?:me)?|explica(?:me)?|repite(?:lo)?|confirma(?:lo)?|espera|sigue|det[eé]n)\b",
 ]
@@ -119,6 +130,7 @@ def compile_patterns(patterns: List[str]) -> List[re.Pattern]:
 
 NEGATION_REGEX = compile_patterns(NEGATION_PATTERNS)
 CONDITION_REGEX = compile_patterns(CONDITION_PATTERNS)
+TEMPORAL_REGEX = compile_patterns(TEMPORAL_PATTERNS)
 OBLIGATION_REGEX = compile_patterns(MODALITY_OBLIGATION)
 PERMISSION_REGEX = compile_patterns(MODALITY_PERMISSION)
 ABILITY_REGEX = compile_patterns(MODALITY_ABILITY)
@@ -145,6 +157,23 @@ def detect_negation(text: str) -> Tuple[bool, List[EvidenceSpan]]:
                 confidence=0.9
             ))
     return len(evidence) > 0, evidence
+
+
+def detect_temporal(text: str) -> Tuple[bool, List[EvidenceSpan], List[str]]:
+    """Detecta marcadores temporales separados de condiciones lógicas."""
+    evidence = []
+    markers = []
+    for pattern in TEMPORAL_REGEX:
+        for match in pattern.finditer(text):
+            evidence.append(EvidenceSpan(
+                text=match.group(),
+                role="temporal",
+                start_char=match.start(),
+                end_char=match.end(),
+                confidence=0.85
+            ))
+            markers.append(match.group())
+    return len(evidence) > 0, evidence, markers
 
 
 def detect_condition(text: str) -> Tuple[bool, List[EvidenceSpan], List[str]]:
@@ -246,17 +275,17 @@ def detect_question(text: str) -> Tuple[bool, List[EvidenceSpan]]:
 
 
 def detect_imperative(text: str) -> Tuple[bool, List[EvidenceSpan]]:
-    """Detecta imperativos (órdenes/peticiones directas)."""
+    """Detecta imperativos (órdenes/peticiones directas) preservando offsets originales."""
     evidence = []
-    # Heurística simple: verbo al inicio en imperativo
     for pattern in IMPERATIVE_REGEX:
-        match = pattern.search(text.strip())
+        match = pattern.search(text)
         if match:
+            start, end = match.span("verb") if "verb" in match.groupdict() else match.span()
             evidence.append(EvidenceSpan(
-                text=match.group(),
+                text=text[start:end],
                 role="imperativo",
-                start_char=match.start(),
-                end_char=match.end(),
+                start_char=start,
+                end_char=end,
                 confidence=0.7
             ))
     return len(evidence) > 0, evidence
@@ -281,12 +310,13 @@ def rule_based_analysis(text: str) -> Dict[str, Any]:
     """Análisis completo basado en reglas."""
     has_neg, neg_ev = detect_negation(text)
     has_cond, cond_ev, conditions = detect_condition(text)
+    has_temp, temp_ev, temporal = detect_temporal(text)
     modalities, mod_ev = detect_modality(text)
     is_q, q_ev = detect_question(text)
     is_imp, imp_ev = detect_imperative(text)
     has_courtesy, cour_ev = detect_courtesy(text)
 
-    all_evidence = neg_ev + cond_ev + mod_ev + q_ev + imp_ev + cour_ev
+    all_evidence = neg_ev + cond_ev + temp_ev + mod_ev + q_ev + imp_ev + cour_ev
 
     # Determinar acto comunicativo
     acts = []
@@ -320,9 +350,11 @@ def rule_based_analysis(text: str) -> Dict[str, Any]:
         "polarity": polarity,
         "modality": [MODALITY_MAP.get(m, ModalityType.CONDITIONAL) for m in modalities] if modalities else [],
         "conditions": conditions,
+        "temporal": temporal,
         "evidence": all_evidence,
         "has_negation": has_neg,
         "has_condition": has_cond,
+        "has_temporal": has_temp,
         "is_question": is_q,
         "is_imperative": is_imp,
         "has_courtesy": has_courtesy,

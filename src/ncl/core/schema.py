@@ -23,6 +23,31 @@ class Polarity(str, Enum):
     UNKNOWN = "unknown"
 
 
+class UncertaintyStatus(str, Enum):
+    """Distingue ausencia de evidencia frente a ausencia real o ambigüedad."""
+
+    DETECTED = "detected"
+    NOT_DETECTED = "not_detected"
+    NOT_PRESENT = "not_present"
+    NOT_APPLICABLE = "not_applicable"
+    UNKNOWN = "unknown"
+    UNDETERMINABLE = "undeterminable"
+
+
+class DialogueItemStatus(str, Enum):
+    """Ciclo de vida explícito de compromisos, acciones o preferencias."""
+
+    PROPOSED = "proposed"
+    ACCEPTED = "accepted"
+    REJECTED = "rejected"
+    CONDITIONAL = "conditional"
+    PENDING = "pending"
+    SUPERSEDED = "superseded"
+    CANCELLED = "cancelled"
+    COMPLETED = "completed"
+    UNKNOWN = "unknown"
+
+
 class ModalityType(str, Enum):
     CONDITIONAL = "conditional"
     OBLIGATION = "obligation"
@@ -91,6 +116,35 @@ class Reference:
 
 
 @dataclass
+class SemanticCondition:
+    """Condición o concesión estructurada asociada a una acción o proposición."""
+
+    condition_id: str
+    operator: str  # "if", "unless", "although", "only_if", "in_case"
+    subject: Optional[str] = None
+    predicate: Optional[str] = None
+    object: Optional[str] = None
+    polarity: Polarity = Polarity.POSITIVE
+    evidence: list[EvidenceSpan] = field(default_factory=list)
+
+
+@dataclass
+class SemanticAction:
+    """Acción tipada con participantes, restricciones y dependencias."""
+
+    action_id: str
+    action_type: str
+    actor: Optional[str] = None
+    recipient: Optional[str] = None
+    object: Optional[str] = None
+    temporal_constraint: Optional[str] = None
+    conditions: list[str] = field(default_factory=list)
+    dependencies: list[str] = field(default_factory=list)
+    status: DialogueItemStatus = DialogueItemStatus.PROPOSED
+    evidence: list[EvidenceSpan] = field(default_factory=list)
+
+
+@dataclass
 class UtteranceAnalysis:
     """Análisis de una intervención individual."""
     text: str = ""
@@ -101,6 +155,10 @@ class UtteranceAnalysis:
     modality: list[ModalityType] = field(default_factory=list)
     stance: list[str] = field(default_factory=list)
     conditions: list[str] = field(default_factory=list)
+    structured_conditions: list[SemanticCondition] = field(default_factory=list)
+    actions: list[SemanticAction] = field(default_factory=list)
+    temporal_constraints: list[str] = field(default_factory=list)
+    uncertainty_status: UncertaintyStatus = UncertaintyStatus.UNKNOWN
     entities: list[Entity] = field(default_factory=list)
     references: list[Reference] = field(default_factory=list)
     evidence: list[EvidenceSpan] = field(default_factory=list)
@@ -114,6 +172,8 @@ class DialogueUpdate:
     commitments_added: list[str] = field(default_factory=list)
     preferences_added: list[str] = field(default_factory=list)
     references_resolved: list[str] = field(default_factory=list)
+    supersedes: list[str] = field(default_factory=list)
+    item_status: DialogueItemStatus = DialogueItemStatus.UNKNOWN
     topic_shift: bool = False
     new_topic: Optional[str] = None
 

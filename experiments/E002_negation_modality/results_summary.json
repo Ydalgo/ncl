@@ -1,0 +1,165 @@
+{
+  "experiment": "E002_negation_modality",
+  "n_adversarial_negation": 16,
+  "n_temporal_vs_conditional": 6,
+  "regex_negates_main_accuracy": 0.5,
+  "regex_ci_95": [
+    0.25,
+    0.75
+  ],
+  "scope_negates_main_accuracy": 1.0,
+  "scope_ci_95": [
+    1.0,
+    1.0
+  ],
+  "scope_type_accuracy": 1.0,
+  "scope_type_ci_95": [
+    1.0,
+    1.0
+  ],
+  "temporal_vs_conditional_accuracy": 1.0,
+  "temporal_vs_conditional_ci_95": [
+    1.0,
+    1.0
+  ],
+  "details": [
+    {
+      "text": "No quiero hacerlo",
+      "gold_negates_main": true,
+      "regex_pred": true,
+      "scope_pred": true,
+      "gold_type": "direct",
+      "pred_type": "direct"
+    },
+    {
+      "text": "No creo que debas hacerlo",
+      "gold_negates_main": true,
+      "regex_pred": true,
+      "scope_pred": true,
+      "gold_type": "propositional_raising",
+      "pred_type": "propositional_raising"
+    },
+    {
+      "text": "No solo quiero hacerlo",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "additive_only",
+      "pred_type": "additive_only"
+    },
+    {
+      "text": "No sólo es rápido, también barato",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "additive_only",
+      "pred_type": "additive_only"
+    },
+    {
+      "text": "No está mal",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "litotes",
+      "pred_type": "litotes"
+    },
+    {
+      "text": "No es malo",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "litotes",
+      "pred_type": "litotes"
+    },
+    {
+      "text": "No tienes que hacerlo",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "deontic_non_obligation",
+      "pred_type": "deontic_non_obligation"
+    },
+    {
+      "text": "No es obligatorio venir",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "deontic_non_obligation",
+      "pred_type": "deontic_non_obligation"
+    },
+    {
+      "text": "¿No podrías hacerlo?",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "interrogative_polite",
+      "pred_type": "interrogative_polite"
+    },
+    {
+      "text": "¿No sabes qué hora es?",
+      "gold_negates_main": false,
+      "regex_pred": true,
+      "scope_pred": false,
+      "gold_type": "interrogative_polite",
+      "pred_type": "interrogative_polite"
+    },
+    {
+      "text": "No me convence, pero adelante",
+      "gold_negates_main": true,
+      "regex_pred": true,
+      "scope_pred": true,
+      "gold_type": "contrastive",
+      "pred_type": "contrastive"
+    },
+    {
+      "text": "Mejor no",
+      "gold_negates_main": true,
+      "regex_pred": true,
+      "scope_pred": true,
+      "gold_type": "implicit",
+      "pred_type": "implicit"
+    },
+    {
+      "text": "No lo hagas mañana",
+      "gold_negates_main": true,
+      "regex_pred": true,
+      "scope_pred": true,
+      "gold_type": "direct",
+      "pred_type": "direct"
+    },
+    {
+      "text": "Sí, quiero hacerlo",
+      "gold_negates_main": false,
+      "regex_pred": false,
+      "scope_pred": false,
+      "gold_type": "none",
+      "pred_type": "none"
+    },
+    {
+      "text": "Puedes hacerlo",
+      "gold_negates_main": false,
+      "regex_pred": false,
+      "scope_pred": false,
+      "gold_type": "none",
+      "pred_type": "none"
+    },
+    {
+      "text": "Cuando termine, avísame",
+      "gold_negates_main": false,
+      "regex_pred": false,
+      "scope_pred": false,
+      "gold_type": "none",
+      "pred_type": "none"
+    }
+  ],
+  "supported_types": [
+    "direct",
+    "propositional_raising",
+    "additive_only",
+    "litotes",
+    "deontic_non_obligation",
+    "interrogative_polite",
+    "contrastive",
+    "implicit"
+  ]
+}
