@@ -117,7 +117,7 @@ reuse lint
 ## 6. Reporte de Vulnerabilidades
 
 **No abras issue público** para vulnerabilidades de seguridad.
-Envía los detalles a: **ydalgo@proton.me** (PGP disponible en perfil GitHub).
+Envía los detalles a: **[GitHub](https://github.com/Ydalgo)** (PGP disponible en perfil GitHub).
 
 ---
 
@@ -125,7 +125,7 @@ Envía los detalles a: **ydalgo@proton.me** (PGP disponible en perfil GitHub).
 
 Este proyecto sigue el [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 El acoso, lenguaje excluyente o comportamiento inaceptable no se tolera.
-Reportes: **ydalgo@proton.me**
+Reportes: **[GitHub](https://github.com/Ydalgo)**
 
 ---
 
@@ -138,7 +138,7 @@ herramientas y modelos que hacen posible NCL.
 
 ## 9. Contacto
 
-Para dudas sobre contribución: **ydalgo@proton.me** o abre un *Discussion* en GitHub.
+Para dudas sobre contribución: **[GitHub](https://github.com/Ydalgo)** o abre un *Discussion* en GitHub.
 
 ---
 

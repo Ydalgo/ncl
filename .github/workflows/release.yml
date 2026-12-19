@@ -18,11 +18,11 @@ jobs:
     name: Create Release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.4.0
         with:
           python-version: "3.11"
           cache: pip
@@ -32,6 +32,16 @@ jobs:
         run: python -m build
       - name: Verify package
         run: python -m twine check dist/*
+      - name: Generate SBOM (SPDX)
+        run: |
+          pip install cyclonedx-bom
+          cyclonedx-py -o sbom.spdx.json --format json
+      - name: Upload SBOM
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a6839a202f31d82681d13290 # v4.6.0
+        with:
+          name: sbom
+          path: sbom.spdx.json
+          retention-days: 90
       - name: Generate changelog
         id: changelog
         run: |
@@ -43,9 +53,11 @@ jobs:
             in_section { print }
           ' CHANGELOG.md > release_notes.md || echo "No changelog entry for $VERSION" > release_notes.md
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@c95fe1489396fe8a9eb87c0abf8aa5b2ef2670da # v1.0.0
         with:
-          files: dist/*
+          files: |
+            dist/*
+            sbom.spdx.json
           body_path: release_notes.md
           draft: false
           prerelease: false
@@ -54,7 +66,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish to PyPI
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@76f52bc7c803f336a62065310ed4a1f23ad4d4cb # v1.12.4
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
           verify_metadata: true

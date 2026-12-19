@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Ydalgo <ydalgo@proton.me>
+# SPDX-FileCopyrightText: 2026 Ydalgo <https://github.com/Ydalgo>
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
@@ -17,7 +17,7 @@ Arquitectura neuro-simbólica basada en 6 pilares matemáticos:
 
 __version__ = "0.1.0.dev0"
 __author__ = "Ydalgo"
-__email__ = "ydalgo@proton.me"
+__contact__ = "https://github.com/Ydalgo"
 __license__ = "EUPL-1.2 OR AGPL-3.0-only"
 __url__ = "https://github.com/Ydalgo/ncl"
 

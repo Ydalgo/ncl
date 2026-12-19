@@ -8,7 +8,7 @@
 
 | Canal | Detalles |
 |-------|----------|
-| **Email** | `ydalgo@proton.me` (PGP: ver perfil GitHub) |
+| **Contacto** | [GitHub](https://github.com/Ydalgo) (PGP: ver perfil GitHub) |
 | **GitHub Security Advisories** | Pestaña "Security" → "Report a vulnerability" |
 
 ### Información Requerida

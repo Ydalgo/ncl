@@ -261,7 +261,7 @@ Si NCL te resulta útil o interesante, puedes apoyar el desarrollo:
 
 - **Issues**: [GitHub Issues](https://github.com/Ydalgo/ncl/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/Ydalgo/ncl/discussions)
-- **Email**: ydalgo@proton.me (para seguridad y licenciamiento)
+- **Contacto**: [GitHub](https://github.com/Ydalgo) (para seguridad y licenciamiento)
 
 ---
 

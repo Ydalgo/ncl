@@ -58,7 +58,7 @@ para uso compatible con la marca.
 ## Solicitud de Permiso
 
 Para usos no cubiertos arriba (productos comerciales, servicios gestionados,
-merchandising, etc.), contactar: **ydalgo@proton.me**
+merchandising, etc.), contactar: **[GitHub](https://github.com/Ydalgo)**
 
 Incluir en la solicitud:
 - Descripción del uso previsto

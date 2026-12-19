@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ydalgo <https://github.com/Ydalgo>
+# SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
+
 """
 Esquema de salida versionado para NCL.
 Separación estricta: observaciones | predicciones | inferencias contextuales.

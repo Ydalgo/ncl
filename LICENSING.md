@@ -96,6 +96,6 @@ No. La licencia cubre el **código fuente del proyecto NCL**. Los modelos entren
 
 ## Contacto legal
 
-Para consultas sobre licenciamiento: **ydalgo@proton.me**
+Para consultas sobre licenciamiento: **[GitHub](https://github.com/Ydalgo)**
 
 *Este documento es informativo y no sustituye el texto legal de las licencias.*

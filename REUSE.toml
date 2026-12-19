@@ -7,28 +7,28 @@ version = "3.0"
 # Global defaults for files without explicit headers
 [defaults]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # Explicit file-level declarations (override defaults)
 # Source files
 [src/**/*.py]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # Tests
 [tests/**/*.py]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # Experiments
 [experiments/**/*.py]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # Scripts
 [scripts/**/*.py]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # Configuration files (MIT-compatible, no copyright needed)
 [.editorconfig]
@@ -46,24 +46,24 @@ spdx-license-identifier = "CC0-1.0"
 # Documentation
 [README.md]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 [CONTRIBUTING.md]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 [LICENSING.md]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 [CHANGELOG.md]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # License texts (public domain / official texts)
 [LICENSE]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 [LICENSES/EUPL-1.2.txt]
 spdx-license-identifier = "LicenseRef-EUPL-1.2"
@@ -80,9 +80,9 @@ copyright = "The Linux Foundation and its contributors"
 
 [NOTICE]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"
 
 # GitHub workflows
 [.github/workflows/*.yml]
 spdx-license-identifier = "EUPL-1.2 OR AGPL-3.0-only"
-copyright = "2026 Ydalgo <ydalgo@proton.me>"
+copyright = "2026 Ydalgo <https://github.com/Ydalgo>"

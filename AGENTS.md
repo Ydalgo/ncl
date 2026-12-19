@@ -179,7 +179,7 @@ evaluate_by_phenomenon(predictions, references, phenomena=["negation", "conditio
 
 ## Contacto
 
-Para dudas sobre arquitectura o proceso: **ydalgo@proton.me**
+Para dudas sobre arquitectura o proceso: **[GitHub](https://github.com/Ydalgo)**
 Para issues técnicos: [GitHub Issues](https://github.com/Ydalgo/ncl/issues)
 Para discusiones de diseño: [GitHub Discussions](https://github.com/Ydalgo/ncl/discussions)
 
