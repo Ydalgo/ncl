@@ -1,0 +1,47 @@
+{
+  "key": "spanish_gsd_ud",
+  "name": "Spanish GSD UD (es_gsd)",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "authors": "Universal Dependencies contributors (origen Google UD)",
+  "source_url": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+  "version": "UD Spanish-GSD (snapshot master descargado 2026-12-19)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/Spanish_GSD_UD",
+  "status": "downloaded",
+  "file_count": 5,
+  "total_bytes": 27094547,
+  "files": [
+    {
+      "path": "es_gsd-ud-dev.conllu",
+      "bytes": 2322941,
+      "sha256": "5c701ddde2de7ac10032665dcfb8ea39316584ec032ac46ed44a4a567afec82f"
+    },
+    {
+      "path": "es_gsd-ud-test.conllu",
+      "bytes": 759383,
+      "sha256": "f6a7a64c61a089f311bc8299f87e62f3af5c92d444a5d51681d1fa42234dca95"
+    },
+    {
+      "path": "es_gsd-ud-train.conllu",
+      "bytes": 24005331,
+      "sha256": "f8e0c5ba75d33f78ab7299355924ea9923067a4554a5eff4e04b71064b1835fd"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 202,
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6690,
+      "sha256": "7de53a583d1f72ffb14b8b78aa5db07428c7ef6f8da7948e54c07d5101bbca38"
+    }
+  ],
+  "stats": {
+    "sentences": 16013,
+    "tokens": 440184
+  },
+  "notes": "Train+dev+test. ShareAlike 4.0: compatibilidad con EUPL-1.2 requiere verificación; usar en pipeline separado si se distribuye el derivado."
+}

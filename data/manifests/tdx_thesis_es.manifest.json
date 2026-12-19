@@ -1,0 +1,31 @@
+{
+  "key": "tdx_thesis_es",
+  "name": "TDX Thesis Spanish Corpus",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "authors": "Petrea, Paul Andrei; de Gibert Bonet, Ona; Rodriguez-Penagos, Carlos Gerardo; Villegas, Marta (SEDIA, 2022)",
+  "source_url": "https://zenodo.org/records/7313149",
+  "version": "2022-10-26 (v1)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/TDX_Thesis_Spanish_Corpus",
+  "status": "downloaded",
+  "file_count": 1,
+  "total_bytes": 1589212502,
+  "files": [
+    {
+      "path": "tdx_es.txt",
+      "bytes": 1589212502,
+      "sha256": "cf6315c20c6464f7c48ff73994455388b80a5577d4034ba3ac5b42286992b688",
+      "provider_md5": "c38ee282c65aee890db1d2491e5a45d7",
+      "provider_md5_matches": true
+    }
+  ],
+  "doi": "10.5281/zenodo.7313149",
+  "stats": {
+    "tokens": 248676517,
+    "sentences": 8156059,
+    "documents": 9790
+  },
+  "notes": "tdx_es.txt (1,59 GB). Empaquetado bajo CC BY 4.0; el README oficial está en el registro Zenodo. Las tesis originales pueden tener derechos de terceros: no redistribuir textos raw."
+}

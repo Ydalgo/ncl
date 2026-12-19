@@ -1,0 +1,11 @@
+# Corpus crudos/derivados: nunca se versionan en git.
+# Los datos locales viven en data/raw/ (ignorado) y aquí solo se documenta la estructura.
+*.conllu
+*.tsv
+*.bz2
+*.zip
+*.gz
+*.xml
+*.txt
+*.dat
+*.jsonl

@@ -1,0 +1,29 @@
+{
+  "key": "spanish_wordnet_mcr3",
+  "name": "Spanish WordNet (MCR 3.0)",
+  "license": "CC-BY-3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "authors": "Universitat Politècnica de Catalunya (TALP-UPC) / Multilingual Central Repository (MCR 3.0); transformación NLTK: pln-fing-udelar",
+  "source_url": "https://github.com/pln-fing-udelar/wn-mcr-transform",
+  "version": "MCR 3.0 (wordnet_spa.tar.gz, snapshot master 2022-10-10)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/Spanish_WordNet_MCR_3.0",
+  "status": "downloaded",
+  "file_count": 2,
+  "total_bytes": 6577036,
+  "files": [
+    {
+      "path": "README_wn-mcr-transform.md",
+      "bytes": 6637,
+      "sha256": "50e5f5e9eb01eb1e66edf5a2aff478237fbb16234e7799f62365ba7363af2e11"
+    },
+    {
+      "path": "wordnet_spa.tar.gz",
+      "bytes": 6570399,
+      "sha256": "3425bfc1d44856800120242006f64703a5198dd4017140ec810fb315d2757ce9"
+    }
+  ],
+  "upstream_url": "https://nlp.lsi.upc.edu/ (redirige a talp.upc.edu; sin descarga directa)",
+  "notes": "Espejo de datos MCR 3.0 transformados para NLTK. El sitio oficial UPC y adimen.si.ehu.es no resuelven (2026-12-19). Licencia original MCR 3.0: CC BY 3.0; verificar con UPC antes de redistribuir el paquete transformado."
+}

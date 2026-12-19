@@ -16,7 +16,7 @@
 
 ---
 
-## Fase 0: Definición y Protocolo (Dic 2026 - Ene 2027) ✅ EN PROGRESO
+## Fase 0: Definición y Protocolo (Dic 2026 - Mar 2027) ✅ EN PROGRESO
 
 ### Entregables Completados
 - [x] Documento fundacional `NUCLEO_COMPRENSION_LINGUISTICA.md` v0.1
@@ -27,34 +27,66 @@
 - [x] Hardware de referencia y protocolo benchmark CPU
 - [x] Repositorio GitHub con CI/CD, licencias, DCO, REUSE
 - [x] Experimento E001: Baselines A0/A1 + reglas lingüísticas
+- [x] Dataset semántico propio v0.1 (48 ejemplos, 28 familias adversariales, 5 particiones sin fuga)
+- [x] Inventario de datasets v2.1 (`docs/INVENTARIO_DATASETS.md`) + catálogo `dataset/SOURCES.md`
+- [x] 12 fichas legales en `docs/FICHAS_LEGALES/` (6 originales + 6 recursos nuevos)
+- [x] Textos de licencias de terceros en `LICENSES/` (CC BY 3.0/4.0, CC BY-SA 3.0/4.0, CC BY-NC-4.0, CC BY-NC-SA-4.0, CC BY 2.0 FR)
+- [x] Descarga de 7 recursos abiertos en `data/raw/` + manifiestos SHA-256 en `data/manifests/` (`INDEX.json`)
 
-### Entregables Pendientes (Fase 0 - Dataset Strategy)
+### Hitos Fase 0 (Dataset Strategy)
 
-#### 0.1 Inventario y Trazabilidad Jurídica (Ene 2027)
-- [ ] Completar fichas de procedencia para 6 recursos prioritarios (ver `docs/INVENTARIO_DATASETS.md`)
-  - CORMA, ESLORA, CORPES XXI, Spanish WordNet, AnCora, EvalEs
-- [ ] Solicitar permisos / revisar licencias: CORMA, ESLORA (CC BY-NC), CORLEC, CORPES XXI
-- [ ] Descargar, hashear (SHA-256) y almacenar recursos permitidos en `data/raw/`
-- [ ] Registrar manifiestos en `data/manifests/` con versión, licencia, hash, campos
+#### 0.1 Inventario y fichas de procedencia (Ene 2027) — ✅ Completado
+- [x] Fichas legales de los 10 recursos prioritarios curados (8 abiertos + ESLORA + CORMA)
+- [x] Fichas adicionales para CORPES XXI, EvalEs, Wikipedia ES y Spanish NLP Corpus
+- [x] Clasificación corregida de licencias (CORMA precaución, ESLORA solo investigación, CORPES propietario RAE)
 
-#### 0.2 Dataset Semántico Propio v0.1 (Feb 2027)
-- [ ] Definir esquema de anotación semántica (intención, condición, polaridad, negación, referencias, ambigüedad)
-- [ ] Extraer patrones base de CORMA/ESLORA/CORLEC (con permiso)
-- [ ] Construir 500+ ejemplos semilla + familias adversariales (pares mínimos: negación, condición, modalidad, sujeto, tiempo)
+#### 0.2 Descarga y hashing de recursos abiertos (Ene 2027) — ✅ 7/8
+- [x] Spanish WordNet MCR 3.0 (CC BY 3.0) — espejo NLTK `wn-mcr-transform`; verificar licencia del empaque con UPC
+- [x] AnCora UD Spanish (CC BY 4.0) — 17.662 oraciones / 580.808 tokens
+- [x] Spanish GSD UD (CC BY-SA 4.0) — 16.013 oraciones / 440.184 tokens
+- [x] Spanish PUD UD (CC BY-SA 3.0) — 1.000 oraciones / 23.750 tokens
+- [x] Tatoeba ES (CC BY 2.0 FR) — 444.524 frases + enlaces spa-eng; audio excluido
+- [x] TDX Thesis Spanish Corpus (CC BY 4.0) — 248,7M tokens / 8,16M oraciones (1,59 GB)
+- [x] Spanish NLP Corpus (CC BY 4.0) — `sentences.txt` (498,6 MB / 6.075.660 líneas)
+- [ ] Wikipedia ES dump (CC BY-SA 4.0) — pendiente (dump multi-GB; descarga selectiva o muestra)
+
+#### 0.3 Contactos y permisos (Ene 2027) — ⏳ Pendiente
+- [ ] CORMA → autores vía Zenodo (licencia "Other (Open)" por confirmar)
+- [ ] ESLORA → formulario https://eslora.usc.es/download (investigación, CC BY-NC 4.0)
+- [ ] CORPES XXI → RAE (formulario web / teléfono público; sin emails inventados)
+- [ ] CORLEC → UAM (revisar licencia)
+
+#### 0.4 Manifiestos SHA-256 y verificación (Ene 2027) — ✅ Completado
+- [x] `scripts/generate_manifests.py` genera `data/manifests/<clave>.manifest.json` + `INDEX.json`
+- [x] Manifiestos versionados en git (corpus raw permanece en `data/raw/`, ignorado)
+- [x] Verificación reproducible: `python scripts/generate_manifests.py --check`
+- [x] Checksums MD5 del proveedor (Zenodo) contrastados en los manifiestos
+
+#### 0.5 Dataset semántico v0.1 → expansión (Feb 2027)
+- [x] Esquema de anotación semántica (intención, condición, polaridad, negación, referencias, ambigüedad)
+- [x] v0.1: 48 ejemplos, 28 familias adversariales, splits train=29 / val=7 / test=5 / transfer=3 / blind=4
+- [ ] Extraer patrones base de CORMA/ESLORA/CORLEC (con permiso) y recursos CC BY (Tatoeba, TDX, Wikipedia)
+- [ ] Construir 500+ ejemplos semilla + familias adversariales (negación, condición, modalidad, sujeto, tiempo)
 - [ ] Anotación humana: mínimo 2 anotadores, resolver desacuerdos, registrar acuerdo
 - [ ] Expansión controlada: paráfrasis composicionales (no solo sinónimos)
-- [ ] Meta: **2,000-5,000 ejemplos anotados** para Fase 1
+- [ ] Meta: **2.000-5.000 ejemplos anotados** para Fase 1
 
-#### 0.3 Particiones Sin Fuga + Métricas Base (Feb 2027)
-- [ ] Particiones train/val/test/transfer/blind **sin fuga** (agrupar por familia/plantilla/fuente)
-- [ ] Verificación automática: 0 colisiones exactas, 0 solapamiento semántico
-- [ ] Manifiestos JSON con hashes SHA-256 por partición
+#### 0.6 Particiones sin fuga + métricas base (Feb 2027)
+- [x] Particiones train/val/test/transfer/blind sin fuga en v0.1 (agrupar por familia/plantilla/fuente)
+- [x] Verificación automática: 0 colisiones exactas, 0 solapamiento semántico entre splits
+- [ ] Manifiestos JSON con hashes SHA-256 por partición del dataset expandido
 - [ ] Métricas base por fenómeno: negación, condición, modalidad, referencias, elipsis, ambigüedad
 - [ ] Benchmark CPU: latencia P50/P99, RAM, throughput en hardware objetivo
 
+#### 0.7 Benchmark baselines E001 en dataset expandido (Mar 2027)
+- [ ] Re-ejecutar E001 (TF-IDF + LogReg/SVM + reglas + híbrido) sobre el dataset expandido
+- [ ] Comparar contra baselines v0.1 y registrar métricas por fenómeno y partición
+- [ ] Documentar resultados y decisiones de arquitectura para Fase 1
+
 ### Criterios de Salida Fase 0
-> - Inventario legal completo para 6 recursos prioritarios
-> - Dataset semántico v0.1 ≥ 2,000 ejemplos con anotaciones completas
+> - Inventario legal completo para los 10 recursos prioritarios curados
+> - Recursos abiertos descargados, hasheados (SHA-256) y verificables mediante manifiestos
+> - Dataset semántico ≥ 2.000 ejemplos con anotaciones completas (v0.1: 48, en expansión)
 > - Particiones verificadas sin fuga + manifiestos SHA-256
 > - Métricas base por fenómeno establecidas
 > - Baselines E001 reproducibles en nuevo dataset

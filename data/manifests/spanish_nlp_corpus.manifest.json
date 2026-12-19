@@ -1,0 +1,37 @@
+{
+  "key": "spanish_nlp_corpus",
+  "name": "Spanish text corpus for NLP/linguistics research",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "authors": "Héctor Fabio Cadavid Rengifo",
+  "source_url": "https://zenodo.org/records/4319957",
+  "version": "2009-12-01 (v1)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/Spanish_NLP_Corpus",
+  "status": "downloaded",
+  "file_count": 1,
+  "total_bytes": 154761085,
+  "files": [
+    {
+      "path": "sentences.txt.zip",
+      "bytes": 154761085,
+      "sha256": "f69665b3b67168e24abf9609486d5d029d3e904742c312288dd358c837c83d23",
+      "provider_md5": "e036b447a0e4364519a9a58acda17188",
+      "provider_md5_matches": true
+    }
+  ],
+  "doi": "10.5281/zenodo.4319957",
+  "stats": {
+    "lines": 6075660,
+    "uncompressed_bytes": 498611433
+  },
+  "notes": "sentences.txt (6.075.660 líneas, 498,6 MB) extraído de Wikipedia 2009. Texto subyacente de Wikipedia: añadir atribución a contribuidores de Wikipedia.",
+  "not_downloaded": {
+    "raw-data.dat.zip": {
+      "bytes": 223780572,
+      "md5": "e6e8a3875da4b14f32ad394186220041",
+      "reason": "opcional (salida cruda de extracción); no necesario para v1"
+    }
+  }
+}

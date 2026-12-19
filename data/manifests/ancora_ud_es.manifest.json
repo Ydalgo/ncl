@@ -1,0 +1,72 @@
+{
+  "key": "ancora_ud_es",
+  "name": "AnCora UD Spanish (es_ancora)",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "authors": "Universitat de Barcelona / Centro de Lingüística Teórica / UD contributors",
+  "source_url": "https://github.com/UniversalDependencies/UD_Spanish-AnCora",
+  "version": "UD Spanish-AnCora (snapshot master descargado 2026-12-19)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/AnCora_UD_Spanish",
+  "status": "downloaded",
+  "file_count": 10,
+  "total_bytes": 62533076,
+  "files": [
+    {
+      "path": "UD_Spanish-AnCora-master/.gitignore",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/CONTRIBUTING.md",
+      "bytes": 363,
+      "sha256": "042512241e1d9db521e7ca59f727b9a37c4b5bad12067d29ee29a3cc5606580b"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/es_ancora-ud-dev.conllu",
+      "bytes": 5123631,
+      "sha256": "83033c89b18594a8c7d1571a0f259721714fd989974ca51bd9776bc69faba40c"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/es_ancora-ud-test.conllu",
+      "bytes": 5125757,
+      "sha256": "4d74d95cfe5a53eacaa7adf3b7ae6ef76a7df9806fd519113e25d74c43ad2b9c"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/es_ancora-ud-train.conllu",
+      "bytes": 43123656,
+      "sha256": "acb96e0b3d28d8ae0288e0fb0a2d5243bd352c86bcecc0773deef5f40e612f83"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/eval.log",
+      "bytes": 6542,
+      "sha256": "2699cf19bd2388e99cfe4c5f47e5d41d66634d42b4e3faab1311743555fb0d76"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/LICENSE.txt",
+      "bytes": 189,
+      "sha256": "653702c7fdee69f7d7a439c9ba4c178c26e745479f6e6d2943bed1a9b9c7bf67"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/README.md",
+      "bytes": 6140,
+      "sha256": "695eeb9e89e7da50f08a9831c5e95063d124f873d8e47ded77c461790af467e2"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master/stats.xml",
+      "bytes": 13224,
+      "sha256": "002072164bed7624c13f764c07fc8bc696d96c1dcdb02200a0267d3ab17b929e"
+    },
+    {
+      "path": "UD_Spanish-AnCora-master.zip",
+      "bytes": 9133574,
+      "sha256": "10f2f471c8c1ea8293bf37337f791f51eadbc76e76ce0c11460441aa5204fda6"
+    }
+  ],
+  "stats": {
+    "sentences": 17662,
+    "tokens": 580808
+  },
+  "notes": "Train+dev+test. La licencia CC BY 4.0 cubre la anotación UD; los textos base pueden tener copyright de terceros: no redistribuir textos raw."
+}

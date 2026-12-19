@@ -73,6 +73,35 @@ copyright = "European Commission"
 spdx-license-identifier = "AGPL-3.0-only"
 copyright = "Free Software Foundation, Inc."
 
+# Third-party license texts (data resources only; not project code)
+[LICENSES/CC-BY-3.0.txt]
+spdx-license-identifier = "CC-BY-3.0"
+copyright = "Creative Commons"
+
+[LICENSES/CC-BY-4.0.txt]
+spdx-license-identifier = "CC-BY-4.0"
+copyright = "Creative Commons"
+
+[LICENSES/CC-BY-SA-3.0.txt]
+spdx-license-identifier = "CC-BY-SA-3.0"
+copyright = "Creative Commons"
+
+[LICENSES/CC-BY-SA-4.0.txt]
+spdx-license-identifier = "CC-BY-SA-4.0"
+copyright = "Creative Commons"
+
+[LICENSES/CC-BY-NC-4.0.txt]
+spdx-license-identifier = "CC-BY-NC-4.0"
+copyright = "Creative Commons"
+
+[LICENSES/CC-BY-NC-SA-4.0.txt]
+spdx-license-identifier = "CC-BY-NC-SA-4.0"
+copyright = "Creative Commons"
+
+[LICENSES/CC-BY-2.0-FR.html]
+spdx-license-identifier = "LicenseRef-CC-BY-2.0-FR"
+copyright = "Creative Commons"
+
 # Legal files
 [DCO]
 spdx-license-identifier = "LicenseRef-DCO-1.1"

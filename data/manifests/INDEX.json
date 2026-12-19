@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-19",
+  "hash_algorithm": "SHA-256",
+  "manifest_count": 7,
+  "downloaded_count": 7,
+  "total_files": 25,
+  "total_bytes": 1859656514,
+  "resources": [
+    {
+      "key": "spanish_wordnet_mcr3",
+      "name": "Spanish WordNet (MCR 3.0)",
+      "license": "CC-BY-3.0",
+      "version": "MCR 3.0 (wordnet_spa.tar.gz, snapshot master 2022-10-10)",
+      "status": "downloaded",
+      "file_count": 2,
+      "total_bytes": 6577036,
+      "manifest": "data/manifests/spanish_wordnet_mcr3.manifest.json"
+    },
+    {
+      "key": "ancora_ud_es",
+      "name": "AnCora UD Spanish (es_ancora)",
+      "license": "CC-BY-4.0",
+      "version": "UD Spanish-AnCora (snapshot master descargado 2026-12-19)",
+      "status": "downloaded",
+      "file_count": 10,
+      "total_bytes": 62533076,
+      "manifest": "data/manifests/ancora_ud_es.manifest.json"
+    },
+    {
+      "key": "spanish_gsd_ud",
+      "name": "Spanish GSD UD (es_gsd)",
+      "license": "CC-BY-SA-4.0",
+      "version": "UD Spanish-GSD (snapshot master descargado 2026-12-19)",
+      "status": "downloaded",
+      "file_count": 5,
+      "total_bytes": 27094547,
+      "manifest": "data/manifests/spanish_gsd_ud.manifest.json"
+    },
+    {
+      "key": "spanish_pud_ud",
+      "name": "Spanish PUD UD (es_pud)",
+      "license": "CC-BY-SA-3.0",
+      "version": "UD Spanish-PUD (snapshot master descargado 2026-12-19)",
+      "status": "downloaded",
+      "file_count": 3,
+      "total_bytes": 1756125,
+      "manifest": "data/manifests/spanish_pud_ud.manifest.json"
+    },
+    {
+      "key": "tatoeba_es",
+      "name": "Tatoeba ES (frases y enlaces spa-eng)",
+      "license": "CC-BY-2.0-FR",
+      "version": "Export diario 2026-12-19",
+      "status": "downloaded",
+      "file_count": 3,
+      "total_bytes": 17722143,
+      "manifest": "data/manifests/tatoeba_es.manifest.json"
+    },
+    {
+      "key": "tdx_thesis_es",
+      "name": "TDX Thesis Spanish Corpus",
+      "license": "CC-BY-4.0",
+      "version": "2022-10-26 (v1)",
+      "status": "downloaded",
+      "file_count": 1,
+      "total_bytes": 1589212502,
+      "manifest": "data/manifests/tdx_thesis_es.manifest.json"
+    },
+    {
+      "key": "spanish_nlp_corpus",
+      "name": "Spanish text corpus for NLP/linguistics research",
+      "license": "CC-BY-4.0",
+      "version": "2009-12-01 (v1)",
+      "status": "downloaded",
+      "file_count": 1,
+      "total_bytes": 154761085,
+      "manifest": "data/manifests/spanish_nlp_corpus.manifest.json"
+    }
+  ],
+  "pending": [
+    {
+      "key": "wikipedia_es",
+      "name": "Wikipedia ES dump (eswiki)",
+      "license": "CC-BY-SA-4.0",
+      "source_url": "https://dumps.wikimedia.org/eswiki/latest/",
+      "level": 4,
+      "status": "pending_size",
+      "notes": "Dump completo eswiki (multi-GB) no descargado en Fase 0 por tamaño. Pendiente: descarga selectiva o muestra de páginas para vocabulario general."
+    }
+  ]
+}

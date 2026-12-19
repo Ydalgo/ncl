@@ -46,7 +46,7 @@ pytest_cache/
 # Project specific
 data/raw/
 data/processed/
-data/manifests/
+# Los manifiestos SHA-256 de data/manifests/ SÍ se versionan (trazabilidad)
 models/
 experiments/*/checkpoints/
 experiments/*/logs/

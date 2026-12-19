@@ -174,3 +174,12 @@ Hashes oficiales UD v2.13 (verificar en https://github.com/UniversalDependencies
 *Estado legal: ✅ **VERDE** - CC BY 4.0 compatible con dual NCL, uso comercial OK*
 *Nota: Textos base pueden tener copyright terceros; uso transformativo para ML aceptable*
 *Prioridad: **Alta** - Recurso estándar oro para sintaxis/dependencias español*
+---
+
+## Actualización 2026-12-19 — Descarga completada
+
+- Descargado `UD_Spanish-AnCora-master.zip` y extraído en `data/raw/AnCora_UD_Spanish/UD_Spanish-AnCora-master/`.
+- Archivos: `es_ancora-ud-{train,dev,test}.conllu` + `LICENSE.txt` (CC BY 4.0) + README.
+- Estadísticas verificadas: 17.662 oraciones / 580.808 tokens.
+- Manifiesto SHA-256: `data/manifests/ancora_ud_es.manifest.json`.
+- Estado: ✅ descargado y verificado.

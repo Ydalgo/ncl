@@ -1,0 +1,37 @@
+{
+  "key": "spanish_pud_ud",
+  "name": "Spanish PUD UD (es_pud)",
+  "license": "CC-BY-SA-3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "authors": "Universal Dependencies contributors (CoNLL 2017 PUD)",
+  "source_url": "https://github.com/UniversalDependencies/UD_Spanish-PUD",
+  "version": "UD Spanish-PUD (snapshot master descargado 2026-12-19)",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/Spanish_PUD_UD",
+  "status": "downloaded",
+  "file_count": 3,
+  "total_bytes": 1756125,
+  "files": [
+    {
+      "path": "es_pud-ud-test.conllu",
+      "bytes": 1729764,
+      "sha256": "542ab95a9240fb66ade9d3d234fc34dfd0d5b041bdd304f005ce3573d93418c7"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 19556,
+      "sha256": "b278eb53fe50b8bb7fa0d90fb8536c35fdcaa80f9d63812cb51db539555d2a89"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6805,
+      "sha256": "e0f187331cb5c0a4b8afc4b209dd6b273eb9f98fe2944adaea45967987b7c668"
+    }
+  ],
+  "stats": {
+    "sentences": 1000,
+    "tokens": 23750
+  },
+  "notes": "Solo test (noticias + Wikipedia). Si se usa para entrenar, emplear validación cruzada de 10 pliegues."
+}

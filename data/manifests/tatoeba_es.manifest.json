@@ -1,0 +1,36 @@
+{
+  "key": "tatoeba_es",
+  "name": "Tatoeba ES (frases y enlaces spa-eng)",
+  "license": "CC-BY-2.0-FR",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+  "authors": "Tatoeba contributors",
+  "source_url": "https://downloads.tatoeba.org/exports/per_language/spa/",
+  "version": "Export diario 2026-12-19",
+  "level": 4,
+  "retrieval_date": "2026-12-19",
+  "local_path": "data/raw/Tatoeba_ES",
+  "status": "downloaded",
+  "file_count": 3,
+  "total_bytes": 17722143,
+  "files": [
+    {
+      "path": "spa-eng_links.tsv.bz2",
+      "bytes": 1763907,
+      "sha256": "b020c084548ab94cbbd1633eeccd89cec62146117f6cf6c812cf9cfd31d332ad"
+    },
+    {
+      "path": "spa_sentences.tsv.bz2",
+      "bytes": 6400536,
+      "sha256": "dc9cbf6c7d2f18564a530769f021b4c9801d29e83be2771aa8d55898375a6e21"
+    },
+    {
+      "path": "spa_sentences_detailed.tsv.bz2",
+      "bytes": 9557700,
+      "sha256": "727197de7bc6303dfb566e913a829ee2a4b5950a51fda6225ebcd7021260f8f7"
+    }
+  ],
+  "stats": {
+    "sentences": 444524
+  },
+  "notes": "spa_sentences.tsv.bz2 (444.524 frases), spa_sentences_detailed.tsv.bz2 y spa-eng_links.tsv.bz2. Audio excluido: tiene licencias propias."
+}

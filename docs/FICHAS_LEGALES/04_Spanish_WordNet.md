@@ -136,3 +136,12 @@ sha256sum spanish-wordnet-3.0.xml > Spanish_WordNet_MCR_3.0.sha256
 *Última actualización: 19-12-2026*
 *Estado legal: ✅ **VERDE** - Totalmente compatible con licencia dual NCL, uso comercial permitido*
 *Prioridad: **Alta** - Recurso fundamental para Nivel 4 (bases semánticas)*
+---
+
+## Actualización 2026-12-19 — Descarga y espejo verificado
+
+- El sitio oficial `nlp.lsi.upc.edu` redirige a `talp.upc.edu` y el repositorio `TALP-UPC/MCR` no existe (404); `adimen.si.ehu.es` no resuelve.
+- Espejo utilizado: `pln-fing-udelar/wn-mcr-transform` → `wordnet_spa.tar.gz` (datos MCR 3.0 transformados para NLTK), descargado en `data/raw/Spanish_WordNet_MCR_3.0/`.
+- La licencia de los datos originales MCR 3.0 sigue siendo **CC BY 3.0**; el repositorio espejo no declara licencia propia. Verificar con UPC antes de redistribuir el paquete transformado.
+- Manifiesto SHA-256: `data/manifests/spanish_wordnet_mcr3.manifest.json`.
+- Estado: ✅ descargado; ⚠️ licencia del empaque transformado a confirmar con UPC.

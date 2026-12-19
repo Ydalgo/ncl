@@ -204,14 +204,23 @@ Donde:
 |---------|-------|--------|----------|
 | **MASSIVE (es)** | Intent + Slots | ~20k/es | CC BY 4.0 |
 | **MTOP (es)** | Semantic Parsing | ~15k/es | Varias |
-| **Spanish-AnCora (UD)** | Sintaxis/Morfología | ~500k tokens | CC BY 4.0 |
+| **Spanish-AnCora (UD)** | Sintaxis/Morfología | 17.662 oraciones / 580.808 tokens | CC BY 4.0 |
+| **Spanish GSD (UD)** | Sintaxis (cross-domain) | 16.013 oraciones / 440.184 tokens | CC BY-SA 4.0 |
+| **Spanish PUD (UD)** | Sintaxis (noticias + Wikipedia) | 1.000 oraciones / 23.750 tokens | CC BY-SA 3.0 |
+| **Spanish WordNet (MCR 3.0)** | Relaciones semánticas | ~115k synsets (es) | CC BY 3.0 |
+| **Tatoeba ES** | Frases + enlaces spa-eng | 444.524 frases | CC BY 2.0 FR (audio excluido) |
+| **TDX Thesis Spanish Corpus** | Terminología académica | 248,7M tokens / 8,16M oraciones | CC BY 4.0 |
+| **Spanish NLP Corpus (Wiki 2009)** | Vocabulario general escrito | ~499 MB / 6,08M líneas | CC BY 4.0 |
+| **Wikipedia ES dump** | Vocabulario general | Multi-GB (pendiente) | CC BY-SA 4.0 + GFDL |
 | **XNLI (es)** | NLI / Entailment | ~7.5k/es | MIT |
 | **PAWS-X (es)** | Paráfrasis | ~50k/es | CC BY 4.0 |
 | **SQuAD-es / MLQA** | QA | Variables | Varias |
 | **Corpus conversacionales propios** | **CRÍTICO** | Crear | Propia |
 
 > **Inventario completo con trazabilidad jurídica**: ver `docs/INVENTARIO_DATASETS.md`
-> Incluye 5 niveles: (1) Fundamentos RAE/ASALE, (2) Conversación real (CORMA, ESLORA, CORLEC, esCorpiusDialog), (3) Estructura conversacional, (4) Bases semánticas (WordNet, AnCora, FreeLing, EvalEs), (5) Dataset semántico propio.
+> Incluye 5 niveles: (1) Fundamentos RAE/ASALE, (2) Conversación real (CORMA, ESLORA, CORLEC, esCorpiusDialog), (3) Estructura conversacional, (4) Bases semánticas y recursos abiertos (WordNet, AnCora, GSD, PUD, Wikipedia, Tatoeba, TDX, Spanish NLP Corpus, EvalEs), (5) Dataset semántico propio.
+>
+> **Catálogo de fuentes y manifiestos**: `dataset/SOURCES.md`, `SOURCES.md`, `data/manifests/INDEX.json` y fichas legales en `docs/FICHAS_LEGALES/`.
 
 ---
 
@@ -237,11 +246,17 @@ Donde:
 - MASSIVE/MTOP (benchmark NLU estándar)
 - MultiWOZ/SGD (diálogos multi-turno, mayormente EN)
 
-### Nivel 4 — Bases Semánticas y Evaluación
-- **Spanish WordNet (MCR 3.0)**: CC BY 3.0 ✅ comercial
-- **AnCora / Spanish GSD (UD)**: CC BY 4.0 ✅
+### Nivel 4 — Bases Semánticas, Recursos Abiertos y Evaluación
+- **Spanish WordNet (MCR 3.0)**: CC BY 3.0 ✅ comercial (descargado desde espejo NLTK verificable)
+- **AnCora (UD)**: CC BY 4.0 ✅ (descargado; no redistribuir textos base)
+- **Spanish GSD (UD)**: CC BY-SA 4.0 ✅ (descargado; ShareAlike 4.0 requiere verificación con EUPL)
+- **Spanish PUD (UD)**: CC BY-SA 3.0 ✅ (descargado; SA 3.0 compatible con EUPL)
+- **Wikipedia ES dump**: CC BY-SA 4.0 + GFDL (pendiente descarga por tamaño)
+- **Tatoeba ES**: CC BY 2.0 FR ✅ (frases; audio excluido)
+- **TDX Thesis Corpus**: CC BY 4.0 ✅ (no redistribuir textos raw de tesis)
+- **Spanish NLP Corpus (Wiki 2009)**: CC BY 4.0 ✅ (añadir atribución a Wikipedia)
 - **FreeLing**: GPL/LGPL (auxiliar)
-- **EvalEs**: Evaluación similitud/implicación, benchmark independiente
+- **EvalEs**: Evaluación similitud/implicación, benchmark independiente (variable, solo evaluación)
 
 ### Nivel 5 — Dataset Semántico Propio (CRÍTICO)
 > **Meta**: 2,000-5,000 ejemplos anotados con esquema completo:
@@ -252,16 +267,22 @@ Donde:
 
 ---
 
-## RECURSOS PRIORITARIOS INICIALES (6)
+## RECURSOS PRIORITARIOS CURADOS v1.0 (10: 8 abiertos + 2 condicionados)
 
-| Orden | Fuente | Nivel | Justificación |
-|-------|--------|-------|---------------|
-| 1 | **CORMA** | 2 | Conversación espontánea real, coloquialismos, interrupciones |
-| 2 | **ESLORA** | 2 | Pragmática, actos de habla, intención vs estructura (CC BY-NC) |
-| 3 | **CORPES XXI** | 1 | Significado en contexto, variación geográfica, uso real |
-| 4 | **Spanish WordNet (MCR 3.0)** | 4 | Relaciones semánticas, sinonimia, jerarquías (CC BY 3.0) |
-| 5 | **AnCora (UD)** | 4 | Sintaxis, dependencias, NER (CC BY 4.0) |
-| 6 | **EvalEs** | 4 | Evaluación similitud/implicación, benchmark independiente |
+| Orden | Fuente | Licencia | Nivel | Justificación |
+|-------|--------|----------|-------|---------------|
+| 1 | **Spanish WordNet (MCR 3.0)** | CC BY 3.0 | 4 | Relaciones semánticas, sinonimia, jerarquías (descargado) |
+| 2 | **AnCora (UD)** | CC BY 4.0 | 4 | Sintaxis, dependencias, NER (descargado) |
+| 3 | **Spanish GSD (UD)** | CC BY-SA 4.0 | 4 | Sintaxis cross-domain (descargado) |
+| 4 | **Wikipedia ES dump** | CC BY-SA 4.0 | 4 | Vocabulario general, definiciones (pendiente tamaño) |
+| 5 | **Tatoeba ES** | CC BY 2.0 FR | 4 | Equivalencias semánticas, traducciones (descargado, sin audio) |
+| 6 | **TDX Thesis Corpus** | CC BY 4.0 | 4 | Terminología académica especializada (descargado) |
+| 7 | **Spanish NLP Corpus (Wiki)** | CC BY 4.0 | 4 | Vocabulario general escrito (descargado) |
+| 8 | **Spanish PUD (UD)** | CC BY-SA 3.0 | 4 | Sintaxis cross-domain (descargado) |
+| 9 | **ESLORA** | CC BY-NC 4.0 | 2 | Pragmática, actos de habla — ⚠️ solo pipeline de investigación |
+| 10 | **CORMA** | Other (Open) Zenodo | 2 | Conversación espontánea real — ⚠️ requiere permiso de autores |
+
+> **Excluidos de v1.0**: CORMA (redistribución pública con permiso), ESLORA (comercial), CEDEL2 (CC BY-NC-ND 3.0 ES), esCorpius (CC BY-NC-ND 4.0), CORPES XXI (propietario RAE), audio de Tatoeba (licencias propias).
 
 ---
 
@@ -270,13 +291,23 @@ Donde:
 | Recurso | Licencia | Implicación NCL |
 |---------|----------|-----------------|
 | **ESLORA** | CC BY-NC 4.0 | **Solo investigación**. Modelo comercial → separar pipeline |
+| **CORMA** | Other (Open) Zenodo | ⚠️ Precaución: contactar autores antes de entrenar/redistribuir |
 | **esCorpiusDialog v1.3** | CC BY 4.0 (parcial) | Solo metadatos/estructura; textos terceros no cubiertos |
-| **CORMA / CORLEC / CORPES** | Por revisar | Contactar proveedores antes de entrenar |
-| **Spanish WordNet** | CC BY 3.0 | ✅ Uso comercial permitido |
-| **AnCora / UD** | CC BY 4.0 | ✅ Uso comercial permitido |
+| **CORLEC / CORPES** | Por revisar / Propietaria RAE | Contactar proveedores antes de entrenar |
+| **Spanish WordNet** | CC BY 3.0 | ✅ Uso comercial permitido (verificar espejo antes de redistribuir) |
+| **AnCora (UD)** | CC BY 4.0 | ✅ Uso comercial permitido; no redistribuir textos base |
+| **Spanish GSD (UD)** | CC BY-SA 4.0 | ✅ Uso comercial con ShareAlike; verificar compatibilidad EUPL |
+| **Spanish PUD (UD)** | CC BY-SA 3.0 | ✅ Uso comercial con ShareAlike 3.0 (compatible EUPL) |
+| **Tatoeba ES** | CC BY 2.0 FR | ✅ Frases con atribución; **audio excluido** |
+| **TDX / Spanish NLP Corpus** | CC BY 4.0 | ✅ Uso comercial con atribución; no redistribuir textos raw |
+| **Wikipedia ES** | CC BY-SA 4.0 + GFDL | ✅ Con ShareAlike; verificar antes de derivados |
 | **MASSIVE / MTOP** | CC BY 4.0 / Varias | ✅ Benchmark estándar |
 
 > **Regla**: No incorporar dataset hasta ficha completa (versión, licencia, restricciones, campos, duplicados, hash SHA-256).
+>
+> **Separación de pipelines**: Pipeline investigación (incluye CC BY-NC / permisos especiales) → modelo investigación. Pipeline comercial (solo CC BY / CC0 / CC BY-SA con ShareAlike cumplido) → modelo comercial.
+>
+> **Trazabilidad**: cada recurso descargado se registra en `data/manifests/<clave>.manifest.json` (SHA-256 por archivo) con índice en `data/manifests/INDEX.json`; verificación con `python scripts/generate_manifests.py --check`.
 
 ## HOJA DE RUTA DE INVESTIGACIÓN PRIORIZADA
 
