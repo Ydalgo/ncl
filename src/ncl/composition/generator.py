@@ -1,0 +1,152 @@
+# SPDX-FileCopyrightText: 2026 Ydalgo <https://github.com/Ydalgo>
+# SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
+
+"""
+Generador combinatorio parametrizable de recetas híbridas Frankenstein.
+
+Permite enumerar automáticamente todas las combinaciones matemáticamente
+válidas de:
+- encoders / representaciones base;
+- transformaciones geométricas o selección de rasgos;
+- cabezas de clasificación;
+- modos de fusión (``linpool``, ``logpool``) para combinaciones de tamaño ``2..max_k``.
+"""
+
+from __future__ import annotations
+
+import itertools
+from collections.abc import Sequence
+
+import numpy as np
+
+from .registry import HybridRecipe, canonical_hybrid_name
+
+
+def generate_single_recipes(
+    encoders: Sequence[str],
+    *,
+    features_options: Sequence[tuple[str, ...]] = ((),),
+    geometry_options: Sequence[tuple[str, ...]] = ((),),
+    heads: Sequence[str] = ("logreg",),
+    calibration: tuple[str, ...] = (),
+) -> list[HybridRecipe]:
+    """Producto cartesiano de piezas individuales válidas."""
+    recipes: list[HybridRecipe] = []
+    for enc, feat, geom, head in itertools.product(
+        encoders, features_options, geometry_options, heads
+    ):
+        recipes.append(
+            HybridRecipe(
+                encoders=(enc,),
+                features=feat,
+                geometry=geom,
+                head=head,
+                calibration=calibration,
+            )
+        )
+    return recipes
+
+
+def generate_fusion_recipes(
+    base_names: Sequence[str],
+    *,
+    fusions: Sequence[str] = ("linpool", "logpool"),
+    calibration: tuple[str, ...] = ("cp0.10",),
+    min_k: int = 2,
+    max_k: int = 3,
+    require_diverse_families: bool = True,
+) -> list[HybridRecipe]:
+    """Genera todas las fusiones ``k``-arias (``min_k..max_k``) de recetas base."""
+    unique_names = list(dict.fromkeys(base_names))
+    if not unique_names:
+        return []
+    upper = min(max_k, len(unique_names))
+    recipes: list[HybridRecipe] = []
+
+    for k in range(max(2, min_k), upper + 1):
+        for combo in itertools.combinations(unique_names, k):
+            if require_diverse_families:
+                families = {name.split("+")[0].split("|")[0].split("--")[0] for name in combo}
+                if len(families) < 2:
+                    continue
+            for fusion_mode in fusions:
+                recipes.append(
+                    HybridRecipe(
+                        encoders=combo,
+                        fusion=fusion_mode,
+                        calibration=calibration,
+                    )
+                )
+    return recipes
+
+
+def generate_all_recipes(  # noqa: PLR0913
+    encoders: Sequence[str],
+    *,
+    features_options: Sequence[tuple[str, ...]] = ((),),
+    geometry_options: Sequence[tuple[str, ...]] = ((),),
+    heads: Sequence[str] = ("logreg",),
+    fusions: Sequence[str] = ("linpool", "logpool"),
+    single_calibration: tuple[str, ...] = (),
+    fusion_calibration: tuple[str, ...] = ("cp0.10",),
+    max_k: int = 3,
+    require_diverse_families: bool = True,
+) -> list[HybridRecipe]:
+    """Genera en una llamada todas las recetas simples y fusionadas."""
+    singles = generate_single_recipes(
+        encoders,
+        features_options=features_options,
+        geometry_options=geometry_options,
+        heads=heads,
+        calibration=single_calibration,
+    )
+    single_names = [canonical_hybrid_name(r) for r in singles]
+    fused = generate_fusion_recipes(
+        single_names,
+        fusions=fusions,
+        calibration=fusion_calibration,
+        min_k=2,
+        max_k=max_k,
+        require_diverse_families=require_diverse_families,
+    )
+    return singles + fused
+
+
+def compute_hybrid_metrics(
+    fused_macro_f1: float,
+    constituent_macro_f1s: Sequence[float],
+    constituent_probs: Sequence[np.ndarray],
+    approx_size_mb: float | None = None,
+) -> dict[str, float | None]:
+    """Métricas específicas para evaluar si una hibridación aporta valor real.
+
+    - ``synergy_gain_f1``: ``F1_hibrido - max(F1_piezas)`` (> 0 = sinergia real).
+    - ``mean_pairwise_disagreement``: fracción media de ejemplos donde cada par
+      de piezas discrepa en su predicción top-1 (diversidad útil).
+    - ``f1_per_log_mb``: ``F1_hibrido / log10(1 + size_mb)`` (eficiencia tamaño/calidad).
+    """
+    best_single = max(constituent_macro_f1s) if constituent_macro_f1s else 0.0
+    synergy = float(fused_macro_f1 - best_single) if constituent_macro_f1s else 0.0
+
+    disagreement = 0.0
+    k = len(constituent_probs)
+    if k >= 2:
+        preds = [np.argmax(p, axis=1) for p in constituent_probs]
+        pairs = 0
+        total_diff = 0.0
+        for i, j in itertools.combinations(range(k), 2):
+            total_diff += float(np.mean(preds[i] != preds[j]))
+            pairs += 1
+        disagreement = total_diff / pairs if pairs else 0.0
+
+    eff_score: float | None = None
+    if approx_size_mb is not None and approx_size_mb >= 0.0:
+        denom = float(np.log10(1.0 + max(approx_size_mb, 0.1)))
+        eff_score = round(fused_macro_f1 / denom, 4) if denom > 0 else None
+
+    return {
+        "best_constituent_macro_f1": round(float(best_single), 4),
+        "synergy_gain_f1": round(synergy, 4),
+        "mean_pairwise_disagreement": round(disagreement, 4),
+        "f1_per_log_mb": eff_score,
+    }

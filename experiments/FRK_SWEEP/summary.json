@@ -1,0 +1,19 @@
+{
+  "protocol": "NCL-EVAL-1.1",
+  "fusion_recipes_generated": 100,
+  "records_measured": 206,
+  "db_added": 206,
+  "ledger_added": 206,
+  "backfilled": 59,
+  "db_total_runs": 265,
+  "mahalanobis_ood": {
+    "minilm_int8": {
+      "test_mean_dist": 5.7112,
+      "transfer_mean_dist": 5.1666
+    },
+    "model2vec": {
+      "test_mean_dist": 6.7947,
+      "transfer_mean_dist": 6.1806
+    }
+  }
+}

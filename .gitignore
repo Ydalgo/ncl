@@ -45,6 +45,9 @@ pytest_cache/
 .DS_Store
 
 # Project specific
+datos/
+*.db
+*.sqlite3
 data/raw/
 data/processed/*
 # POLITICA ESTRICTA: ningun dataset (.jsonl / textos / splits / blind) se sube a Git.
