@@ -113,16 +113,17 @@ PAGINA_HTML = """<!doctype html>
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  .wrap { max-width:1280px; margin:0 auto; padding:14px 18px 28px; }
+  .wrap { max-width:1520px; margin:0 auto; padding:12px 16px 24px; }
   header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .layout { display:grid; grid-template-columns:1fr 310px; gap:14px; align-items:start; }
-  @media (max-width:960px) { .layout { grid-template-columns:1fr; } }
-  .legend-card { position:sticky; top:12px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:14px 14px; box-shadow:0 4px 18px rgba(15,23,42,.06); max-height:calc(100vh - 28px); overflow-y:auto; }
-  .legend-title { margin:0 0 10px; font-size:0.86rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#334155; }
-  .legend-item { display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:start; padding:6px 8px; border-radius:10px; border-left:4px solid var(--border); margin-bottom:5px; background:#f8fafc; font-size:0.82rem; line-height:1.25; }
+  .layout { display:grid; grid-template-columns:270px 1fr 270px; gap:12px; align-items:start; }
+  @media (max-width:1180px) { .layout { grid-template-columns:1fr; } }
+  .legend-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
+  .legend-title { margin:0 0 8px; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#334155; }
+  .legend-item { display:grid; grid-template-columns:26px 1fr; gap:7px; align-items:start; padding:6px 8px; border-radius:10px; border-left:4px solid var(--border); margin-bottom:6px; background:#f8fafc; font-size:0.8rem; line-height:1.25; }
+  .legend-item:last-child { margin-bottom:0; }
   .legend-item .l-ico { font-size:1.05rem; text-align:center; }
   .legend-item strong { color:#0f172a; }
-  .legend-item .l-ex { display:block; color:#64748b; font-style:italic; font-size:0.76rem; margin-top:1px; }
+  .legend-item .l-ex { display:block; color:#64748b; font-style:italic; font-size:0.74rem; margin-top:2px; }
   .top-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   h1 { margin:0; font-size:1.15rem; }
   .prog-inline { font-size:0.86rem; color:var(--muted); font-weight:600; }
@@ -194,6 +195,10 @@ PAGINA_HTML = """<!doctype html>
   <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
 
   <div class="layout">
+    <aside class="legend-card">
+      <div class="legend-title">Guía de etiquetas (1–7)</div>
+      <div id="legend-left"></div>
+    </aside>
     <div>
       <div class="card" id="review-area"></div>
       <details>
@@ -202,8 +207,8 @@ PAGINA_HTML = """<!doctype html>
       </details>
     </div>
     <aside class="legend-card">
-      <div class="legend-title">Guía rápida de etiquetas</div>
-      <div id="static-legend"></div>
+      <div class="legend-title">Guía de etiquetas (8–14)</div>
+      <div id="legend-right"></div>
     </aside>
   </div>
 </div>
@@ -291,15 +296,19 @@ function makeChip(name, desc, opts = {}) {
 }
 
 function renderLegend() {
-  const el = document.getElementById('static-legend');
-  if (!el || el.dataset.filled === '1') return;
-  el.innerHTML = STATE.classes.map(c => `
+  const left = document.getElementById('legend-left');
+  const right = document.getElementById('legend-right');
+  if (!left || !right || left.dataset.filled === '1') return;
+  const toHtml = c => `
     <div class="legend-item" style="border-left-color:${STATE.colors[c.name] || '#64748b'}">
       <span class="l-ico">${iconOf(c.name)}</span>
       <div><strong>${c.name}</strong> — ${c.desc}<span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span></div>
     </div>
-  `).join('');
-  el.dataset.filled = '1';
+  `;
+  const mid = Math.ceil(STATE.classes.length / 2);
+  left.innerHTML = STATE.classes.slice(0, mid).map(toHtml).join('');
+  right.innerHTML = STATE.classes.slice(mid).map(toHtml).join('');
+  left.dataset.filled = '1';
 }
 
 function wireDropZone(el, onDropIntent) {
