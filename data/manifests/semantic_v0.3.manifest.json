@@ -1,0 +1,120 @@
+{
+  "dataset_id": "semantic_v0.3",
+  "base_dataset": "semantic_v0.2",
+  "external_source": "corpus:tatoeba_es (CC-BY-2.0-FR)",
+  "candidates_total": 1510,
+  "candidates_accepted_silver": 538,
+  "dempster_mean_conflict_k": 0.2372,
+  "cross_split_leaks": 0,
+  "blind_modified": false,
+  "splits": {
+    "train": {
+      "n": 680,
+      "sha256": "ab683d94c931f796712be185977d4076c4d4a17d22e3ab9408ab0cec46260f14",
+      "origins": {
+        "semantic_v0.2": 325,
+        "tatoeba_es_silver": 355
+      },
+      "min_class_support": 15,
+      "max_class_support": 139,
+      "classes_lt_5": 0,
+      "class_counts": {
+        "aceptar": 15,
+        "autorizar": 139,
+        "corregir": 15,
+        "delegar": 16,
+        "evaluar": 44,
+        "expresar_deseo": 34,
+        "informar": 29,
+        "ordenar": 39,
+        "posponer": 22,
+        "preguntar": 136,
+        "prohibir": 52,
+        "rechazar": 32,
+        "solicitar": 75,
+        "sugerir": 32
+      }
+    },
+    "val": {
+      "n": 113,
+      "sha256": "86787d07844c51b2d5bd6751f659df8938ccaaba41cfdb7e45d44acab8f80f8f",
+      "origins": {
+        "semantic_v0.2": 58,
+        "tatoeba_es_silver": 55
+      },
+      "min_class_support": 1,
+      "max_class_support": 24,
+      "classes_lt_5": 7,
+      "class_counts": {
+        "aceptar": 3,
+        "autorizar": 22,
+        "corregir": 1,
+        "delegar": 3,
+        "evaluar": 2,
+        "expresar_deseo": 4,
+        "informar": 4,
+        "ordenar": 7,
+        "posponer": 5,
+        "preguntar": 24,
+        "prohibir": 7,
+        "rechazar": 8,
+        "solicitar": 19,
+        "sugerir": 4
+      }
+    },
+    "test": {
+      "n": 172,
+      "sha256": "9b019ca5d98ee5266f54cd4738d75ab794d1caf63989fb9789aefb6410a3794c",
+      "origins": {
+        "semantic_v0.2": 83,
+        "tatoeba_es_silver": 89
+      },
+      "min_class_support": 2,
+      "max_class_support": 40,
+      "classes_lt_5": 3,
+      "class_counts": {
+        "aceptar": 4,
+        "autorizar": 33,
+        "corregir": 4,
+        "delegar": 2,
+        "evaluar": 10,
+        "expresar_deseo": 9,
+        "informar": 7,
+        "ordenar": 8,
+        "posponer": 9,
+        "preguntar": 40,
+        "prohibir": 13,
+        "rechazar": 12,
+        "solicitar": 13,
+        "sugerir": 8
+      }
+    },
+    "transfer": {
+      "n": 88,
+      "sha256": "ff3494c3e24df41df75585e53aae475e6b07edc9d33376db1dff0901c4506595",
+      "origins": {
+        "semantic_v0.2": 49,
+        "tatoeba_es_silver": 39
+      },
+      "min_class_support": 1,
+      "max_class_support": 26,
+      "classes_lt_5": 5,
+      "class_counts": {
+        "aceptar": 3,
+        "autorizar": 13,
+        "corregir": 2,
+        "delegar": 1,
+        "evaluar": 5,
+        "expresar_deseo": 5,
+        "informar": 2,
+        "ordenar": 6,
+        "posponer": 5,
+        "preguntar": 26,
+        "prohibir": 6,
+        "rechazar": 2,
+        "solicitar": 5,
+        "sugerir": 7
+      }
+    }
+  }
+}
