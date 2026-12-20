@@ -66,6 +66,40 @@ COLORES_CLASE: dict[str, str] = {
     "sugerir": "#6366f1",
 }
 
+ICONOS_CLASE: dict[str, str] = {
+    "aceptar": "✅",
+    "autorizar": "🔓",
+    "corregir": "✏️",
+    "delegar": "🤝",
+    "evaluar": "⭐",
+    "expresar_deseo": "💭",
+    "informar": "ℹ️",
+    "ordenar": "❗",
+    "posponer": "⏳",
+    "preguntar": "❓",
+    "prohibir": "⛔",
+    "rechazar": "✖️",
+    "solicitar": "🙏",
+    "sugerir": "💡",
+}
+
+EJEMPLOS_CLASE: dict[str, str] = {
+    "aceptar": "«Vale, me apunto»",
+    "autorizar": "«Puedes pasar»",
+    "corregir": "«No, mejor el viernes»",
+    "delegar": "«Encárgate tú»",
+    "evaluar": "«Está muy bien hecho»",
+    "expresar_deseo": "«Me gustaría ir»",
+    "informar": "«Llegamos a las cinco»",
+    "ordenar": "«Cancela la reserva ya»",
+    "posponer": "«Déjalo para mañana»",
+    "preguntar": "«¿A qué hora abren?»",
+    "prohibir": "«No toques eso»",
+    "rechazar": "«No quiero ir»",
+    "solicitar": "«¿Me pasas el agua?»",
+    "sugerir": "«¿Y si vamos al parque?»",
+}
+
 PAGINA_HTML = """<!doctype html>
 <html lang="es">
 <head>
@@ -79,8 +113,16 @@ PAGINA_HTML = """<!doctype html>
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  .wrap { max-width:980px; margin:0 auto; padding:14px 18px 28px; }
+  .wrap { max-width:1280px; margin:0 auto; padding:14px 18px 28px; }
   header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .layout { display:grid; grid-template-columns:1fr 310px; gap:14px; align-items:start; }
+  @media (max-width:960px) { .layout { grid-template-columns:1fr; } }
+  .legend-card { position:sticky; top:12px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:14px 14px; box-shadow:0 4px 18px rgba(15,23,42,.06); max-height:calc(100vh - 28px); overflow-y:auto; }
+  .legend-title { margin:0 0 10px; font-size:0.86rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#334155; }
+  .legend-item { display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:start; padding:6px 8px; border-radius:10px; border-left:4px solid var(--border); margin-bottom:5px; background:#f8fafc; font-size:0.82rem; line-height:1.25; }
+  .legend-item .l-ico { font-size:1.05rem; text-align:center; }
+  .legend-item strong { color:#0f172a; }
+  .legend-item .l-ex { display:block; color:#64748b; font-style:italic; font-size:0.76rem; margin-top:1px; }
   .top-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   h1 { margin:0; font-size:1.15rem; }
   .prog-inline { font-size:0.86rem; color:var(--muted); font-weight:600; }
@@ -122,13 +164,16 @@ PAGINA_HTML = """<!doctype html>
   .chip .x-btn { background:rgba(255,255,255,.28); border:none; color:#fff; border-radius:50%; width:18px; height:18px; line-height:16px; cursor:pointer; font-weight:900; padding:0; }
   .chip-hint { font-size:0.8rem; color:var(--muted); }
 
-  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; justify-content:space-between; }
-  .act-left { display:flex; flex-wrap:wrap; gap:8px; }
-  .btn { border:none; border-radius:12px; padding:11px 18px; font-weight:800; cursor:pointer; font-size:0.95rem; }
-  .btn-save { background:#16a34a; color:#fff; }
-  .btn-accept { background:#2563eb; color:#fff; }
-  .btn-amb { background:#f59e0b; color:#fff; }
-  .btn-skip { background:#e2e8f0; color:#1e293b; }
+  /* Barra de acciones claramente diferenciada de las fichas de intención */
+  .actions-bar { margin-top:18px; padding:14px 16px; background:#0f172a; border-radius:14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  .actions-lbl { color:#94a3b8; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; width:100%; }
+  .act-left { display:flex; flex-wrap:wrap; gap:10px; width:100%; }
+  .btn { border:2px solid transparent; border-radius:8px; padding:11px 18px; font-weight:800; cursor:pointer; font-size:0.95rem; letter-spacing:.01em; transition:.12s; }
+  .btn:hover { filter:brightness(1.08); }
+  .btn-save { background:#22c55e; color:#052e16; border-color:#86efac; }
+  .btn-accept { background:#3b82f6; color:#fff; border-color:#93c5fd; }
+  .btn-amb { background:#f59e0b; color:#451a03; border-color:#fcd34d; }
+  .btn-skip { background:transparent; color:#e2e8f0; border-color:#64748b; margin-left:auto; }
 
   .progress { width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:10px; }
   .progress > div { height:100%; background:#2563eb; transition:.25s; }
@@ -148,12 +193,19 @@ PAGINA_HTML = """<!doctype html>
   </header>
   <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
 
-  <div class="card" id="review-area"></div>
-
-  <details>
-    <summary>Ver gráfico de progreso y reparto de clases</summary>
-    <div id="chart" style="margin-top:12px"></div>
-  </details>
+  <div class="layout">
+    <div>
+      <div class="card" id="review-area"></div>
+      <details>
+        <summary>Ver gráfico de progreso y reparto de clases</summary>
+        <div id="chart" style="margin-top:12px"></div>
+      </details>
+    </div>
+    <aside class="legend-card">
+      <div class="legend-title">Guía rápida de etiquetas</div>
+      <div id="static-legend"></div>
+    </aside>
+  </div>
 </div>
 
 <script>
@@ -212,13 +264,18 @@ function renderChart() {
   ch.innerHTML = svg;
 }
 
+function iconOf(name) {
+  return (STATE.icons && STATE.icons[name]) ? STATE.icons[name] : '';
+}
+
 function makeChip(name, desc, opts = {}) {
   const el = document.createElement('span');
   el.className = 'chip';
   el.style.background = STATE.colors[name] || '#2563eb';
   el.title = desc;
   el.draggable = true;
-  el.textContent = name;
+  const ico = iconOf(name);
+  el.textContent = ico ? `${ico} ${name}` : name;
   el.ondragstart = (ev) => { DRAG_INTENT = name; ev.dataTransfer.setData('text/plain', name); };
   if (opts.onRemove) {
     const x = document.createElement('button');
@@ -231,6 +288,18 @@ function makeChip(name, desc, opts = {}) {
     el.onclick = opts.onClick;
   }
   return el;
+}
+
+function renderLegend() {
+  const el = document.getElementById('static-legend');
+  if (!el || el.dataset.filled === '1') return;
+  el.innerHTML = STATE.classes.map(c => `
+    <div class="legend-item" style="border-left-color:${STATE.colors[c.name] || '#64748b'}">
+      <span class="l-ico">${iconOf(c.name)}</span>
+      <div><strong>${c.name}</strong> — ${c.desc}<span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span></div>
+    </div>
+  `).join('');
+  el.dataset.filled = '1';
 }
 
 function wireDropZone(el, onDropIntent) {
@@ -311,12 +380,13 @@ function renderReview() {
     </div>
     <div class="chips" id="chip-bank"></div>
 
-    <div class="actions">
+    <div class="actions-bar">
+      <div class="actions-lbl">Acciones de decisión (separadas de las etiquetas)</div>
       <div class="act-left">
-        <button class="btn btn-save" id="btn-save">Guardar</button>
-        <button class="btn btn-accept" id="btn-accept">Confirmar sugerida (Enter)</button>
-        <button class="btn btn-amb" id="btn-amb">Ambigua (a)</button>
-        <button class="btn btn-skip" id="btn-skip">Saltar (s)</button>
+        <button class="btn btn-save" id="btn-save">💾 Guardar</button>
+        <button class="btn btn-accept" id="btn-accept">✔ Confirmar sugerida (Enter)</button>
+        <button class="btn btn-amb" id="btn-amb">⚖️ Ambigua (a)</button>
+        <button class="btn btn-skip" id="btn-skip">⏭ Saltar (s)</button>
       </div>
     </div>
   `;
@@ -385,6 +455,7 @@ async function submitReview(item, intent, secondary, ambiguous) {
 
 function renderAll() {
   renderProfiles();
+  renderLegend();
   renderReview();
   renderChart();
 }
@@ -422,6 +493,8 @@ def _crear_estado(ruta_cola: Path, ruta_salida: Path, profile_id: str) -> dict[s
         "profiles": PERFILES_WEB,
         "classes": [{"name": n, "desc": d} for n, d in CLASES_INTENCION],
         "colors": COLORES_CLASE,
+        "icons": ICONOS_CLASE,
+        "examples": EJEMPLOS_CLASE,
         "total_queue": len(cola),
         "reviewed_count": len(propias),
         "counts": counts,
