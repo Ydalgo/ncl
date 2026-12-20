@@ -1,0 +1,13 @@
+{
+  "protocol": "NCL-EVAL-1.1",
+  "elapsed_s": 50.79,
+  "measured": 324,
+  "db_added": 324,
+  "db_total": 1597,
+  "ledger_added": 324,
+  "selected_by_val": {
+    "minilm": "minilm_int8--lda",
+    "model2vec": "model2vec--lda",
+    "tfidf": "tfidf+ling26--extratrees"
+  }
+}

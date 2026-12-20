@@ -19,7 +19,12 @@ from .generator import (
     load_pruned_tokens,
     run_cascade,
 )
-from .models_extra import CosinePrototypeClassifier, borda_rank_pool
+from .models_extra import (
+    CosinePrototypeClassifier,
+    WeightedCosineKNNClassifier,
+    borda_rank_pool,
+    dempster_shafer_pool,
+)
 from .registry import ComponentRegistry, HybridRecipe, canonical_hybrid_name, recipe_hash
 from .topologies import (
     apply_deontic_constraint_gate,
@@ -53,5 +58,7 @@ __all__ = [
     "run_residual_cascade",
     "apply_deontic_constraint_gate",
     "borda_rank_pool",
+    "dempster_shafer_pool",
     "CosinePrototypeClassifier",
+    "WeightedCosineKNNClassifier",
 ]
