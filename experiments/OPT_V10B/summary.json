@@ -1,0 +1,136 @@
+{
+  "cascade_2stage": [
+    {
+      "id": "2stage:seq(a0+_sgl->m2v)@t0.85",
+      "test": {
+        "acc": 0.8916,
+        "macro_f1": 0.8376,
+        "mcc": 0.882,
+        "ece": 0.1003
+      },
+      "transfer": {
+        "acc": 0.8571,
+        "macro_f1": 0.6848,
+        "mcc": 0.8428,
+        "ece": 0.0713
+      },
+      "exit_rates_test": [
+        0.7349,
+        0.2651
+      ],
+      "expected_latency_ms": 0.506
+    },
+    {
+      "id": "2stage:entropy(a0+_sgl->m2v)@h0.70",
+      "test": {
+        "acc": 0.9157,
+        "macro_f1": 0.8577,
+        "mcc": 0.9084,
+        "ece": 0.0794
+      },
+      "transfer": {
+        "acc": 0.8571,
+        "macro_f1": 0.6848,
+        "mcc": 0.8428,
+        "ece": 0.0713
+      },
+      "exit_rates_test": [
+        0.6386,
+        0.3614
+      ],
+      "expected_latency_ms": 0.5446
+    },
+    {
+      "id": "2stage:entropy(a0+_sgl->m2v)@h0.90",
+      "test": {
+        "acc": 0.8795,
+        "macro_f1": 0.8145,
+        "mcc": 0.8689,
+        "ece": 0.1058
+      },
+      "transfer": {
+        "acc": 0.8571,
+        "macro_f1": 0.6848,
+        "mcc": 0.8428,
+        "ece": 0.0713
+      },
+      "exit_rates_test": [
+        0.747,
+        0.253
+      ],
+      "expected_latency_ms": 0.5012
+    }
+  ],
+  "model2vec_quantization": [
+    {
+      "dtype": "float32",
+      "projected_disk_mb": 506.4,
+      "test": {
+        "acc": 0.8916,
+        "macro_f1": 0.8149,
+        "mcc": 0.8813,
+        "ece": 0.0717
+      },
+      "transfer": {
+        "acc": 0.8571,
+        "macro_f1": 0.6848,
+        "mcc": 0.8428,
+        "ece": 0.0681
+      }
+    },
+    {
+      "dtype": "float16",
+      "projected_disk_mb": 253.2,
+      "test": {
+        "acc": 0.8916,
+        "macro_f1": 0.812,
+        "mcc": 0.8814,
+        "ece": 0.0715
+      },
+      "transfer": {
+        "acc": 0.8571,
+        "macro_f1": 0.6848,
+        "mcc": 0.8428,
+        "ece": 0.068
+      }
+    },
+    {
+      "dtype": "int8_sym_row",
+      "projected_disk_mb": 126.6,
+      "test": {
+        "acc": 0.8916,
+        "macro_f1": 0.812,
+        "mcc": 0.8814,
+        "ece": 0.0754
+      },
+      "transfer": {
+        "acc": 0.8571,
+        "macro_f1": 0.6848,
+        "mcc": 0.8428,
+        "ece": 0.0669
+      }
+    }
+  ],
+  "onnx_thread_tuning": [
+    {
+      "threads": 1,
+      "p50_ms": 18.635,
+      "p95_ms": 20.372
+    },
+    {
+      "threads": 2,
+      "p50_ms": 11.853,
+      "p95_ms": 13.064
+    },
+    {
+      "threads": 4,
+      "p50_ms": 9.767,
+      "p95_ms": 10.699
+    },
+    {
+      "threads": 8,
+      "p50_ms": 8.526,
+      "p95_ms": 12.408
+    }
+  ]
+}

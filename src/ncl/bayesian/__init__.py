@@ -22,6 +22,12 @@ from .calibration import (
     selective_metrics,
     should_abstain,
 )
+from .calibration_extra import (
+    apply_beta_calibration,
+    apply_platt_top1,
+    fit_beta_calibration,
+    fit_platt_top1,
+)
 from .conformal import (
     conformal_prediction_sets,
     evaluate_conformal,
@@ -29,15 +35,19 @@ from .conformal import (
 )
 
 __all__ = [
+    "apply_beta_calibration",
     "apply_dirichlet_calibration",
     "apply_isotonic_top1",
+    "apply_platt_top1",
     "apply_temperature_scaling",
     "brier_score_top1",
     "chow_cost_decision",
     "expected_calibration_error",
     "fit_bayesian_model_averaging_weights",
+    "fit_beta_calibration",
     "fit_dirichlet_calibration",
     "fit_isotonic_top1",
+    "fit_platt_top1",
     "fit_temperature_scaling",
     "risk_coverage_curve",
     "selective_metrics",

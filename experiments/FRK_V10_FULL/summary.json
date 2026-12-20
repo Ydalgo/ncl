@@ -1,0 +1,82 @@
+{
+  "protocol": "NCL-EVAL-1.1",
+  "elapsed_s": 63.73,
+  "measured": 730,
+  "db_added": 730,
+  "db_total": 4619,
+  "ledger_added": 730,
+  "shapley": [
+    {
+      "trio": [
+        "char5+word+ling26_sgl--logreg@C2+ts",
+        "minilm_int8--mahal_oas+ts",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.365,
+        0.392,
+        0.243
+      ]
+    },
+    {
+      "trio": [
+        "tfidf+ling26_sgl--logreg@C2+ts",
+        "minilm_int8--mahal_oas+beta",
+        "model2vec--logreg+beta"
+      ],
+      "weights": [
+        0.306,
+        0.368,
+        0.326
+      ]
+    },
+    {
+      "trio": [
+        "char_wb(2..5)--logreg@C2+ts",
+        "minilm_int8--mahal_oas+ts",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.371,
+        0.373,
+        0.256
+      ]
+    },
+    {
+      "trio": [
+        "tfidf+ling26_sgl--logreg@C1+ts",
+        "minilm_int8--mahal_oas+ts",
+        "model2vec--elasticnet"
+      ],
+      "weights": [
+        0.301,
+        0.365,
+        0.334
+      ]
+    },
+    {
+      "trio": [
+        "tfidf+ling26_sgl--logreg@C2+ts",
+        "tfidf_lsa64--logreg",
+        "model2vec--ridge"
+      ],
+      "weights": [
+        0.43,
+        0.293,
+        0.277
+      ]
+    },
+    {
+      "trio": [
+        "char5+word+ling26_sgl--logreg@C2+ts",
+        "tfidf_nmf32--logreg",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.53,
+        0.136,
+        0.334
+      ]
+    }
+  ]
+}

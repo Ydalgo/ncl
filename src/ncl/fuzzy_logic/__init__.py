@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Lógica Difusa para NCL.
+Módulo de lógica difusa para NCL.
 """
 
-# Placeholder - implementar membership.py, rules.py, operators.py
-__all__ = []
+from .operators import fuzzy_tnorm_pool, tnorm
+
+__all__ = ["fuzzy_tnorm_pool", "tnorm"]

@@ -6,6 +6,12 @@ Arquitectura híbrida modular ("Frankenstein") para NCL.
 """
 
 from .db import DEFAULT_DB_PATH, ResultsDB
+from .ensembles_extra import (
+    condorcet_copeland_pool,
+    median_prob_pool,
+    shapley_coalition_weights,
+    trimmed_mean_prob_pool,
+)
 from .fusion import fit_pool_weights, linear_prob_pool, log_opinion_pool
 from .generator import (
     DEFAULT_PRUNED_TOKENS,
@@ -42,6 +48,7 @@ __all__ = [
     "ResultsDB",
     "canonical_hybrid_name",
     "compute_hybrid_metrics",
+    "condorcet_copeland_pool",
     "discover_negative_patterns",
     "fit_pool_weights",
     "generate_all_recipes",
@@ -52,11 +59,14 @@ __all__ = [
     "linear_prob_pool",
     "load_pruned_tokens",
     "log_opinion_pool",
+    "median_prob_pool",
     "recipe_hash",
     "run_cascade",
     "run_consensus_arbiter",
     "run_policy_cascade",
     "run_residual_cascade",
+    "shapley_coalition_weights",
+    "trimmed_mean_prob_pool",
     "apply_deontic_constraint_gate",
     "borda_rank_pool",
     "dempster_shafer_pool",

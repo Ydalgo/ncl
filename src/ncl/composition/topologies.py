@@ -84,14 +84,14 @@ def run_residual_cascade(
     for stage_idx in range(1, k):
         cumulative.append(pool_fn(prob_seq[: stage_idx + 1]))
 
-    for i in range(n):
-        chosen = k - 1
-        for stage_idx in range(k - 1):
-            if float(cumulative[stage_idx][i].max()) >= threshold:
-                chosen = stage_idx
-                break
-        exit_stage[i] = chosen
-        out[i] = cumulative[chosen][i]
+    cum_stack = np.stack(cumulative, axis=0)
+    if k == 1:
+        exit_stage = np.zeros(n, dtype=int)
+    else:
+        cond = cum_stack[:-1].max(axis=2) >= threshold
+        has_exit = cond.any(axis=0)
+        exit_stage = np.where(has_exit, np.argmax(cond, axis=0), k - 1)
+    out = cum_stack[exit_stage, np.arange(n)]
 
     exit_rates = [round(float(np.mean(exit_stage == s)), 4) for s in range(k)]
     stats: dict[str, Any] = {
@@ -132,16 +132,15 @@ def run_policy_cascade(
         else:
             raise ValueError(f"Política desconocida: {policy!r}")
 
-    for i in range(n):
-        chosen = k - 1
-        for stage_idx in range(k - 1):
-            val = float(stage_scores[stage_idx][i])
-            confident = val <= threshold if policy == "entropy" else val >= threshold
-            if confident:
-                chosen = stage_idx
-                break
-        exit_stage[i] = chosen
-        out[i] = prob_seq[chosen][i]
+    prob_stack = np.stack([np.asarray(p, dtype=float) for p in prob_seq], axis=0)
+    if k == 1:
+        exit_stage = np.zeros(n, dtype=int)
+    else:
+        score_mat = np.stack(stage_scores[:-1], axis=0)
+        cond = score_mat <= threshold if policy == "entropy" else score_mat >= threshold
+        has_exit = cond.any(axis=0)
+        exit_stage = np.where(has_exit, np.argmax(cond, axis=0), k - 1)
+    out = prob_stack[exit_stage, np.arange(n)]
 
     exit_rates = [round(float(np.mean(exit_stage == s)), 4) for s in range(k)]
     stats: dict[str, Any] = {
