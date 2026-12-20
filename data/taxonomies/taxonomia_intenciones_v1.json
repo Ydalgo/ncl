@@ -15,7 +15,7 @@
       "columna": "izquierda",
       "nombre": "Voluntad y decisión",
       "etiqueta_corta": "DECISIÓN",
-      "color": "#16a34a",
+      "color": "#15803d",
       "definicion": "Expresan aceptación, rechazo, preferencias o disposición ante algo."
     },
     {
@@ -24,7 +24,7 @@
       "columna": "izquierda",
       "nombre": "Permiso y autoridad",
       "etiqueta_corta": "AUTORIDAD",
-      "color": "#0d9488",
+      "color": "#b91c1c",
       "definicion": "Expresan concesión, restricción o control de permisos."
     },
     {
@@ -33,7 +33,7 @@
       "columna": "izquierda",
       "nombre": "Dirección y ejecución",
       "etiqueta_corta": "ACCIÓN",
-      "color": "#dc2626",
+      "color": "#6d28d9",
       "definicion": "Intentan provocar una acción o asignar responsabilidades."
     },
     {
@@ -42,7 +42,7 @@
       "columna": "derecha",
       "nombre": "Petición y propuesta",
       "etiqueta_corta": "INICIATIVA",
-      "color": "#059669",
+      "color": "#0284c7",
       "definicion": "Buscan obtener algo, plantear alternativas o iniciar una acción."
     },
     {
@@ -51,7 +51,7 @@
       "columna": "derecha",
       "nombre": "Información y conocimiento",
       "etiqueta_corta": "INFORMACIÓN",
-      "color": "#2563eb",
+      "color": "#334155",
       "definicion": "Transmiten datos, hechos o solicitan información."
     },
     {
@@ -60,7 +60,7 @@
       "columna": "derecha",
       "nombre": "Valoración y revisión",
       "etiqueta_corta": "EVALUACIÓN",
-      "color": "#ea580c",
+      "color": "#be185d",
       "definicion": "Expresan juicios o modifican información anterior."
     },
     {
@@ -95,7 +95,7 @@
       "nombre": "Rechazar",
       "familia": "voluntad_decision",
       "icono": "❌",
-      "color": "#be123c",
+      "color": "#166534",
       "definicion": "Manifiesto que no estoy de acuerdo o que no quiero algo.",
       "ejemplo_recomendado": "No acepto la propuesta.",
       "ejemplos_positivos": ["No acepto la propuesta.", "No quiero ir."],
@@ -111,7 +111,7 @@
       "nombre": "Expresar deseo",
       "familia": "voluntad_decision",
       "icono": "💭",
-      "color": "#db2777",
+      "color": "#22c55e",
       "definicion": "Expreso algo que me gustaría, sin exigirlo directamente.",
       "ejemplo_recomendado": "Me gustaría participar.",
       "ejemplos_positivos": ["Me gustaría participar.", "Ojalá pudiéramos ir."],
@@ -127,7 +127,7 @@
       "nombre": "Autorizar",
       "familia": "permiso_autoridad",
       "icono": "🔓",
-      "color": "#0d9488",
+      "color": "#dc2626",
       "definicion": "Concedo permiso a alguien para hacer algo.",
       "ejemplo_recomendado": "Tienes mi permiso.",
       "ejemplos_positivos": ["Tienes mi permiso.", "Puedes pasar."],
@@ -159,7 +159,7 @@
       "nombre": "Ordenar",
       "familia": "direccion_ejecucion",
       "icono": "📢",
-      "color": "#dc2626",
+      "color": "#5b21b6",
       "definicion": "Doy una instrucción firme que debe ejecutarse.",
       "ejemplo_recomendado": "Cierra la puerta ahora.",
       "ejemplos_positivos": ["Cierra la puerta ahora.", "Cancela la reserva ya."],
@@ -191,7 +191,7 @@
       "nombre": "Solicitar",
       "familia": "peticion_propuesta",
       "icono": "🙏",
-      "color": "#059669",
+      "color": "#0284c7",
       "definicion": "Pido a alguien que haga algo o me proporcione algo.",
       "ejemplo_recomendado": "Por favor, envíame el documento.",
       "ejemplos_positivos": ["Por favor, envíame el documento.", "¿Podrías cerrar la puerta?"],
@@ -207,7 +207,7 @@
       "nombre": "Sugerir",
       "familia": "peticion_propuesta",
       "icono": "💡",
-      "color": "#6366f1",
+      "color": "#0ea5e9",
       "definicion": "Planteo una posibilidad o idea sin exigir que se haga.",
       "ejemplo_recomendado": "Podríamos reunirnos mañana.",
       "ejemplos_positivos": ["Podríamos reunirnos mañana.", "¿Y si vamos al parque?"],
@@ -239,7 +239,7 @@
       "nombre": "Preguntar",
       "familia": "informacion_conocimiento",
       "icono": "❓",
-      "color": "#2563eb",
+      "color": "#1e293b",
       "definicion": "Busco obtener un dato o resolver una duda.",
       "ejemplo_recomendado": "¿Cuándo empieza la reunión?",
       "ejemplos_positivos": ["¿Cuándo empieza la reunión?", "¿A qué hora abren?"],
@@ -255,7 +255,7 @@
       "nombre": "Evaluar",
       "familia": "valoracion_revision",
       "icono": "⭐",
-      "color": "#0284c7",
+      "color": "#9d174d",
       "definicion": "Expreso una valoración o juicio sobre algo.",
       "ejemplo_recomendado": "El resultado es excelente.",
       "ejemplos_positivos": ["El resultado es excelente.", "Está muy bien hecho."],
@@ -271,7 +271,7 @@
       "nombre": "Corregir",
       "familia": "valoracion_revision",
       "icono": "✏️",
-      "color": "#ea580c",
+      "color": "#db2777",
       "definicion": "Modifico o rectifico un dato o decisión anterior.",
       "ejemplo_recomendado": "Rectifico: será el viernes.",
       "ejemplos_positivos": ["Rectifico: será el viernes.", "No, mejor el viernes."],

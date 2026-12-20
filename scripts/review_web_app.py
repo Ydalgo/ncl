@@ -146,29 +146,34 @@ PAGINA_HTML = """<!doctype html>
 
   .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 20px; box-shadow:0 4px 18px rgba(15,23,42,.06); margin-bottom:12px; }
 
-  /* Escena tipo cómic */
-  .comic { display:grid; grid-template-columns:110px 1fr 110px; gap:14px; align-items:center; background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 100%); border:2px solid #bfdbfe; border-radius:16px; padding:14px 16px; margin-bottom:16px; }
-  @media (max-width:680px) { .comic { grid-template-columns:1fr; text-align:center; } }
-  .actor { display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; }
-  .avatar-btn { border:2px solid transparent; background:transparent; padding:0; border-radius:50%; cursor:pointer; width:68px; height:68px; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:.15s; }
+  /* Escena vertical: arriba TE HABLAN, abajo TÚ eres NCL */
+  .speaker-card { display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:center; background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 100%); border:2px solid #93c5fd; border-radius:16px; padding:12px 16px; margin-bottom:10px; }
+  .interpreter-card { background:linear-gradient(180deg,#f0fdf4 0%,#ecfdf5 100%); border:2px solid #86efac; border-radius:16px; padding:12px 14px; margin-bottom:12px; }
+  .interpreter-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .interpreter-head .interp-title { font-size:1.05rem; font-weight:900; color:#14532d; line-height:1.2; }
+  .interpreter-head .interp-sub { font-size:0.82rem; color:#166534; font-weight:600; }
+  .save-pill { font-size:0.78rem; font-weight:800; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:3px 10px; border-radius:999px; }
+  @media (max-width:680px) { .speaker-card { grid-template-columns:1fr; text-align:center; } }
+  .actor { display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; flex-shrink:0; }
+  .avatar-btn { border:2px solid transparent; background:transparent; padding:0; border-radius:50%; cursor:pointer; width:64px; height:64px; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:.15s; }
   .avatar-btn:hover { border-color:#2563eb; transform:scale(1.04); }
   .avatar-btn img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
-  .avatar-hint { font-size:0.65rem; color:#64748b; }
-  .avatar-reset { position:absolute; top:-2px; right:10px; width:18px; height:18px; border-radius:50%; border:none; background:#334155; color:#fff; font-size:0.7rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-  .actor-lbl { font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; padding:3px 8px; border-radius:999px; }
+  .avatar-hint { font-size:0.62rem; color:#64748b; }
+  .avatar-reset { position:absolute; top:-2px; right:6px; width:18px; height:18px; border-radius:50%; border:none; background:#334155; color:#fff; font-size:0.7rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .actor-lbl { font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; padding:2px 8px; border-radius:999px; white-space:nowrap; }
   .lbl-user { background:#dbeafe; color:#1d4ed8; }
   .lbl-you { background:#dcfce7; color:#15803d; }
-  .bubble { position:relative; background:#fff; border:3px solid #1e293b; border-radius:18px; padding:16px 20px; box-shadow:4px 4px 0 #1e293b; }
-  .bubble-text { font-size:1.45rem; font-weight:700; line-height:1.3; margin:0 0 8px; }
-  .bubble-sub { font-size:0.82rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; }
+  .bubble { position:relative; background:#fff; border:3px solid #1e293b; border-radius:16px; padding:12px 18px; box-shadow:4px 4px 0 #1e293b; }
+  .bubble-text { font-size:1.38rem; font-weight:700; line-height:1.28; margin:0 0 6px; }
+  .bubble-sub { font-size:0.8rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px; }
   .pill-meta { background:#f1f5f9; color:#334155; padding:2px 8px; border-radius:999px; font-weight:600; }
 
   /* Cajas de arrastre */
-  .drop-row { display:grid; grid-template-columns:1fr 1.35fr; gap:12px; margin-bottom:14px; }
+  .drop-row { display:grid; grid-template-columns:1fr 1.2fr; gap:10px; }
   @media (max-width:680px) { .drop-row { grid-template-columns:1fr; } }
-  .drop-zone { min-height:92px; border:3px dashed #94a3b8; border-radius:14px; padding:10px 12px; background:#f8fafc; transition:.15s; }
-  .drop-zone.primary-zone { border-color:#2563eb; background:#eff6ff; }
-  .drop-zone.secondary-zone { border-color:#7c3aed; background:#faf5ff; }
+  .drop-zone { min-height:78px; border:3px dashed #94a3b8; border-radius:12px; padding:8px 10px; background:#fff; transition:.15s; }
+  .drop-zone.primary-zone { border-color:#15803d; }
+  .drop-zone.secondary-zone { border-color:#6d28d9; }
   .drop-zone.over { transform:scale(1.015); box-shadow:0 0 0 4px rgba(37,99,235,.18); }
   .zone-title { font-size:0.76rem; font-weight:800; text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; white-space:nowrap; }
   .zone-items { display:flex; flex-wrap:wrap; gap:8px; min-height:36px; align-items:center; }
@@ -209,6 +214,7 @@ PAGINA_HTML = """<!doctype html>
       <a href="/" class="prof-btn" style="text-decoration:none;border-color:#cbd5e1">← Panel NCL</a>
       <h1>Revisor NCL</h1>
       <span class="prog-inline" id="prog-inline"></span>
+      <span class="save-pill" id="save-status">✔ Guardado automático</span>
     </div>
     <div class="profiles" id="profiles"></div>
   </header>
@@ -487,7 +493,7 @@ function renderReview() {
 
   area.innerHTML = modeBarHtml + `
     <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
-    <div class="comic">
+    <div class="speaker-card">
       <div class="actor">
         ${av.avatar_user ? `<button class="avatar-reset" id="reset-av-user" title="Volver al icono por defecto">×</button>` : ''}
         <button class="avatar-btn" id="pick-av-user" title="Haz clic para cambiar la imagen de 'Te hablan' (se guarda en tu perfil)">
@@ -505,43 +511,66 @@ function renderReview() {
           ${savedBadge}
         </div>
       </div>
-      <div class="actor">
-        ${av.avatar_self ? `<button class="avatar-reset" id="reset-av-self" title="Volver al icono por defecto">×</button>` : ''}
-        <button class="avatar-btn" id="pick-av-self" title="Haz clic para cambiar la imagen de 'Tú eres NCL' (se guarda en tu perfil)">
-          ${selfAvatarHtml}
-        </button>
-        <span class="actor-lbl lbl-you">TÚ eres NCL</span>
-        <span class="avatar-hint">clic: imagen</span>
-      </div>
     </div>
 
-    <div class="drop-row">
-      <div class="drop-zone primary-zone" id="zone-primary">
-        <div class="zone-title" style="color:#1d4ed8"><span>1. Principal (obligatoria)</span><span>arrastra 1</span></div>
-        <div class="zone-items" id="items-primary"></div>
+    <div class="interpreter-card">
+      <div class="interpreter-head">
+        <div class="actor">
+          ${av.avatar_self ? `<button class="avatar-reset" id="reset-av-self" title="Volver al icono por defecto">×</button>` : ''}
+          <button class="avatar-btn" id="pick-av-self" title="Haz clic para cambiar la imagen de 'Tú eres NCL' (se guarda en tu perfil)">
+            ${selfAvatarHtml}
+          </button>
+          <span class="actor-lbl lbl-you">TÚ eres NCL</span>
+          <span class="avatar-hint">clic: imagen</span>
+        </div>
+        <div>
+          <div class="interp-title">¿Qué he entendido?</div>
+          <div class="interp-sub">Arrastra la intención principal a la caja 1 y, si también hay otra, añade secundarias en la caja 2. Todo se guarda automáticamente.</div>
+        </div>
       </div>
-      <div class="drop-zone secondary-zone" id="zone-secondary">
-        <div class="zone-title" style="color:#6d28d9"><span>2. Secundarias (opcional)</span><span>arrastra 0 o varias</span></div>
-        <div class="zone-items" id="items-secondary"></div>
+      <div class="drop-row">
+        <div class="drop-zone primary-zone" id="zone-primary">
+          <div class="zone-title" style="color:#15803d"><span>1. Entiendo que ha querido decir…</span><span>principal</span></div>
+          <div class="zone-items" id="items-primary"></div>
+        </div>
+        <div class="drop-zone secondary-zone" id="zone-secondary">
+          <div class="zone-title" style="color:#6d28d9"><span>2. …y además también puede decir</span><span>secundarias</span></div>
+          <div class="zone-items" id="items-secondary"></div>
+        </div>
       </div>
     </div>
 
     <div class="bank-head">
       <input class="search" id="search-box" placeholder="Buscar etiqueta (o arrástrala arriba)..." value="${FILTER.replace(/"/g, '&quot;')}">
-      <span class="chip-hint">Consejo: arrastra a la caja 1 o 2 (o haz clic en una ficha para ponerla en la caja 1). Perfil: <strong>${prof.nombre}</strong>.</span>
+      <span class="chip-hint">Clic en una ficha → caja 1 · Arrastra → caja 1 o 2. Perfil: <strong>${prof.nombre}</strong>.</span>
     </div>
     <div class="chips" id="chip-bank"></div>
 
     <div class="actions-bar">
-      <div class="actions-lbl">Acciones de decisión (separadas de las etiquetas)</div>
+      <div class="actions-lbl">Decisión (se guarda automáticamente al cambiar de frase)</div>
       <div class="act-left">
-        <button class="btn btn-save" id="btn-save">💾 Guardar</button>
         <button class="btn btn-accept" id="btn-accept">✔ Confirmar sugerida (Enter)</button>
         <button class="btn btn-amb" id="btn-amb">⚖️ Ambigua (a)</button>
+        <button class="btn btn-save" id="btn-next-save">Siguiente ▶</button>
         <button class="btn btn-skip" id="btn-skip">⏭ Saltar (s)</button>
       </div>
     </div>
   `;
+
+  // Helper de autoguardado silencioso (en modo 'review' guarda al instante al editar)
+  const setSaveStatus = (txt) => {
+    const el = document.getElementById('save-status');
+    if (el) el.textContent = txt;
+  };
+  const autoSaveDraft = async () => {
+    if (MODE !== 'review' || !PRIMARY) return;
+    setSaveStatus('⏳ Guardando…');
+    await postReview(item, PRIMARY, [...SECONDARY], false);
+    item.saved_intent = PRIMARY;
+    item.saved_secondary = [...SECONDARY];
+    item.saved_ambiguous = false;
+    setSaveStatus('✔ Guardado automático');
+  };
 
   // Zona Principal
   const zp = document.getElementById('zone-primary');
@@ -551,25 +580,25 @@ function renderReview() {
   } else {
     ip.innerHTML = '<span class="zone-empty">Arrastra aquí la intención principal...</span>';
   }
-  wireDropZone(zp, (name) => { PRIMARY = name; SECONDARY.delete(name); renderReview(); });
+  wireDropZone(zp, (name) => { PRIMARY = name; SECONDARY.delete(name); renderReview(); autoSaveDraft(); });
 
   // Zona Secundarias
   const zs = document.getElementById('zone-secondary');
   const isec = document.getElementById('items-secondary');
   if (SECONDARY.size) {
     for (const s of SECONDARY) {
-      isec.appendChild(makeChip(s, descOf(s), { onRemove: () => { SECONDARY.delete(s); renderReview(); } }));
+      isec.appendChild(makeChip(s, descOf(s), { onRemove: () => { SECONDARY.delete(s); renderReview(); autoSaveDraft(); } }));
     }
   } else {
     isec.innerHTML = '<span class="zone-empty">Opcional: arrastra aquí otras intenciones que también estén presentes...</span>';
   }
-  wireDropZone(zs, (name) => { if (name !== PRIMARY) { SECONDARY.add(name); renderReview(); } });
+  wireDropZone(zs, (name) => { if (name !== PRIMARY) { SECONDARY.add(name); renderReview(); autoSaveDraft(); } });
 
   // Banco de fichas
   const bank = document.getElementById('chip-bank');
   for (const c of visible) {
     bank.appendChild(makeChip(c.name, c.desc, {
-      onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); },
+      onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); autoSaveDraft(); },
     }));
   }
 
@@ -611,16 +640,22 @@ function renderReview() {
   if (resUser) resUser.onclick = () => sendAvatar('user', '');
   if (resSelf) resSelf.onclick = () => sendAvatar('self', '');
 
-  document.getElementById('mode-pending').onclick = () => setMode('pending');
+  document.getElementById('mode-pending').onclick = async () => { if (MODE === 'review' && PRIMARY) await autoSaveDraft(); setMode('pending'); };
   const mr = document.getElementById('mode-review');
   if (mr && doneN > 0) mr.onclick = () => setMode('review');
   const bp = document.getElementById('btn-prev');
   const bn = document.getElementById('btn-next');
-  if (bp) bp.onclick = () => { if (REVIEW_IDX > 0) { REVIEW_IDX--; LOADED_KEY = null; renderReview(); } };
-  if (bn) bn.onclick = () => { if (REVIEW_IDX < doneN - 1) { REVIEW_IDX++; LOADED_KEY = null; renderReview(); } };
+  if (bp) bp.onclick = async () => {
+    if (MODE === 'review' && PRIMARY) await autoSaveDraft();
+    if (REVIEW_IDX > 0) { REVIEW_IDX--; LOADED_KEY = null; renderReview(); }
+  };
+  if (bn) bn.onclick = async () => {
+    if (MODE === 'review' && PRIMARY) await autoSaveDraft();
+    if (REVIEW_IDX < doneN - 1) { REVIEW_IDX++; LOADED_KEY = null; renderReview(); }
+  };
 
-  document.getElementById('btn-save').onclick = () => {
-    if (!PRIMARY) { alert('Arrastra o elige una intención principal en la caja 1.'); return; }
+  document.getElementById('btn-next-save').onclick = () => {
+    if (!PRIMARY) { alert('Elige o arrastra una intención principal en la caja 1.'); return; }
     submitReview(item, PRIMARY, [...SECONDARY], false);
   };
   document.getElementById('btn-accept').onclick = () => submitReview(item, item.predicted_intent, [...SECONDARY], false);
@@ -634,7 +669,7 @@ function renderReview() {
   };
 }
 
-async function submitReview(item, intent, secondary, ambiguous) {
+async function postReview(item, intent, secondary, ambiguous) {
   await fetch('/api/review', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -650,6 +685,13 @@ async function submitReview(item, intent, secondary, ambiguous) {
       source_conflict_k: item.conflict_k,
     }),
   });
+}
+
+async function submitReview(item, intent, secondary, ambiguous) {
+  const el = document.getElementById('save-status');
+  if (el) el.textContent = '⏳ Guardando…';
+  await postReview(item, intent, secondary, ambiguous);
+  if (el) el.textContent = '✔ Guardado automático';
   if (MODE === 'review' && REVIEW_IDX < STATE.reviewed_items.length - 1) {
     REVIEW_IDX++;
   }
