@@ -150,8 +150,8 @@ PAGINA_HTML = """<!doctype html>
   .speaker-card { display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:center; background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 100%); border:2px solid #93c5fd; border-radius:16px; padding:12px 16px; margin-bottom:10px; }
   .interpreter-card { background:linear-gradient(180deg,#f0fdf4 0%,#ecfdf5 100%); border:2px solid #86efac; border-radius:16px; padding:12px 14px; margin-bottom:12px; }
   .interpreter-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
-  .interpreter-head .interp-title { font-size:1.05rem; font-weight:900; color:#14532d; line-height:1.2; }
-  .interpreter-head .interp-sub { font-size:0.82rem; color:#166534; font-weight:600; }
+  .interpreter-head .interp-title { font-size:1.22rem; font-weight:900; color:#14532d; line-height:1.2; }
+  .interpreter-head .interp-sub { font-size:0.95rem; color:#14532d; font-weight:700; margin-top:2px; }
   .save-pill { font-size:0.78rem; font-weight:800; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:3px 10px; border-radius:999px; }
   @media (max-width:680px) { .speaker-card { grid-template-columns:1fr; text-align:center; } }
   .actor { display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; flex-shrink:0; }
@@ -515,20 +515,14 @@ function renderReview() {
     <div class="speaker-card">
       <div class="actor">
         ${av.avatar_user ? `<button class="avatar-reset" id="reset-av-user" title="Volver al icono por defecto">×</button>` : ''}
-        <button class="avatar-btn" id="pick-av-user" title="Haz clic para cambiar la imagen de 'Te hablan' (se guarda en tu perfil)">
+        <button class="avatar-btn" id="pick-av-user" title="Haz clic para cambiar la imagen de 'Te digo:' (se guarda en tu perfil)">
           ${userAvatarHtml}
         </button>
-        <span class="actor-lbl lbl-user">Te hablan</span>
-        <span class="avatar-hint">clic: imagen</span>
+        <span class="actor-lbl lbl-user">Te digo:</span>
       </div>
       <div class="bubble">
         <div class="bubble-text">«${item.text}»</div>
-        <div class="bubble-sub">
-          <span class="pill-meta">Sugerida NCL: <strong>${item.predicted_intent}</strong></span>
-          <span class="pill-meta">Confianza: ${item.confidence}</span>
-          <span class="pill-meta">Conflicto K: ${item.conflict_k}</span>
-          ${savedBadge}
-        </div>
+        ${savedBadge ? `<div class="bubble-sub">${savedBadge}</div>` : ''}
       </div>
     </div>
 
@@ -540,11 +534,10 @@ function renderReview() {
             ${selfAvatarHtml}
           </button>
           <span class="actor-lbl lbl-you">TÚ eres NCL</span>
-          <span class="avatar-hint">clic: imagen</span>
         </div>
         <div>
           <div class="interp-title">¿Qué he entendido?</div>
-          <div class="interp-sub">Arrastra la intención principal a la caja 1 y, si también hay otra, añade secundarias en la caja 2. Todo se guarda automáticamente.</div>
+          <div class="interp-sub">Elige la intención principal (caja 1) y añade secundarias si también aplica (caja 2).</div>
         </div>
       </div>
       <div class="drop-row">
@@ -560,8 +553,8 @@ function renderReview() {
     </div>
 
     <div class="bank-head">
-      <input class="search" id="search-box" placeholder="Buscar etiqueta (o arrástrala arriba)..." value="${FILTER.replace(/"/g, '&quot;')}">
-      <span class="chip-hint">Clic en una ficha → caja 1 · Arrastra → caja 1 o 2. Perfil: <strong>${prof.nombre}</strong>.</span>
+      <input class="search" id="search-box" placeholder="Buscar etiqueta..." value="${FILTER.replace(/"/g, '&quot;')}">
+      <span class="chip-hint" style="font-weight:700;color:#334155">👆 Clic = caja 1 · ✋ Arrastrar = caja 1 o 2</span>
     </div>
     <div class="chips" id="chip-bank"></div>
 
