@@ -1,0 +1,60 @@
+{
+  "protocol": "NCL-EVAL-1.1",
+  "elapsed_s": 145.86,
+  "measured": 1710,
+  "db_added": 1710,
+  "db_total": 6377,
+  "ledger_added": 1710,
+  "per_w_best": [
+    {
+      "w": 0.0,
+      "best_id": "agree(a0+_sgl,mlm_lda)|m2v_lr+logpool@w0.00",
+      "test_acc": 0.9302,
+      "test_f1": 0.8848,
+      "test_mcc": 0.9209,
+      "dempster_silent_all": 0,
+      "dempster_accept_all_pct": 61.1,
+      "dempster_silent_core": 0
+    },
+    {
+      "w": 0.1,
+      "best_id": "logpool(a0+_sgl,mlm_mahal,m2v_lr)@w0.10",
+      "test_acc": 0.9302,
+      "test_f1": 0.8847,
+      "test_mcc": 0.9205,
+      "dempster_silent_all": 0,
+      "dempster_accept_all_pct": 69.8,
+      "dempster_silent_core": 0
+    },
+    {
+      "w": 0.25,
+      "best_id": "agree(a0+_sgl,m2v_lr)|mlm_mahal+logpool@w0.25",
+      "test_acc": 0.9244,
+      "test_f1": 0.8773,
+      "test_mcc": 0.9139,
+      "dempster_silent_all": 2,
+      "dempster_accept_all_pct": 75.0,
+      "dempster_silent_core": 2
+    },
+    {
+      "w": 0.5,
+      "best_id": "linpool(a0+_sgl,mlm_mahal,m2v_lr)@w0.50",
+      "test_acc": 0.9244,
+      "test_f1": 0.8749,
+      "test_mcc": 0.914,
+      "dempster_silent_all": 2,
+      "dempster_accept_all_pct": 75.6,
+      "dempster_silent_core": 1
+    },
+    {
+      "w": 1.0,
+      "best_id": "agree(a0+_sgl,m2v_lr)|mlm_mahal+logpool@w1.00",
+      "test_acc": 0.9302,
+      "test_f1": 0.8848,
+      "test_mcc": 0.9207,
+      "dempster_silent_all": 2,
+      "dempster_accept_all_pct": 74.4,
+      "dempster_silent_core": 1
+    }
+  ]
+}
