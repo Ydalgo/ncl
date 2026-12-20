@@ -187,6 +187,7 @@ PAGINA_HTML = """<!doctype html>
 <div class="wrap">
   <header>
     <div class="top-left">
+      <a href="/" class="prof-btn" style="text-decoration:none;border-color:#cbd5e1">← Panel NCL</a>
       <h1>Revisor NCL</h1>
       <span class="prog-inline" id="prog-inline"></span>
     </div>
@@ -248,8 +249,10 @@ function renderProfiles() {
 
 function renderChart() {
   const total = STATE.reviewed_count;
+  const remaining = Math.max(0, STATE.total_queue - total);
+  const currentNum = remaining > 0 ? total + 1 : STATE.total_queue;
   const pct = STATE.total_queue ? Math.round((total / STATE.total_queue) * 100) : 0;
-  document.getElementById('prog-inline').textContent = `${total} / ${STATE.total_queue} (${pct}%)`;
+  document.getElementById('prog-inline').textContent = `Pregunta ${currentNum} de ${STATE.total_queue} · Faltan ${remaining} (${pct}%)`;
   document.getElementById('progress-bar').style.width = pct + '%';
 
   const counts = Object.entries(STATE.counts).sort((a,b) => b[1] - a[1]);
@@ -341,7 +344,15 @@ function renderReview() {
   const visible = STATE.classes.filter(c => !q || c.name.includes(q) || c.desc.toLowerCase().includes(q));
   const prof = STATE.profiles.find(p => p.id === PROFILE);
 
+  const doneN = STATE.reviewed_count;
+  const leftN = Math.max(0, STATE.total_queue - doneN);
+  const curN = leftN > 0 ? doneN + 1 : STATE.total_queue;
+
   area.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;font-size:0.9rem;color:#1e293b">
+      <span style="background:#dbeafe;color:#1d4ed8;padding:4px 12px;border-radius:999px">Pregunta ${curN} de ${STATE.total_queue}</span>
+      <span style="background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:999px">Faltan ${leftN} por revisar</span>
+    </div>
     <div class="comic">
       <div class="actor">
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
