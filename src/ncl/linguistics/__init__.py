@@ -12,12 +12,14 @@ from .features import (
     extract_linguistic_matrix,
 )
 from .negation import NegationSpan, NegationType, analyze_negation_scope
+from .pattern_matcher import PatternGraphMatcher, PatternMatch
 from .pragmatics import (
     PREF_AMBIGUOUS_MODAL_AS_CAPABILITY,
     ModalAmbiguityAssessment,
     assess_modal_ambiguity,
     detect_retrospective_correction,
 )
+from .slot_filler import ExtractedSlot, extract_slots, extract_window_features
 from .ud_conllu import (
     UDSyntacticNegation,
     extract_action_frames_ud,
@@ -35,6 +37,11 @@ __all__ = [
     "NegationSpan",
     "NegationType",
     "analyze_negation_scope",
+    "PatternGraphMatcher",
+    "PatternMatch",
+    "ExtractedSlot",
+    "extract_slots",
+    "extract_window_features",
     "PREF_AMBIGUOUS_MODAL_AS_CAPABILITY",
     "ModalAmbiguityAssessment",
     "assess_modal_ambiguity",

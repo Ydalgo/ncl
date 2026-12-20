@@ -30,8 +30,13 @@ from .baseline import (
     COURTESY_REGEX,
 )
 
+from .portable_linear import FallbackDecision, PortableLinearModel, decide_with_fallback
+
 __all__ = [
     "BaselineConfig",
+    "FallbackDecision",
+    "PortableLinearModel",
+    "decide_with_fallback",
     "TFIDFBaseline",
     "HybridBaseline",
     "rule_based_analysis",
