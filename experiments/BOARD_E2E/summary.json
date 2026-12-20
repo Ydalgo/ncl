@@ -1,0 +1,34 @@
+{
+  "cold_load_encoders_ms": 1519.5,
+  "queued_for_human_review": 73,
+  "splits": {
+    "test": {
+      "n": 172,
+      "acc": 0.9244,
+      "macro_f1": 0.8704,
+      "mcc": 0.9139,
+      "accept_pct": 70.3,
+      "ask_pct": 10.5,
+      "escalate_pct": 19.2,
+      "silent_errors_n": 1,
+      "accepted_acc_pct": 99.2,
+      "p50_ms": 4.81,
+      "p95_ms": 6.01,
+      "p99_ms": 6.87
+    },
+    "transfer": {
+      "n": 88,
+      "acc": 0.9205,
+      "macro_f1": 0.8326,
+      "mcc": 0.9079,
+      "accept_pct": 75.0,
+      "ask_pct": 8.0,
+      "escalate_pct": 17.0,
+      "silent_errors_n": 0,
+      "accepted_acc_pct": 100.0,
+      "p50_ms": 4.8,
+      "p95_ms": 6.22,
+      "p99_ms": 6.66
+    }
+  }
+}
