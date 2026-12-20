@@ -186,11 +186,13 @@ PAGINA_HTML = """<!doctype html>
   /* Banco de fichas arrastrables */
   .bank-head { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
   .search { flex:1; min-width:190px; padding:8px 12px; border:1px solid var(--border); border-radius:10px; font-size:0.92rem; }
-  .chips-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; align-items:start; }
+  .chips-grid { display:grid; grid-template-columns:minmax(130px, 1.4fr) repeat(6, minmax(0, 1fr)); gap:5px; align-items:start; }
   @media (max-width:1100px) { .chips-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
   @media (max-width:720px) { .chips-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   .fam-col { display:flex; flex-direction:column; gap:5px; }
-  .fam-col .chip { width:100%; justify-content:center; padding:6px 4px; font-size:0.78rem; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fam-col .chip { width:100%; border-radius:8px; justify-content:center; padding:6px 5px; font-size:0.75rem; text-align:center; white-space:nowrap; }
+  .chart-panel { display:none; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 16px; margin-bottom:10px; box-shadow:0 4px 18px rgba(15,23,42,.08); }
+  .chart-panel.open { display:block; }
   .chip { display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px; color:#fff; font-weight:700; font-size:0.88rem; cursor:grab; user-select:none; box-shadow:0 2px 4px rgba(15,23,42,.15); transition:.12s; }
   .chip:active { cursor:grabbing; transform:scale(0.97); }
   .chip .x-btn { background:rgba(255,255,255,.28); border:none; color:#fff; border-radius:50%; width:18px; height:18px; line-height:16px; cursor:pointer; font-weight:900; padding:0; }
@@ -223,10 +225,18 @@ PAGINA_HTML = """<!doctype html>
       <h1>Revisor NCL</h1>
       <span class="prog-inline" id="prog-inline"></span>
       <span class="save-pill" id="save-status">✔ Guardado automático al cambiar de frase</span>
+      <button class="prof-btn" id="btn-toggle-chart" style="border-color:#cbd5e1">📊 Gráfico</button>
     </div>
     <div class="profiles" id="profiles"></div>
   </header>
   <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
+  <div class="chart-panel" id="chart-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong style="font-size:0.9rem">Progreso y reparto de clases</strong>
+      <button class="prof-btn" id="btn-close-chart" style="padding:3px 10px;font-size:0.8rem">Cerrar</button>
+    </div>
+    <div id="chart"></div>
+  </div>
 
   <div class="layout">
     <aside class="legend-card">
@@ -235,10 +245,6 @@ PAGINA_HTML = """<!doctype html>
     </aside>
     <div>
       <div class="card" id="review-area"></div>
-      <details>
-        <summary>Ver gráfico de progreso y reparto de clases</summary>
-        <div id="chart" style="margin-top:12px"></div>
-      </details>
     </div>
     <aside class="legend-card">
       <div class="legend-title">Guía de etiquetas · Familias 4–7</div>
@@ -748,6 +754,13 @@ document.addEventListener('keydown', (ev) => {
   else if (ev.key === 'a') { submitReview(item, 'ambigua', [...SECONDARY], true); }
   else if (ev.key === 's') { SKIPPED.add(item.text); PRIMARY = null; SECONDARY.clear(); renderReview(); }
 });
+
+document.getElementById('btn-toggle-chart').onclick = () => {
+  document.getElementById('chart-panel').classList.toggle('open');
+};
+document.getElementById('btn-close-chart').onclick = () => {
+  document.getElementById('chart-panel').classList.remove('open');
+};
 
 loadState();
 </script>
