@@ -50,6 +50,39 @@ PERFILES_WEB: list[dict[str, str]] = [
 ]
 
 RUTA_TAXONOMIA = RAIZ_SCRIPTS.parent / "data" / "taxonomies" / "taxonomia_intenciones_v1.json"
+RUTA_PERFILES_DEFECTO = RUTA_REVISADOS_DEFECTO.parent / "perfiles_web.json"
+
+
+def _cargar_avatares(ruta_perfiles: Path = RUTA_PERFILES_DEFECTO) -> dict[str, dict[str, str]]:
+    if not ruta_perfiles.exists():
+        return {}
+    try:
+        data = json.loads(ruta_perfiles.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _guardar_avatar(
+    profile_id: str,
+    slot: str,
+    data_url: str,
+    ruta_perfiles: Path = RUTA_PERFILES_DEFECTO,
+) -> dict[str, str]:
+    if slot not in {"user", "self"}:
+        raise ValueError("slot inválido")
+    if data_url and (not data_url.startswith("data:image/") or len(data_url) > 2_800_000):
+        raise ValueError("imagen no válida o demasiado grande (máx ~2 MB)")
+    ruta_perfiles.parent.mkdir(parents=True, exist_ok=True)
+    todo = _cargar_avatares(ruta_perfiles)
+    perfil = todo.setdefault(profile_id, {})
+    clave = "avatar_user" if slot == "user" else "avatar_self"
+    if data_url:
+        perfil[clave] = data_url
+    else:
+        perfil.pop(clave, None)
+    ruta_perfiles.write_text(json.dumps(todo, ensure_ascii=False, indent=2), encoding="utf-8")
+    return perfil
 
 
 def cargar_taxonomia(ruta: Path = RUTA_TAXONOMIA) -> dict[str, Any]:
@@ -116,7 +149,12 @@ PAGINA_HTML = """<!doctype html>
   /* Escena tipo cómic */
   .comic { display:grid; grid-template-columns:110px 1fr 110px; gap:14px; align-items:center; background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 100%); border:2px solid #bfdbfe; border-radius:16px; padding:14px 16px; margin-bottom:16px; }
   @media (max-width:680px) { .comic { grid-template-columns:1fr; text-align:center; } }
-  .actor { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .actor { display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; }
+  .avatar-btn { border:2px solid transparent; background:transparent; padding:0; border-radius:50%; cursor:pointer; width:68px; height:68px; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:.15s; }
+  .avatar-btn:hover { border-color:#2563eb; transform:scale(1.04); }
+  .avatar-btn img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+  .avatar-hint { font-size:0.65rem; color:#64748b; }
+  .avatar-reset { position:absolute; top:-2px; right:10px; width:18px; height:18px; border-radius:50%; border:none; background:#334155; color:#fff; font-size:0.7rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .actor-lbl { font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; padding:3px 8px; border-radius:999px; }
   .lbl-user { background:#dbeafe; color:#1d4ed8; }
   .lbl-you { background:#dcfce7; color:#15803d; }
@@ -132,7 +170,7 @@ PAGINA_HTML = """<!doctype html>
   .drop-zone.primary-zone { border-color:#2563eb; background:#eff6ff; }
   .drop-zone.secondary-zone { border-color:#7c3aed; background:#faf5ff; }
   .drop-zone.over { transform:scale(1.015); box-shadow:0 0 0 4px rgba(37,99,235,.18); }
-  .zone-title { font-size:0.82rem; font-weight:800; text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; }
+  .zone-title { font-size:0.76rem; font-weight:800; text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; gap:8px; white-space:nowrap; }
   .zone-items { display:flex; flex-wrap:wrap; gap:8px; min-height:36px; align-items:center; }
   .zone-empty { font-size:0.85rem; color:var(--muted); font-style:italic; }
 
@@ -147,9 +185,10 @@ PAGINA_HTML = """<!doctype html>
 
   /* Barra de acciones claramente diferenciada de las fichas de intención */
   .actions-bar { margin-top:18px; padding:14px 16px; background:#0f172a; border-radius:14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
-  .actions-lbl { color:#94a3b8; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; width:100%; }
-  .act-left { display:flex; flex-wrap:wrap; gap:10px; width:100%; }
-  .btn { border:2px solid transparent; border-radius:8px; padding:11px 18px; font-weight:800; cursor:pointer; font-size:0.95rem; letter-spacing:.01em; transition:.12s; }
+  .actions-lbl { color:#94a3b8; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; width:100%; }
+  .act-left { display:flex; flex-wrap:nowrap; gap:7px; width:100%; align-items:center; }
+  @media (max-width:760px) { .act-left { flex-wrap:wrap; } }
+  .btn { border:2px solid transparent; border-radius:8px; padding:8px 12px; font-weight:800; cursor:pointer; font-size:0.84rem; letter-spacing:.01em; transition:.12s; white-space:nowrap; }
   .btn:hover { filter:brightness(1.08); }
   .btn-save { background:#22c55e; color:#052e16; border-color:#86efac; }
   .btn-accept { background:#3b82f6; color:#fff; border-color:#93c5fd; }
@@ -310,15 +349,18 @@ function renderLegend() {
   const right = document.getElementById('legend-right');
   if (!left || !right || left.dataset.filled === '1') return;
 
-  const itemHtml = c => `
-    <div class="legend-item" style="border-left-color:${STATE.colors[c.name] || '#64748b'}" title="${(c.contrast || '').replace(/"/g, '&quot;')}">
-      <span class="l-ico">${iconOf(c.name)}</span>
-      <div>
-        <div class="l-main"><strong>${c.name}</strong> — ${c.desc}</div>
-        <span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span>
+  const itemHtml = c => {
+    const col = STATE.colors[c.name] || '#64748b';
+    return `
+      <div class="legend-item" style="border-left-color:${col};background:${col}18" title="${(c.contrast || '').replace(/"/g, '&quot;')}">
+        <span class="l-ico">${iconOf(c.name)}</span>
+        <div>
+          <div class="l-main"><strong style="color:${col}">${c.name}</strong> — ${c.desc}</div>
+          <span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span>
+        </div>
       </div>
-    </div>
-  `;
+    `;
+  };
 
   const fams = STATE.families || [];
   if (fams.length) {
@@ -424,15 +466,35 @@ function renderReview() {
     ? `<span class="pill-meta" style="background:#ede9fe;color:#5b21b6">Guardada: <strong>${item.saved_intent || 'sin etiqueta'}</strong>${(item.saved_secondary && item.saved_secondary.length) ? ` + [${item.saved_secondary.join(', ')}]` : ''}</span>`
     : '';
 
+  const av = STATE.avatars || {};
+  const userAvatarHtml = av.avatar_user
+    ? `<img src="${av.avatar_user}" alt="Te hablan">`
+    : `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+         <circle cx="32" cy="32" r="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+         <circle cx="32" cy="24" r="10" fill="#1d4ed8"/>
+         <path d="M14 52c2-11 34-11 36 0" fill="#1d4ed8"/>
+       </svg>`;
+  const selfAvatarHtml = av.avatar_self
+    ? `<img src="${av.avatar_self}" alt="Tú eres NCL">`
+    : `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+         <rect x="8" y="14" width="48" height="38" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+         <circle cx="23" cy="32" r="4" fill="#15803d"/>
+         <circle cx="41" cy="32" r="4" fill="#15803d"/>
+         <path d="M24 43h16" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+         <line x1="32" y1="6" x2="32" y2="14" stroke="#15803d" stroke-width="3"/>
+         <circle cx="32" cy="5" r="3" fill="#15803d"/>
+       </svg>`;
+
   area.innerHTML = modeBarHtml + `
+    <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
     <div class="comic">
       <div class="actor">
-        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-          <circle cx="32" cy="24" r="10" fill="#1d4ed8"/>
-          <path d="M14 52c2-11 34-11 36 0" fill="#1d4ed8"/>
-        </svg>
+        ${av.avatar_user ? `<button class="avatar-reset" id="reset-av-user" title="Volver al icono por defecto">×</button>` : ''}
+        <button class="avatar-btn" id="pick-av-user" title="Haz clic para cambiar la imagen de 'Te hablan' (se guarda en tu perfil)">
+          ${userAvatarHtml}
+        </button>
         <span class="actor-lbl lbl-user">Te hablan</span>
+        <span class="avatar-hint">clic: imagen</span>
       </div>
       <div class="bubble">
         <div class="bubble-text">«${item.text}»</div>
@@ -444,15 +506,12 @@ function renderReview() {
         </div>
       </div>
       <div class="actor">
-        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="8" y="14" width="48" height="38" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-          <circle cx="23" cy="32" r="4" fill="#15803d"/>
-          <circle cx="41" cy="32" r="4" fill="#15803d"/>
-          <path d="M24 43h16" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-          <line x1="32" y1="6" x2="32" y2="14" stroke="#15803d" stroke-width="3"/>
-          <circle cx="32" cy="5" r="3" fill="#15803d"/>
-        </svg>
+        ${av.avatar_self ? `<button class="avatar-reset" id="reset-av-self" title="Volver al icono por defecto">×</button>` : ''}
+        <button class="avatar-btn" id="pick-av-self" title="Haz clic para cambiar la imagen de 'Tú eres NCL' (se guarda en tu perfil)">
+          ${selfAvatarHtml}
+        </button>
         <span class="actor-lbl lbl-you">TÚ eres NCL</span>
+        <span class="avatar-hint">clic: imagen</span>
       </div>
     </div>
 
@@ -516,6 +575,41 @@ function renderReview() {
 
   const sb = document.getElementById('search-box');
   sb.oninput = (ev) => { FILTER = ev.target.value; renderReview(); sb.focus(); };
+
+  // Avatares personalizables por perfil
+  let avatarSlot = null;
+  const fileInput = document.getElementById('avatar-file-input');
+  const sendAvatar = async (slot, dataUrl) => {
+    const r = await fetch('/api/avatar', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ profile: PROFILE, slot, data_url: dataUrl }),
+    });
+    if (!r.ok) {
+      const err = await r.json().catch(() => ({}));
+      alert(err.error || 'No se pudo guardar la imagen.');
+      return;
+    }
+    loadState();
+  };
+  const pickUser = document.getElementById('pick-av-user');
+  const pickSelf = document.getElementById('pick-av-self');
+  if (pickUser && fileInput) pickUser.onclick = () => { avatarSlot = 'user'; fileInput.click(); };
+  if (pickSelf && fileInput) pickSelf.onclick = () => { avatarSlot = 'self'; fileInput.click(); };
+  if (fileInput) {
+    fileInput.onchange = () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f || !avatarSlot) return;
+      if (f.size > 2 * 1024 * 1024) { alert('La imagen supera 2 MB. Elige una más pequeña.'); return; }
+      const reader = new FileReader();
+      reader.onload = () => sendAvatar(avatarSlot, String(reader.result || ''));
+      reader.readAsDataURL(f);
+    };
+  }
+  const resUser = document.getElementById('reset-av-user');
+  const resSelf = document.getElementById('reset-av-self');
+  if (resUser) resUser.onclick = () => sendAvatar('user', '');
+  if (resSelf) resSelf.onclick = () => sendAvatar('self', '');
 
   document.getElementById('mode-pending').onclick = () => setMode('pending');
   const mr = document.getElementById('mode-review');
@@ -652,9 +746,12 @@ def _crear_estado(ruta_cola: Path, ruta_salida: Path, profile_id: str) -> dict[s
             "contrast": str((meta.get("relaciones") or {}).get("nota_contraste", "")),
         })
 
+    avatares = _cargar_avatares(ruta_salida.parent / "perfiles_web.json").get(profile_id, {})
+
     return {
         "scenario": CONTEXTO_ESCENARIO,
         "profiles": PERFILES_WEB,
+        "avatars": avatares,
         "families": FAMILIAS_TAXONOMIA,
         "classes": classes_payload,
         "colors": COLORES_CLASE,
@@ -699,6 +796,21 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
             self.send_error(HTTPStatus.NOT_FOUND)
 
         def do_POST(self) -> None:  # noqa: N802
+            if self.path == "/api/avatar":
+                length = int(self.headers.get("Content-Length", "0"))
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                profile_id = str(body.get("profile", "perfil_a"))
+                slot = str(body.get("slot", ""))
+                data_url = str(body.get("data_url", ""))
+                try:
+                    perfil = _guardar_avatar(
+                        profile_id, slot, data_url, ruta_salida.parent / "perfiles_web.json"
+                    )
+                except ValueError as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                self._send_json({"ok": True, "avatars": perfil})
+                return
             if self.path != "/api/review":
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return

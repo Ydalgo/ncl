@@ -116,3 +116,26 @@ def test_taxonomia_7_familias_y_14_iconos_unicos() -> None:
     izq = sum(1 for e in etiquetas if cols[e["familia"]] == "izquierda")
     der = sum(1 for e in etiquetas if cols[e["familia"]] == "derecha")
     assert izq == 7 and der == 7
+
+
+def test_guardar_y_cargar_avatares_por_perfil(tmp_path: Path) -> None:
+    ruta_perfiles = tmp_path / "perfiles_web.json"
+    img = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+
+    web._guardar_avatar("perfil_a", "user", img, ruta_perfiles)
+    web._guardar_avatar("perfil_a", "self", img, ruta_perfiles)
+    web._guardar_avatar("perfil_b", "user", img, ruta_perfiles)
+
+    data = web._cargar_avatares(ruta_perfiles)
+    assert data["perfil_a"]["avatar_user"] == img
+    assert data["perfil_a"]["avatar_self"] == img
+    assert data["perfil_b"]["avatar_user"] == img
+    assert "avatar_self" not in data["perfil_b"]
+
+    # Reset de un avatar con cadena vacía
+    web._guardar_avatar("perfil_a", "self", "", ruta_perfiles)
+    assert "avatar_self" not in web._cargar_avatares(ruta_perfiles)["perfil_a"]
+
+    # Validación de formato no imagen
+    with pytest.raises(ValueError):
+        web._guardar_avatar("perfil_a", "user", "https://malicioso.example/x.png", ruta_perfiles)

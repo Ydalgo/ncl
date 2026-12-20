@@ -487,6 +487,19 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
             if self.path == "/api/analyze":
                 self._send_json(analyze_live_text(str(body.get("text", ""))))
                 return
+            if self.path == "/api/avatar":
+                profile_id = str(body.get("profile", "perfil_a"))
+                slot = str(body.get("slot", ""))
+                data_url = str(body.get("data_url", ""))
+                try:
+                    perfil = rev._guardar_avatar(
+                        profile_id, slot, data_url, ruta_salida.parent / "perfiles_web.json"
+                    )
+                except ValueError as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                self._send_json({"ok": True, "avatars": perfil})
+                return
             if self.path == "/api/review":
                 from datetime import datetime, timezone  # noqa: PLC0415
 
@@ -511,8 +524,8 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
                     "source_confidence": body.get("source_confidence", ""),
                     "source_conflict_k": body.get("source_conflict_k", ""),
                 }
-                rev.guardar_revision(registro, ruta_salida)
-                self._send_json({"ok": True})
+                actualizado = rev._actualizar_o_guardar_revision(registro, ruta_salida)
+                self._send_json({"ok": True, "updated": actualizado})
                 return
             self.send_error(HTTPStatus.NOT_FOUND)
 
