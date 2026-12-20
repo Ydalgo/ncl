@@ -49,55 +49,30 @@ PERFILES_WEB: list[dict[str, str]] = [
     {"id": "perfil_c", "nombre": "Niño (C)", "estilo": "lectura joven / en aprendizaje", "color": "#16a34a"},
 ]
 
+RUTA_TAXONOMIA = RAIZ_SCRIPTS.parent / "data" / "taxonomies" / "taxonomia_intenciones_v1.json"
+
+
+def cargar_taxonomia(ruta: Path = RUTA_TAXONOMIA) -> dict[str, Any]:
+    """Carga la taxonomía organizativa versionada de familias y etiquetas."""
+    if not ruta.exists():
+        return {"familias": [], "etiquetas": []}
+    return json.loads(ruta.read_text(encoding="utf-8"))
+
+
+TAXONOMIA_V1 = cargar_taxonomia()
+FAMILIAS_TAXONOMIA: list[dict[str, Any]] = TAXONOMIA_V1.get("familias", [])
+_ETIQUETAS_BY_ID: dict[str, dict[str, Any]] = {
+    str(e["id"]): e for e in TAXONOMIA_V1.get("etiquetas", [])
+}
+
 COLORES_CLASE: dict[str, str] = {
-    "aceptar": "#16a34a",
-    "autorizar": "#0d9488",
-    "corregir": "#ea580c",
-    "delegar": "#7c3aed",
-    "evaluar": "#0284c7",
-    "expresar_deseo": "#db2777",
-    "informar": "#475569",
-    "ordenar": "#dc2626",
-    "posponer": "#ca8a04",
-    "preguntar": "#2563eb",
-    "prohibir": "#991b1b",
-    "rechazar": "#be123c",
-    "solicitar": "#059669",
-    "sugerir": "#6366f1",
+    k: str(v.get("color", "#2563eb")) for k, v in _ETIQUETAS_BY_ID.items()
 }
-
 ICONOS_CLASE: dict[str, str] = {
-    "aceptar": "✅",
-    "autorizar": "🔓",
-    "corregir": "✏️",
-    "delegar": "🤝",
-    "evaluar": "⭐",
-    "expresar_deseo": "💭",
-    "informar": "ℹ️",
-    "ordenar": "❗",
-    "posponer": "⏳",
-    "preguntar": "❓",
-    "prohibir": "⛔",
-    "rechazar": "✖️",
-    "solicitar": "🙏",
-    "sugerir": "💡",
+    k: str(v.get("icono", "")) for k, v in _ETIQUETAS_BY_ID.items()
 }
-
 EJEMPLOS_CLASE: dict[str, str] = {
-    "aceptar": "«Vale, me apunto»",
-    "autorizar": "«Puedes pasar»",
-    "corregir": "«No, mejor el viernes»",
-    "delegar": "«Encárgate tú»",
-    "evaluar": "«Está muy bien hecho»",
-    "expresar_deseo": "«Me gustaría ir»",
-    "informar": "«Llegamos a las cinco»",
-    "ordenar": "«Cancela la reserva ya»",
-    "posponer": "«Déjalo para mañana»",
-    "preguntar": "«¿A qué hora abren?»",
-    "prohibir": "«No toques eso»",
-    "rechazar": "«No quiero ir»",
-    "solicitar": "«¿Me pasas el agua?»",
-    "sugerir": "«¿Y si vamos al parque?»",
+    k: f"«{v.get('ejemplo_recomendado', '')}»" for k, v in _ETIQUETAS_BY_ID.items()
 }
 
 PAGINA_HTML = """<!doctype html>
@@ -113,17 +88,22 @@ PAGINA_HTML = """<!doctype html>
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  .wrap { max-width:1520px; margin:0 auto; padding:12px 16px 24px; }
+  .wrap { max-width:1640px; margin:0 auto; padding:12px 16px 24px; }
   header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .layout { display:grid; grid-template-columns:270px 1fr 270px; gap:12px; align-items:start; }
-  @media (max-width:1180px) { .layout { grid-template-columns:1fr; } }
-  .legend-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:12px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
-  .legend-title { margin:0 0 8px; font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#334155; }
-  .legend-item { display:grid; grid-template-columns:26px 1fr; gap:7px; align-items:start; padding:6px 8px; border-radius:10px; border-left:4px solid var(--border); margin-bottom:6px; background:#f8fafc; font-size:0.8rem; line-height:1.25; }
+  .layout { display:grid; grid-template-columns:315px 1fr 315px; gap:14px; align-items:start; }
+  @media (max-width:1240px) { .layout { grid-template-columns:1fr; } }
+  .legend-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:13px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
+  .legend-title { margin:0 0 10px; font-size:0.88rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:#0f172a; }
+  .fam-group { margin-bottom:11px; }
+  .fam-group:last-child { margin-bottom:0; }
+  .fam-head { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.8rem; font-weight:900; color:#0f172a; padding:4px 8px; border-radius:8px; margin-bottom:6px; background:#f1f5f9; border-left:4px solid #64748b; }
+  .fam-badge { font-size:0.68rem; font-weight:900; letter-spacing:.04em; color:#fff; padding:2px 6px; border-radius:999px; }
+  .legend-item { display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:start; padding:7px 9px; border-radius:10px; border-left:4px solid var(--border); margin-bottom:6px; background:#f8fafc; font-size:0.88rem; line-height:1.3; color:#0f172a; }
   .legend-item:last-child { margin-bottom:0; }
-  .legend-item .l-ico { font-size:1.05rem; text-align:center; }
-  .legend-item strong { color:#0f172a; }
-  .legend-item .l-ex { display:block; color:#64748b; font-style:italic; font-size:0.74rem; margin-top:2px; }
+  .legend-item .l-ico { font-size:1.3rem; line-height:1.1; text-align:center; }
+  .legend-item strong { color:#0f172a; font-size:0.98rem; font-weight:800; }
+  .legend-item .l-def { display:block; color:#1e293b; font-weight:500; font-size:0.87rem; margin-top:1px; }
+  .legend-item .l-ex { display:block; color:#334155; font-style:italic; font-weight:600; font-size:0.84rem; margin-top:2px; }
   .top-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   h1 { margin:0; font-size:1.15rem; }
   .prog-inline { font-size:0.86rem; color:var(--muted); font-weight:600; }
@@ -197,7 +177,7 @@ PAGINA_HTML = """<!doctype html>
 
   <div class="layout">
     <aside class="legend-card">
-      <div class="legend-title">Guía de etiquetas (1–7)</div>
+      <div class="legend-title">Guía de etiquetas · Familias 1–3</div>
       <div id="legend-left"></div>
     </aside>
     <div>
@@ -208,7 +188,7 @@ PAGINA_HTML = """<!doctype html>
       </details>
     </div>
     <aside class="legend-card">
-      <div class="legend-title">Guía de etiquetas (8–14)</div>
+      <div class="legend-title">Guía de etiquetas · Familias 4–7</div>
       <div id="legend-right"></div>
     </aside>
   </div>
@@ -329,15 +309,40 @@ function renderLegend() {
   const left = document.getElementById('legend-left');
   const right = document.getElementById('legend-right');
   if (!left || !right || left.dataset.filled === '1') return;
-  const toHtml = c => `
-    <div class="legend-item" style="border-left-color:${STATE.colors[c.name] || '#64748b'}">
+
+  const itemHtml = c => `
+    <div class="legend-item" style="border-left-color:${STATE.colors[c.name] || '#64748b'}" title="${(c.contrast || '').replace(/"/g, '&quot;')}">
       <span class="l-ico">${iconOf(c.name)}</span>
-      <div><strong>${c.name}</strong> — ${c.desc}<span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span></div>
+      <div>
+        <strong>${c.name}</strong>
+        <span class="l-def">${c.desc}</span>
+        <span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span>
+      </div>
     </div>
   `;
-  const mid = Math.ceil(STATE.classes.length / 2);
-  left.innerHTML = STATE.classes.slice(0, mid).map(toHtml).join('');
-  right.innerHTML = STATE.classes.slice(mid).map(toHtml).join('');
+
+  const fams = STATE.families || [];
+  if (fams.length) {
+    const famHtml = fam => {
+      const items = STATE.classes.filter(c => c.family === fam.id);
+      if (!items.length) return '';
+      return `
+        <div class="fam-group">
+          <div class="fam-head" style="border-left-color:${fam.color || '#64748b'}" title="${(fam.definicion || '').replace(/"/g, '&quot;')}">
+            <span>${fam.orden}. ${fam.nombre}</span>
+            <span class="fam-badge" style="background:${fam.color || '#475569'}">${fam.etiqueta_corta || ''}</span>
+          </div>
+          ${items.map(itemHtml).join('')}
+        </div>
+      `;
+    };
+    left.innerHTML = fams.filter(f => f.columna === 'izquierda').map(famHtml).join('');
+    right.innerHTML = fams.filter(f => f.columna === 'derecha').map(famHtml).join('');
+  } else {
+    const mid = Math.ceil(STATE.classes.length / 2);
+    left.innerHTML = STATE.classes.slice(0, mid).map(itemHtml).join('');
+    right.innerHTML = STATE.classes.slice(mid).map(itemHtml).join('');
+  }
   left.dataset.filled = '1';
 }
 
@@ -638,10 +643,21 @@ def _crear_estado(ruta_cola: Path, ruta_salida: Path, profile_id: str) -> dict[s
         })
 
     counts = dict(Counter(str(r.get("intent_group", "")) for r in propias))
+    classes_payload = []
+    for n, d in CLASES_INTENCION:
+        meta = _ETIQUETAS_BY_ID.get(n, {})
+        classes_payload.append({
+            "name": n,
+            "desc": str(meta.get("definicion", d)),
+            "family": str(meta.get("familia", "")),
+            "contrast": str((meta.get("relaciones") or {}).get("nota_contraste", "")),
+        })
+
     return {
         "scenario": CONTEXTO_ESCENARIO,
         "profiles": PERFILES_WEB,
-        "classes": [{"name": n, "desc": d} for n, d in CLASES_INTENCION],
+        "families": FAMILIAS_TAXONOMIA,
+        "classes": classes_payload,
         "colors": COLORES_CLASE,
         "icons": ICONOS_CLASE,
         "examples": EJEMPLOS_CLASE,

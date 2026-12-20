@@ -1,0 +1,326 @@
+{
+  "version": "1.0.0",
+  "compatible_con": "NCL-EVAL-1.1",
+  "descripcion": "Taxonomia organizativa de 7 familias semantico-pragmaticas sobre las 14 intenciones congeladas de NCL. Las familias NO sustituyen a las etiquetas de entrenamiento; organizan el catalogo y facilitan la comprension humana.",
+  "reglas_iconos": [
+    "Cada etiqueta tiene un icono unico.",
+    "No reutilizar iconos dentro de una misma familia.",
+    "El icono representa la intencion, no la forma gramatical.",
+    "El icono es exclusivamente visual y nunca interviene en la inferencia."
+  ],
+  "familias": [
+    {
+      "id": "voluntad_decision",
+      "orden": 1,
+      "columna": "izquierda",
+      "nombre": "Voluntad y decisión",
+      "etiqueta_corta": "DECISIÓN",
+      "color": "#16a34a",
+      "definicion": "Expresan aceptación, rechazo, preferencias o disposición ante algo."
+    },
+    {
+      "id": "permiso_autoridad",
+      "orden": 2,
+      "columna": "izquierda",
+      "nombre": "Permiso y autoridad",
+      "etiqueta_corta": "AUTORIDAD",
+      "color": "#0d9488",
+      "definicion": "Expresan concesión, restricción o control de permisos."
+    },
+    {
+      "id": "direccion_ejecucion",
+      "orden": 3,
+      "columna": "izquierda",
+      "nombre": "Dirección y ejecución",
+      "etiqueta_corta": "ACCIÓN",
+      "color": "#dc2626",
+      "definicion": "Intentan provocar una acción o asignar responsabilidades."
+    },
+    {
+      "id": "peticion_propuesta",
+      "orden": 4,
+      "columna": "derecha",
+      "nombre": "Petición y propuesta",
+      "etiqueta_corta": "INICIATIVA",
+      "color": "#059669",
+      "definicion": "Buscan obtener algo, plantear alternativas o iniciar una acción."
+    },
+    {
+      "id": "informacion_conocimiento",
+      "orden": 5,
+      "columna": "derecha",
+      "nombre": "Información y conocimiento",
+      "etiqueta_corta": "INFORMACIÓN",
+      "color": "#2563eb",
+      "definicion": "Transmiten datos, hechos o solicitan información."
+    },
+    {
+      "id": "valoracion_revision",
+      "orden": 6,
+      "columna": "derecha",
+      "nombre": "Valoración y revisión",
+      "etiqueta_corta": "EVALUACIÓN",
+      "color": "#ea580c",
+      "definicion": "Expresan juicios o modifican información anterior."
+    },
+    {
+      "id": "gestion_temporal",
+      "orden": 7,
+      "columna": "derecha",
+      "nombre": "Gestión temporal",
+      "etiqueta_corta": "TIEMPO",
+      "color": "#ca8a04",
+      "definicion": "Modifican el momento previsto de una acción."
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "aceptar",
+      "nombre": "Aceptar",
+      "familia": "voluntad_decision",
+      "icono": "✅",
+      "color": "#16a34a",
+      "definicion": "Manifiesto mi conformidad con una propuesta o plan.",
+      "ejemplo_recomendado": "De acuerdo, lo acepto.",
+      "ejemplos_positivos": ["De acuerdo, lo acepto.", "Vale, me apunto."],
+      "ejemplos_negativos": ["Tienes mi permiso."],
+      "relaciones": {
+        "opuesto": "rechazar",
+        "relacionados": ["autorizar", "confirmar"],
+        "nota_contraste": "Aceptar expresa conformidad propia; autorizar concede permiso a otra persona."
+      }
+    },
+    {
+      "id": "rechazar",
+      "nombre": "Rechazar",
+      "familia": "voluntad_decision",
+      "icono": "❌",
+      "color": "#be123c",
+      "definicion": "Manifiesto que no estoy de acuerdo o que no quiero algo.",
+      "ejemplo_recomendado": "No acepto la propuesta.",
+      "ejemplos_positivos": ["No acepto la propuesta.", "No quiero ir."],
+      "ejemplos_negativos": ["Está prohibido fumar aquí."],
+      "relaciones": {
+        "opuesto": "aceptar",
+        "relacionados": ["prohibir", "negar"],
+        "nota_contraste": "Rechazar es una negativa personal; prohibir impone una restricción a otro."
+      }
+    },
+    {
+      "id": "expresar_deseo",
+      "nombre": "Expresar deseo",
+      "familia": "voluntad_decision",
+      "icono": "💭",
+      "color": "#db2777",
+      "definicion": "Expreso algo que me gustaría, sin exigirlo directamente.",
+      "ejemplo_recomendado": "Me gustaría participar.",
+      "ejemplos_positivos": ["Me gustaría participar.", "Ojalá pudiéramos ir."],
+      "ejemplos_negativos": ["Por favor, envíame el documento."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["solicitar", "sugerir"],
+        "nota_contraste": "Expresa preferencia propia; no pide de forma directa una acción."
+      }
+    },
+    {
+      "id": "autorizar",
+      "nombre": "Autorizar",
+      "familia": "permiso_autoridad",
+      "icono": "🔓",
+      "color": "#0d9488",
+      "definicion": "Concedo permiso a alguien para hacer algo.",
+      "ejemplo_recomendado": "Tienes mi permiso.",
+      "ejemplos_positivos": ["Tienes mi permiso.", "Puedes pasar."],
+      "ejemplos_negativos": ["De acuerdo, lo acepto."],
+      "relaciones": {
+        "opuesto": "prohibir",
+        "relacionados": ["aceptar"],
+        "nota_contraste": "Autorizar concede permiso a otro; aceptar indica conformidad con una idea."
+      }
+    },
+    {
+      "id": "prohibir",
+      "nombre": "Prohibir",
+      "familia": "permiso_autoridad",
+      "icono": "🚫",
+      "color": "#991b1b",
+      "definicion": "Impido o restringo hacer algo por norma o autoridad.",
+      "ejemplo_recomendado": "Está prohibido fumar aquí.",
+      "ejemplos_positivos": ["Está prohibido fumar aquí.", "No puedes entrar."],
+      "ejemplos_negativos": ["No acepto la propuesta."],
+      "relaciones": {
+        "opuesto": "autorizar",
+        "relacionados": ["rechazar"],
+        "nota_contraste": "Prohibir impone un veto o límite; rechazar declina una oferta."
+      }
+    },
+    {
+      "id": "ordenar",
+      "nombre": "Ordenar",
+      "familia": "direccion_ejecucion",
+      "icono": "📢",
+      "color": "#dc2626",
+      "definicion": "Doy una instrucción firme que debe ejecutarse.",
+      "ejemplo_recomendado": "Cierra la puerta ahora.",
+      "ejemplos_positivos": ["Cierra la puerta ahora.", "Cancela la reserva ya."],
+      "ejemplos_negativos": ["Podríamos reunirnos mañana."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["solicitar", "delegar"],
+        "nota_contraste": "Ordenar exige cumplimiento; solicitar pide con margen; delegar asigna responsabilidad."
+      }
+    },
+    {
+      "id": "delegar",
+      "nombre": "Delegar",
+      "familia": "direccion_ejecucion",
+      "icono": "🤝",
+      "color": "#7c3aed",
+      "definicion": "Asigno la responsabilidad de una tarea a otra persona.",
+      "ejemplo_recomendado": "Te encargo que lo prepares.",
+      "ejemplos_positivos": ["Te encargo que lo prepares.", "Encárgate tú."],
+      "ejemplos_negativos": ["Cierra la puerta ahora."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["ordenar", "solicitar"],
+        "nota_contraste": "Delega la gestión completa de una tarea o rol, no solo una orden puntual."
+      }
+    },
+    {
+      "id": "solicitar",
+      "nombre": "Solicitar",
+      "familia": "peticion_propuesta",
+      "icono": "🙏",
+      "color": "#059669",
+      "definicion": "Pido a alguien que haga algo o me proporcione algo.",
+      "ejemplo_recomendado": "Por favor, envíame el documento.",
+      "ejemplos_positivos": ["Por favor, envíame el documento.", "¿Podrías cerrar la puerta?"],
+      "ejemplos_negativos": ["Podríamos reunirnos mañana."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["ordenar", "sugerir", "preguntar"],
+        "nota_contraste": "Solicitar pide una acción o recurso; sugerir solo plantea una opción."
+      }
+    },
+    {
+      "id": "sugerir",
+      "nombre": "Sugerir",
+      "familia": "peticion_propuesta",
+      "icono": "💡",
+      "color": "#6366f1",
+      "definicion": "Planteo una posibilidad o idea sin exigir que se haga.",
+      "ejemplo_recomendado": "Podríamos reunirnos mañana.",
+      "ejemplos_positivos": ["Podríamos reunirnos mañana.", "¿Y si vamos al parque?"],
+      "ejemplos_negativos": ["Por favor, envíame el documento."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["solicitar", "aconsejar"],
+        "nota_contraste": "Sugerir propone sin obligación; solicitar busca que el otro actúe."
+      }
+    },
+    {
+      "id": "informar",
+      "nombre": "Informar",
+      "familia": "informacion_conocimiento",
+      "icono": "ℹ️",
+      "color": "#475569",
+      "definicion": "Transmito datos, hechos o un estado concreto.",
+      "ejemplo_recomendado": "La reunión empieza a las cinco.",
+      "ejemplos_positivos": ["La reunión empieza a las cinco.", "Ya envié el archivo."],
+      "ejemplos_negativos": ["¿Cuándo empieza la reunión?"],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["preguntar", "confirmar"],
+        "nota_contraste": "Aporta información sin pedir respuesta ni acción directa."
+      }
+    },
+    {
+      "id": "preguntar",
+      "nombre": "Preguntar",
+      "familia": "informacion_conocimiento",
+      "icono": "❓",
+      "color": "#2563eb",
+      "definicion": "Busco obtener un dato o resolver una duda.",
+      "ejemplo_recomendado": "¿Cuándo empieza la reunión?",
+      "ejemplos_positivos": ["¿Cuándo empieza la reunión?", "¿A qué hora abren?"],
+      "ejemplos_negativos": ["¿Podrías cerrar la puerta?"],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["informar", "solicitar"],
+        "nota_contraste": "Si la forma interrogativa pide una acción física o envío, suele ser solicitar."
+      }
+    },
+    {
+      "id": "evaluar",
+      "nombre": "Evaluar",
+      "familia": "valoracion_revision",
+      "icono": "⭐",
+      "color": "#0284c7",
+      "definicion": "Expreso una valoración o juicio sobre algo.",
+      "ejemplo_recomendado": "El resultado es excelente.",
+      "ejemplos_positivos": ["El resultado es excelente.", "Está muy bien hecho."],
+      "ejemplos_negativos": ["Rectifico: será el viernes."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["corregir", "felicitar"],
+        "nota_contraste": "Expresa opinión o calidad; no sustituye un dato previo."
+      }
+    },
+    {
+      "id": "corregir",
+      "nombre": "Corregir",
+      "familia": "valoracion_revision",
+      "icono": "✏️",
+      "color": "#ea580c",
+      "definicion": "Modifico o rectifico un dato o decisión anterior.",
+      "ejemplo_recomendado": "Rectifico: será el viernes.",
+      "ejemplos_positivos": ["Rectifico: será el viernes.", "No, mejor el viernes."],
+      "ejemplos_negativos": ["Aplazamos la reunión hasta mañana."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["posponer", "rechazar"],
+        "nota_contraste": "Reemplaza información o propuesta anterior (conviene anotar qué se corrige)."
+      }
+    },
+    {
+      "id": "posponer",
+      "nombre": "Posponer",
+      "familia": "gestion_temporal",
+      "icono": "⏳",
+      "color": "#ca8a04",
+      "definicion": "Cambio el momento previsto de una acción para más adelante.",
+      "ejemplo_recomendado": "Aplazamos la reunión hasta mañana.",
+      "ejemplos_positivos": ["Aplazamos la reunión hasta mañana.", "Déjalo para mañana."],
+      "ejemplos_negativos": ["Rectifico: será el viernes."],
+      "relaciones": {
+        "opuesto": null,
+        "relacionados": ["corregir"],
+        "nota_contraste": "Traslada una acción en el tiempo sin cancelarla ni evaluarla."
+      }
+    }
+  ],
+  "atributos_complementarios": [
+    "modalidad",
+    "cortesia",
+    "polaridad",
+    "destinatario",
+    "accion_solicitada",
+    "fuerza_comunicativa",
+    "temporalidad",
+    "certeza",
+    "alcance_correccion"
+  ],
+  "ampliaciones_candidatas": [
+    {"id": "advertir", "icono": "⚠️", "definicion": "Alertar sobre un peligro o consecuencia.", "estado": "propuesta"},
+    {"id": "aconsejar", "icono": "🧭", "definicion": "Recomendar una actuación.", "estado": "propuesta"},
+    {"id": "comprometerse", "icono": "🤞", "definicion": "Asumir una obligación.", "estado": "propuesta"},
+    {"id": "disculparse", "icono": "🙇", "definicion": "Reconocer una falta y pedir disculpas.", "estado": "propuesta"},
+    {"id": "agradecer", "icono": "🙌", "definicion": "Expresar gratitud.", "estado": "propuesta"},
+    {"id": "felicitar", "icono": "🎉", "definicion": "Expresar reconocimiento positivo.", "estado": "propuesta"},
+    {"id": "prometer", "icono": "🤝", "definicion": "Asegurar una actuación futura.", "estado": "propuesta"},
+    {"id": "confirmar", "icono": "✔️", "definicion": "Ratificar información o una decisión.", "estado": "propuesta"},
+    {"id": "negar", "icono": "🚷", "definicion": "Afirmar que algo no es cierto.", "estado": "propuesta"},
+    {"id": "recordar", "icono": "🧠", "definicion": "Traer algo a la memoria.", "estado": "propuesta"},
+    {"id": "insistir", "icono": "🔁", "definicion": "Reiterar una petición o posición.", "estado": "propuesta"}
+  ]
+}

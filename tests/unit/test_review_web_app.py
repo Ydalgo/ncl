@@ -97,3 +97,22 @@ def test_actualizar_o_guardar_revision_en_sitio_sin_duplicar(tmp_path: Path) -> 
     assert filas[1]["annotator_id"] == "perfil_b"
     assert filas[1]["intent_group"] == "preguntar"
     assert filas[2]["text"] == "Frase 2"
+
+
+def test_taxonomia_7_familias_y_14_iconos_unicos() -> None:
+    tax = web.cargar_taxonomia()
+    familias = tax["familias"]
+    etiquetas = tax["etiquetas"]
+
+    assert len(familias) == 7
+    assert len(etiquetas) == 14
+    ids_etiquetas = {e["id"] for e in etiquetas}
+    assert ids_etiquetas == {nombre for nombre, _ in web.CLASES_INTENCION}
+
+    iconos = [e["icono"] for e in etiquetas]
+    assert len(iconos) == len(set(iconos)), "Los iconos deben ser unicos por etiqueta"
+
+    cols = {f["id"]: f["columna"] for f in familias}
+    izq = sum(1 for e in etiquetas if cols[e["familia"]] == "izquierda")
+    der = sum(1 for e in etiquetas if cols[e["familia"]] == "derecha")
+    assert izq == 7 and der == 7
