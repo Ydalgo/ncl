@@ -193,12 +193,12 @@ PAGINA_HTML = """<!doctype html>
   .actions-lbl { color:#94a3b8; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; width:100%; }
   .act-left { display:flex; flex-wrap:nowrap; gap:7px; width:100%; align-items:center; }
   @media (max-width:760px) { .act-left { flex-wrap:wrap; } }
-  .btn { border:2px solid transparent; border-radius:8px; padding:8px 12px; font-weight:800; cursor:pointer; font-size:0.84rem; letter-spacing:.01em; transition:.12s; white-space:nowrap; }
-  .btn:hover { filter:brightness(1.08); }
-  .btn-save { background:#22c55e; color:#052e16; border-color:#86efac; }
-  .btn-accept { background:#3b82f6; color:#fff; border-color:#93c5fd; }
-  .btn-amb { background:#f59e0b; color:#451a03; border-color:#fcd34d; }
-  .btn-skip { background:transparent; color:#e2e8f0; border-color:#64748b; margin-left:auto; }
+  .btn { border:2px solid transparent; border-radius:8px; padding:8px 13px; font-weight:800; cursor:pointer; font-size:0.84rem; letter-spacing:.01em; transition:.12s; white-space:nowrap; }
+  .btn:hover { filter:brightness(1.06); transform:translateY(-1px); }
+  .btn-accept { background:#ffffff; color:#0f172a; border-color:#ffffff; }
+  .btn-save { background:#e2e8f0; color:#0f172a; border-color:#f8fafc; }
+  .btn-amb { background:rgba(255,255,255,.10); color:#f8fafc; border-color:#94a3b8; border-style:dashed; }
+  .btn-skip { background:transparent; color:#cbd5e1; border-color:#475569; margin-left:auto; }
 
   .progress { width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:10px; }
   .progress > div { height:100%; background:#2563eb; transition:.25s; }
