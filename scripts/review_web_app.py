@@ -328,10 +328,23 @@ function iconOf(name) {
   return (STATE.icons && STATE.icons[name]) ? STATE.icons[name] : '';
 }
 
+function textColorFor(hex) {
+  const h = String(hex || '#2563eb').replace('#', '');
+  if (h.length !== 6) return '#ffffff';
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  const luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luma > 0.62 ? '#0f172a' : '#ffffff';
+}
+
 function makeChip(name, desc, opts = {}) {
   const el = document.createElement('span');
+  const col = STATE.colors[name] || '#2563eb';
+  const fg = textColorFor(col);
   el.className = 'chip';
-  el.style.background = STATE.colors[name] || '#2563eb';
+  el.style.background = col;
+  el.style.color = fg;
   el.title = desc;
   el.draggable = true;
   const ico = iconOf(name);
@@ -341,6 +354,8 @@ function makeChip(name, desc, opts = {}) {
     const x = document.createElement('button');
     x.className = 'x-btn';
     x.textContent = '×';
+    x.style.color = fg;
+    x.style.background = fg === '#0f172a' ? 'rgba(15,23,42,.15)' : 'rgba(255,255,255,.28)';
     x.onclick = (ev) => { ev.stopPropagation(); opts.onRemove(); };
     el.appendChild(x);
   }
@@ -357,12 +372,14 @@ function renderLegend() {
 
   const itemHtml = c => {
     const col = STATE.colors[c.name] || '#64748b';
+    const fg = textColorFor(col);
+    const subFg = fg === '#0f172a' ? '#1e293b' : '#f1f5f9';
     return `
-      <div class="legend-item" style="border-left-color:${col};background:${col}18" title="${(c.contrast || '').replace(/"/g, '&quot;')}">
+      <div class="legend-item" style="border-left-color:${fg === '#0f172a' ? '#0f172a' : 'rgba(255,255,255,.65)'};background:${col};color:${fg}" title="${(c.contrast || '').replace(/"/g, '&quot;')}">
         <span class="l-ico">${iconOf(c.name)}</span>
         <div>
-          <div class="l-main"><strong style="color:${col}">${c.name}</strong> — ${c.desc}</div>
-          <span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span>
+          <div class="l-main" style="color:${fg}"><strong style="color:${fg}">${c.name}</strong> — ${c.desc}</div>
+          <span class="l-ex" style="color:${subFg}">${(STATE.examples && STATE.examples[c.name]) || ''}</span>
         </div>
       </div>
     `;
@@ -373,11 +390,13 @@ function renderLegend() {
     const famHtml = fam => {
       const items = STATE.classes.filter(c => c.family === fam.id);
       if (!items.length) return '';
+      const fCol = fam.color || '#475569';
+      const fFg = textColorFor(fCol);
       return `
         <div class="fam-group">
-          <div class="fam-head" style="border-left-color:${fam.color || '#64748b'}" title="${(fam.definicion || '').replace(/"/g, '&quot;')}">
+          <div class="fam-head" style="border-left-color:${fCol}" title="${(fam.definicion || '').replace(/"/g, '&quot;')}">
             <span>${fam.orden}. ${fam.nombre}</span>
-            <span class="fam-badge" style="background:${fam.color || '#475569'}">${fam.etiqueta_corta || ''}</span>
+            <span class="fam-badge" style="background:${fCol};color:${fFg}">${fam.etiqueta_corta || ''}</span>
           </div>
           ${items.map(itemHtml).join('')}
         </div>
@@ -594,9 +613,15 @@ function renderReview() {
   }
   wireDropZone(zs, (name) => { if (name !== PRIMARY) { SECONDARY.add(name); renderReview(); autoSaveDraft(); } });
 
-  // Banco de fichas
+  // Banco de fichas (ordenado por familia 1→7 para que cada gama vaya junta)
   const bank = document.getElementById('chip-bank');
-  for (const c of visible) {
+  const famOrder = new Map((STATE.families || []).map((f, i) => [f.id, f.orden || i]));
+  const ordered = [...visible].sort((a, b) => {
+    const fa = famOrder.has(a.family) ? famOrder.get(a.family) : 99;
+    const fb = famOrder.has(b.family) ? famOrder.get(b.family) : 99;
+    return fa !== fb ? fa - fb : a.name.localeCompare(b.name);
+  });
+  for (const c of ordered) {
     bank.appendChild(makeChip(c.name, c.desc, {
       onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); autoSaveDraft(); },
     }));
