@@ -21,6 +21,7 @@ from .generator import (
 )
 from .models_extra import (
     CosinePrototypeClassifier,
+    SphericalCosinePrototypeClassifier,
     WeightedCosineKNNClassifier,
     borda_rank_pool,
     dempster_shafer_pool,
@@ -60,5 +61,6 @@ __all__ = [
     "borda_rank_pool",
     "dempster_shafer_pool",
     "CosinePrototypeClassifier",
+    "SphericalCosinePrototypeClassifier",
     "WeightedCosineKNNClassifier",
 ]

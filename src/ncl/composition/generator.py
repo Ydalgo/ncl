@@ -294,22 +294,21 @@ def run_cascade(
     threshold: float,
     stage_latencies_ms: Sequence[float] | None = None,
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Ejecuta una cascada secuencial: avanza de etapa solo si ``max(p) < threshold``."""
+    """Ejecuta una cascada secuencial vectorizada (``max(p) < threshold``)."""
     if not prob_sequence:
         raise ValueError("prob_sequence no puede estar vacía")
     k = len(prob_sequence)
-    n, n_cls = prob_sequence[0].shape
-    out_probs = np.empty((n, n_cls), dtype=float)
-    exit_stage = np.full(n, k - 1, dtype=int)
-
-    for i in range(n):
-        chosen = k - 1
-        for stage_idx in range(k - 1):
-            if float(prob_sequence[stage_idx][i].max()) >= threshold:
-                chosen = stage_idx
-                break
-        exit_stage[i] = chosen
-        out_probs[i] = prob_sequence[chosen][i]
+    stack = np.stack([np.asarray(p, dtype=float) for p in prob_sequence], axis=0)
+    n = stack.shape[1]
+    if k == 1:
+        exit_stage = np.zeros(n, dtype=int)
+        out_probs = stack[0].copy()
+    else:
+        cond = stack[:-1].max(axis=2) >= threshold
+        has_exit = cond.any(axis=0)
+        first_exit = np.argmax(cond, axis=0)
+        exit_stage = np.where(has_exit, first_exit, k - 1)
+        out_probs = stack[exit_stage, np.arange(n)]
 
     exit_rates = [round(float(np.mean(exit_stage == s)), 4) for s in range(k)]
     stages_run = exit_stage + 1

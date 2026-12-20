@@ -86,6 +86,8 @@ def fit_pool_weights(
         bounds=[(0.0, 1.0)] * k,
         constraints=[{"type": "eq", "fun": lambda w: float(np.sum(w) - 1.0)}],
     )
+    if not res.success or not np.all(np.isfinite(res.x)):
+        return [round(1.0 / k, 6)] * k
     w_opt = np.clip(res.x, 0.0, 1.0)
     w_opt = w_opt / np.clip(w_opt.sum(), 1e-12, None)
     return [round(float(x), 4) for x in w_opt]

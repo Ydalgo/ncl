@@ -2,8 +2,13 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Optimización Matemática para NCL.
+Motores de optimización matemática y decisión adaptativa para NCL.
 """
 
-# Placeholder - implementar distillation.py, quantization.py, pruning.py, architecture_search.py
-__all__ = []
+from .covariance import RegularizedMahalanobisClassifier
+from .gating import run_entropy_cost_gate
+
+__all__ = [
+    "RegularizedMahalanobisClassifier",
+    "run_entropy_cost_gate",
+]

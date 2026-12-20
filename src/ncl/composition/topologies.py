@@ -48,8 +48,7 @@ def run_consensus_arbiter(
     else:
         abc_fused = pc
 
-    for i in range(n):
-        out[i] = ab_fused[i] if agree[i] else abc_fused[i]
+    out = np.where(agree[:, None], ab_fused, abc_fused)
 
     agree_rate = float(np.mean(agree))
     stats: dict[str, Any] = {

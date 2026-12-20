@@ -26,6 +26,10 @@ class CosinePrototypeClassifier:
     def fit(self, x: np.ndarray, y: Sequence[int]) -> CosinePrototypeClassifier:
         mat = np.asarray(x, dtype=np.float64)
         labels = np.asarray(y, dtype=int)
+        if mat.ndim != 2 or mat.shape[0] == 0:
+            raise ValueError("x debe ser una matriz 2D no vacía")
+        if mat.shape[0] != labels.shape[0]:
+            raise ValueError("x e y deben tener el mismo número de ejemplos")
         self.classes_ = sorted(set(labels.tolist()))
         centroids: list[np.ndarray] = []
         for cls in self.classes_:
@@ -46,6 +50,35 @@ class CosinePrototypeClassifier:
         shifted = logits - logits.max(axis=1, keepdims=True)
         exp_scores = np.exp(shifted)
         return exp_scores / np.clip(exp_scores.sum(axis=1, keepdims=True), 1e-12, None)
+
+
+class SphericalCosinePrototypeClassifier(CosinePrototypeClassifier):
+    """Prototipo esférico: normaliza cada vector antes de promediar el centroide."""
+
+    def __init__(self, temperature: float = 10.0, global_shrink: float = 0.0) -> None:
+        super().__init__(temperature=temperature)
+        self.global_shrink = global_shrink
+
+    def fit(self, x: np.ndarray, y: Sequence[int]) -> SphericalCosinePrototypeClassifier:
+        mat = np.asarray(x, dtype=np.float64)
+        labels = np.asarray(y, dtype=int)
+        if mat.ndim != 2 or mat.shape[0] == 0:
+            raise ValueError("x debe ser una matriz 2D no vacía")
+        if mat.shape[0] != labels.shape[0]:
+            raise ValueError("x e y deben tener el mismo número de ejemplos")
+        norms = np.linalg.norm(mat, axis=1, keepdims=True)
+        unit = mat / np.clip(norms, 1e-12, None)
+        global_mean = unit.mean(axis=0)
+        self.classes_ = sorted(set(labels.tolist()))
+        centroids: list[np.ndarray] = []
+        for cls in self.classes_:
+            mean_vec = unit[labels == cls].mean(axis=0)
+            if self.global_shrink > 0.0:
+                mean_vec = (1.0 - self.global_shrink) * mean_vec + self.global_shrink * global_mean
+            norm = float(np.linalg.norm(mean_vec))
+            centroids.append(mean_vec / norm if norm > 1e-12 else mean_vec)
+        self.centroids_ = np.vstack(centroids)
+        return self
 
 
 def borda_rank_pool(
@@ -88,9 +121,13 @@ class WeightedCosineKNNClassifier:
 
     def fit(self, x: np.ndarray, y: Sequence[int]) -> WeightedCosineKNNClassifier:
         mat = np.asarray(x, dtype=np.float64)
+        labels = np.asarray(y, dtype=int)
+        if mat.ndim != 2 or mat.shape[0] == 0:
+            raise ValueError("x debe ser una matriz 2D no vacía")
+        if mat.shape[0] != labels.shape[0]:
+            raise ValueError("x e y deben tener el mismo número de ejemplos")
         norms = np.linalg.norm(mat, axis=1, keepdims=True)
         self._x_norm = mat / np.clip(norms, 1e-12, None)
-        labels = np.asarray(y, dtype=int)
         self.classes_ = sorted(set(labels.tolist()))
         lbl2idx = {cls: i for i, cls in enumerate(self.classes_)}
         self._y_idx = np.asarray([lbl2idx[int(v)] for v in labels], dtype=int)

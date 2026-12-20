@@ -32,7 +32,7 @@ def expected_calibration_error(
     """
     if len(confidences) != len(correct):
         raise ValueError("confidences y correct deben tener la misma longitud")
-    if not confidences:
+    if len(confidences) == 0:
         return 0.0
     if n_bins < 1:
         raise ValueError("n_bins debe ser >= 1")
@@ -66,7 +66,7 @@ def brier_score_top1(
     """Calcula el Brier score de la confianza top-1 frente a su acierto real."""
     if len(confidences) != len(correct):
         raise ValueError("confidences y correct deben tener la misma longitud")
-    if not confidences:
+    if len(confidences) == 0:
         return 0.0
 
     conf = np.asarray(confidences, dtype=float)
