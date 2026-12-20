@@ -1,0 +1,125 @@
+{
+  "protocol": "NCL-EVAL-1.1",
+  "elapsed_s": 39.66,
+  "measured": 486,
+  "db_added": 486,
+  "db_total": 3889,
+  "ledger_added": 486,
+  "sgl_zero_features": 4,
+  "chow": [
+    {
+      "reject_cost": 0.15,
+      "coverage": 0.5783,
+      "selective_accuracy": 0.9375,
+      "mean_cost": 0.0994,
+      "always_predict_cost": 0.1084
+    },
+    {
+      "reject_cost": 0.3,
+      "coverage": 0.6867,
+      "selective_accuracy": 0.9474,
+      "mean_cost": 0.1301,
+      "always_predict_cost": 0.1084
+    },
+    {
+      "reject_cost": 0.5,
+      "coverage": 0.8072,
+      "selective_accuracy": 0.9403,
+      "mean_cost": 0.1446,
+      "always_predict_cost": 0.1084
+    },
+    {
+      "reject_cost": 0.8,
+      "coverage": 0.988,
+      "selective_accuracy": 0.8902,
+      "mean_cost": 0.1181,
+      "always_predict_cost": 0.1084
+    }
+  ],
+  "bma": [
+    {
+      "trio": [
+        "tfidf+ling26_sgl--logreg+ts",
+        "minilm_int8--laplacian",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.566,
+        0.101,
+        0.333
+      ],
+      "test_f1": 0.7798,
+      "test_ece": 0.1462
+    },
+    {
+      "trio": [
+        "tfidf+ling26--logreg+ts",
+        "minilm_int8--laplacian",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.52,
+        0.111,
+        0.368
+      ],
+      "test_f1": 0.7668,
+      "test_ece": 0.1366
+    },
+    {
+      "trio": [
+        "tfidf+ling26--logreg+ts",
+        "minilm_int8--poincare",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.524,
+        0.105,
+        0.371
+      ],
+      "test_f1": 0.7668,
+      "test_ece": 0.1492
+    },
+    {
+      "trio": [
+        "tfidf+ling26--logreg+ts",
+        "minilm_int8--sinkhorn_ot",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.545,
+        0.069,
+        0.386
+      ],
+      "test_f1": 0.7668,
+      "test_ece": 0.1301
+    },
+    {
+      "trio": [
+        "tfidf+ling26_sgl--logreg+ts",
+        "minilm_int8--mahal_oas+ts",
+        "model2vec--logreg+isotonic"
+      ],
+      "weights": [
+        0.462,
+        0.241,
+        0.297
+      ],
+      "test_f1": 0.7467,
+      "test_ece": 0.124
+    },
+    {
+      "trio": [
+        "tfidf+ling26_sgl--logreg+ts",
+        "minilm_int8--mahal_oas+ts",
+        "model2vec--logreg"
+      ],
+      "weights": [
+        0.473,
+        0.248,
+        0.279
+      ],
+      "test_f1": 0.7853,
+      "test_ece": 0.1233
+    }
+  ]
+}

@@ -5,10 +5,20 @@
 Motores de optimización matemática y decisión adaptativa para NCL.
 """
 
+from .advanced_math import (
+    PoincareBallPrototypeClassifier,
+    SinkhornPrototypeClassifier,
+    sinkhorn_distance,
+    sparse_group_lasso_weights,
+)
 from .covariance import RegularizedMahalanobisClassifier
 from .gating import run_entropy_cost_gate
 
 __all__ = [
+    "PoincareBallPrototypeClassifier",
     "RegularizedMahalanobisClassifier",
+    "SinkhornPrototypeClassifier",
     "run_entropy_cost_gate",
+    "sinkhorn_distance",
+    "sparse_group_lasso_weights",
 ]

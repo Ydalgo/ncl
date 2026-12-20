@@ -5,6 +5,14 @@
 Probabilidad, calibración e incertidumbre Bayesiana para NCL.
 """
 
+from .advanced import (
+    apply_dirichlet_calibration,
+    apply_isotonic_top1,
+    chow_cost_decision,
+    fit_bayesian_model_averaging_weights,
+    fit_dirichlet_calibration,
+    fit_isotonic_top1,
+)
 from .calibration import (
     apply_temperature_scaling,
     brier_score_top1,
@@ -21,9 +29,15 @@ from .conformal import (
 )
 
 __all__ = [
+    "apply_dirichlet_calibration",
+    "apply_isotonic_top1",
     "apply_temperature_scaling",
     "brier_score_top1",
+    "chow_cost_decision",
     "expected_calibration_error",
+    "fit_bayesian_model_averaging_weights",
+    "fit_dirichlet_calibration",
+    "fit_isotonic_top1",
     "fit_temperature_scaling",
     "risk_coverage_curve",
     "selective_metrics",

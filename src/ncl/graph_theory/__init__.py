@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: EUPL-1.2 OR AGPL-3.0-only
 
 """
-Teoría de Grafos para NCL.
+Herramientas de teoría de grafos y difusión semántica para NCL.
 """
 
-# Placeholder - implementar utterance_graph.py, dialogue_graph.py, amr_lite.py, reasoning.py
-__all__ = []
+from .propagation import GraphLaplacianClassifier
+
+__all__ = ["GraphLaplacianClassifier"]
