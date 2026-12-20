@@ -186,14 +186,18 @@ PAGINA_HTML = """<!doctype html>
   /* Banco de fichas arrastrables */
   .bank-head { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
   .search { flex:1; min-width:190px; padding:8px 12px; border:1px solid var(--border); border-radius:10px; font-size:0.92rem; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; color:#fff; font-weight:700; font-size:0.9rem; cursor:grab; user-select:none; box-shadow:0 2px 4px rgba(15,23,42,.15); transition:.12s; }
+  .chips-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; align-items:start; }
+  @media (max-width:1100px) { .chips-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+  @media (max-width:720px) { .chips-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  .fam-col { display:flex; flex-direction:column; gap:5px; }
+  .fam-col .chip { width:100%; justify-content:center; padding:6px 4px; font-size:0.78rem; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip { display:inline-flex; align-items:center; gap:5px; padding:7px 12px; border-radius:999px; color:#fff; font-weight:700; font-size:0.88rem; cursor:grab; user-select:none; box-shadow:0 2px 4px rgba(15,23,42,.15); transition:.12s; }
   .chip:active { cursor:grabbing; transform:scale(0.97); }
   .chip .x-btn { background:rgba(255,255,255,.28); border:none; color:#fff; border-radius:50%; width:18px; height:18px; line-height:16px; cursor:pointer; font-weight:900; padding:0; }
   .chip-hint { font-size:0.8rem; color:var(--muted); }
 
   /* Barra de acciones claramente diferenciada de las fichas de intención */
-  .actions-bar { margin-top:18px; padding:14px 16px; background:#0f172a; border-radius:14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  .actions-bar { margin-top:12px; padding:10px 12px; background:#0f172a; border:1px solid #334155; border-radius:12px; display:flex; flex-wrap:nowrap; gap:8px; align-items:center; justify-content:space-between; }
   .actions-lbl { color:#94a3b8; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; width:100%; }
   .act-left { display:flex; flex-wrap:nowrap; gap:7px; width:100%; align-items:center; }
   @media (max-width:760px) { .act-left { flex-wrap:wrap; } }
@@ -218,7 +222,7 @@ PAGINA_HTML = """<!doctype html>
       <a href="/" class="prof-btn" style="text-decoration:none;border-color:#cbd5e1">← Panel NCL</a>
       <h1>Revisor NCL</h1>
       <span class="prog-inline" id="prog-inline"></span>
-      <span class="save-pill" id="save-status">✔ Guardado automático</span>
+      <span class="save-pill" id="save-status">✔ Guardado automático al cambiar de frase</span>
     </div>
     <div class="profiles" id="profiles"></div>
   </header>
@@ -560,10 +564,9 @@ function renderReview() {
       <input class="search" id="search-box" placeholder="Buscar etiqueta..." value="${FILTER.replace(/"/g, '&quot;')}">
       <span class="chip-hint" style="font-weight:700;color:#334155">👆 Clic = caja 1 · ✋ Arrastrar = caja 1 o 2</span>
     </div>
-    <div class="chips" id="chip-bank"></div>
+    <div class="chips-grid" id="chip-bank"></div>
 
     <div class="actions-bar">
-      <div class="actions-lbl">Decisión (se guarda automáticamente al cambiar de frase)</div>
       <div class="act-left">
         <button class="btn btn-accept" id="btn-accept">✔ Sugerida (Intro)</button>
         <button class="btn btn-amb" id="btn-amb"><span style="font-size:1.5em;line-height:1">⚖️</span> Ambigua (a)</button>
@@ -585,7 +588,7 @@ function renderReview() {
     item.saved_intent = PRIMARY;
     item.saved_secondary = [...SECONDARY];
     item.saved_ambiguous = false;
-    setSaveStatus('✔ Guardado automático');
+    setSaveStatus('✔ Guardado automático al cambiar de frase');
   };
 
   // Zona Principal
@@ -610,18 +613,27 @@ function renderReview() {
   }
   wireDropZone(zs, (name) => { if (name !== PRIMARY) { SECONDARY.add(name); renderReview(); autoSaveDraft(); } });
 
-  // Banco de fichas (ordenado por familia 1→7 para que cada gama vaya junta)
+  // Banco de fichas en 7 columnas (una columna vertical por familia, igual que en la imagen)
   const bank = document.getElementById('chip-bank');
-  const famOrder = new Map((STATE.families || []).map((f, i) => [f.id, f.orden || i]));
-  const ordered = [...visible].sort((a, b) => {
-    const fa = famOrder.has(a.family) ? famOrder.get(a.family) : 99;
-    const fb = famOrder.has(b.family) ? famOrder.get(b.family) : 99;
-    return fa !== fb ? fa - fb : a.name.localeCompare(b.name);
-  });
-  for (const c of ordered) {
-    bank.appendChild(makeChip(c.name, c.desc, {
-      onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); autoSaveDraft(); },
-    }));
+  const famList = [...(STATE.families || [])].sort((a, b) => (a.orden || 0) - (b.orden || 0));
+  if (famList.length) {
+    for (const fam of famList) {
+      const colEl = document.createElement('div');
+      colEl.className = 'fam-col';
+      const items = visible.filter(c => c.family === fam.id).sort((a, b) => a.name.localeCompare(b.name));
+      for (const c of items) {
+        colEl.appendChild(makeChip(c.name, c.desc, {
+          onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); autoSaveDraft(); },
+        }));
+      }
+      bank.appendChild(colEl);
+    }
+  } else {
+    for (const c of visible) {
+      bank.appendChild(makeChip(c.name, c.desc, {
+        onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); autoSaveDraft(); },
+      }));
+    }
   }
 
   const sb = document.getElementById('search-box');
@@ -713,7 +725,7 @@ async function submitReview(item, intent, secondary, ambiguous) {
   const el = document.getElementById('save-status');
   if (el) el.textContent = '⏳ Guardando…';
   await postReview(item, intent, secondary, ambiguous);
-  if (el) el.textContent = '✔ Guardado automático';
+  if (el) el.textContent = '✔ Guardado automático al cambiar de frase';
   if (MODE === 'review' && REVIEW_IDX < STATE.reviewed_items.length - 1) {
     REVIEW_IDX++;
   }
