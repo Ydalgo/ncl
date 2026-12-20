@@ -193,7 +193,7 @@ PAGINA_HTML = """<!doctype html>
   .actions-lbl { color:#94a3b8; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; width:100%; }
   .act-left { display:flex; flex-wrap:nowrap; gap:7px; width:100%; align-items:center; }
   @media (max-width:760px) { .act-left { flex-wrap:wrap; } }
-  .btn { border:2px solid transparent; border-radius:8px; padding:8px 13px; font-weight:800; cursor:pointer; font-size:0.84rem; letter-spacing:.01em; transition:.12s; white-space:nowrap; }
+  .btn { border:2px solid transparent; border-radius:8px; padding:7px 13px; font-weight:800; cursor:pointer; font-size:0.84rem; letter-spacing:.01em; transition:.12s; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; }
   .btn:hover { filter:brightness(1.06); transform:translateY(-1px); }
   .btn-accept { background:#ffffff; color:#0f172a; border-color:#ffffff; }
   .btn-save { background:#e2e8f0; color:#0f172a; border-color:#f8fafc; }
@@ -568,8 +568,8 @@ function renderReview() {
     <div class="actions-bar">
       <div class="actions-lbl">Decisión (se guarda automáticamente al cambiar de frase)</div>
       <div class="act-left">
-        <button class="btn btn-accept" id="btn-accept">✔ Confirmar sugerida (Enter)</button>
-        <button class="btn btn-amb" id="btn-amb">⚖️ Ambigua (a)</button>
+        <button class="btn btn-accept" id="btn-accept">✔ Sugerida (Intro)</button>
+        <button class="btn btn-amb" id="btn-amb"><span style="font-size:1.5em;line-height:1">⚖️</span> Ambigua (a)</button>
         <button class="btn btn-save" id="btn-next-save">Siguiente ▶</button>
         <button class="btn btn-skip" id="btn-skip">⏭ Saltar (s)</button>
       </div>
