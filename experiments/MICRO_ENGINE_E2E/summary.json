@@ -1,0 +1,14 @@
+{
+  "model_json_kb": 1635.8,
+  "cold_load_ms": 30.78,
+  "n_features": 4731,
+  "n_classes": 14,
+  "temperature_val": 0.3411,
+  "test_n": 172,
+  "test_acc": 0.8721,
+  "test_macro_f1": 0.7917,
+  "accept_rate_strict_pct": 70.9,
+  "latency_p50_ms": 1.114,
+  "latency_p95_ms": 1.585,
+  "latency_p99_ms": 2.035
+}

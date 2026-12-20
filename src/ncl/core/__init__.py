@@ -5,6 +5,7 @@
 NCL Core — Esquemas, interfaces, perfiles de ejecución y pipeline principal.
 """
 
+from .engine import NCLMicroEngine, NCLMicroResult, enqueue_review
 from .interfaces import (
     ConfidenceEstimator,
     DialogueStateManager,
@@ -34,6 +35,9 @@ from .schema import (
 )
 
 __all__ = [
+    "NCLMicroEngine",
+    "NCLMicroResult",
+    "enqueue_review",
     "NCLInput",
     "NCLOutput",
     "UtteranceAnalysis",
