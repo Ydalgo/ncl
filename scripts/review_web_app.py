@@ -125,11 +125,11 @@ PAGINA_HTML = """<!doctype html>
   header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:6px; }
   .layout { display:grid; grid-template-columns:minmax(310px, 27vw) 1fr minmax(310px, 27vw); gap:12px; align-items:start; }
   @media (max-width:1180px) { .layout { grid-template-columns:1fr; } }
-  .legend-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
-  .legend-title { margin:0 0 6px; font-size:0.8rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:#0f172a; }
+  .legend-card { background:#0b0f19; border:1px solid #1e293b; border-radius:14px; padding:10px; box-shadow:0 4px 18px rgba(0,0,0,.35); color:#f8fafc; }
+  .legend-title { margin:0 0 6px; font-size:0.8rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:#f8fafc; }
   .fam-group { margin-bottom:7px; }
   .fam-group:last-child { margin-bottom:0; }
-  .fam-head { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.78rem; font-weight:900; color:#0f172a; padding:3px 8px; border-radius:7px; margin-bottom:4px; background:#f1f5f9; border-left:4px solid #64748b; white-space:nowrap; }
+  .fam-head { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.78rem; font-weight:900; color:#f8fafc; padding:3px 8px; border-radius:7px; margin-bottom:4px; background:#1e293b; border-left:4px solid #64748b; white-space:nowrap; }
   .fam-badge { font-size:0.65rem; font-weight:900; letter-spacing:.04em; color:#fff; padding:1px 6px; border-radius:999px; flex-shrink:0; }
   .legend-item { display:grid; grid-template-columns:26px 1fr; gap:7px; align-items:center; padding:5px 8px; border-radius:9px; border-left:4px solid var(--border); margin-bottom:4px; background:#f8fafc; font-size:0.86rem; line-height:1.22; color:#0f172a; }
   .legend-item:last-child { margin-bottom:0; }
@@ -144,7 +144,24 @@ PAGINA_HTML = """<!doctype html>
   .prof-btn { border:2px solid var(--border); background:var(--card); color:var(--text); padding:6px 12px; border-radius:999px; cursor:pointer; font-weight:700; font-size:0.88rem; }
   .prof-btn.active { color:#fff; border-color:transparent; }
 
-  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 20px; box-shadow:0 4px 18px rgba(15,23,42,.06); margin-bottom:12px; }
+  .card { background:#0b0f19; border:1px solid #1e293b; border-radius:18px; padding:18px 20px; box-shadow:0 4px 18px rgba(0,0,0,.35); margin-bottom:12px; color:#f8fafc; }
+  .card .chip-hint { color:#cbd5e1 !important; }
+  .card .search { background:#111827; color:#f8fafc; border-color:#334155; }
+  .card .search::placeholder { color:#94a3b8; }
+  .card .done { color:#f8fafc; }
+  .card .done p { color:#cbd5e1; }
+  .card .speaker-card { background:#111827; border-color:#334155; }
+  .card .interpreter-card { background:#111827; border-color:#334155; }
+  .card .interpreter-head .interp-title { color:#f8fafc; }
+  .card .interpreter-head .interp-sub { color:#e2e8f0; }
+  .card .bubble { background:#0f172a; border-color:#475569; box-shadow:4px 4px 0 #000000; color:#f8fafc; }
+  .card .bubble-text { color:#ffffff; }
+  .card .drop-zone { background:#0f172a; border-color:#475569; }
+  .card .drop-zone.primary-zone { border-color:#22c55e; }
+  .card .drop-zone.secondary-zone { border-color:#a855f7; }
+  .card .primary-zone .zone-title { color:#4ade80 !important; }
+  .card .secondary-zone .zone-title { color:#c084fc !important; }
+  .card .zone-empty { color:#94a3b8; }
 
   /* Escena vertical: arriba TE HABLAN, abajo TÚ eres NCL */
   .speaker-card { display:grid; grid-template-columns:92px 1fr; gap:14px; align-items:center; background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 100%); border:2px solid #93c5fd; border-radius:16px; padding:12px 16px; margin-bottom:10px; }
