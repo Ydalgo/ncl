@@ -1,0 +1,43 @@
+{
+  "benchmark": "NCL-STRUCT-V1",
+  "slots": {
+    "precision": 0.9688,
+    "recall": 0.8857,
+    "f1": 0.9254,
+    "tp": 31,
+    "fp": 1,
+    "fn": 4,
+    "exact_match": 0.6667
+  },
+  "negation": {
+    "detection_acc": 1.0,
+    "scope_main_action_acc": 0.8333,
+    "cases": 12
+  },
+  "condition": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0
+  },
+  "temporal": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "tp": 3,
+    "fp": 1,
+    "fn": 1
+  },
+  "modal_ambiguity": {
+    "acc": 0.9,
+    "cases": 10
+  },
+  "latency": {
+    "p50_ms": 0.0302,
+    "p95_ms": 0.0378,
+    "p99_ms": 0.0399,
+    "runs": 220
+  }
+}
