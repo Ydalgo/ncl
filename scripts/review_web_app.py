@@ -88,22 +88,22 @@ PAGINA_HTML = """<!doctype html>
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
-  .wrap { max-width:1640px; margin:0 auto; padding:12px 16px 24px; }
-  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .layout { display:grid; grid-template-columns:315px 1fr 315px; gap:14px; align-items:start; }
-  @media (max-width:1240px) { .layout { grid-template-columns:1fr; } }
-  .legend-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:13px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
-  .legend-title { margin:0 0 10px; font-size:0.88rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:#0f172a; }
-  .fam-group { margin-bottom:11px; }
+  .wrap { width:100%; max-width:none; margin:0; padding:8px 14px 12px; }
+  header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .layout { display:grid; grid-template-columns:minmax(310px, 27vw) 1fr minmax(310px, 27vw); gap:12px; align-items:start; }
+  @media (max-width:1180px) { .layout { grid-template-columns:1fr; } }
+  .legend-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px; box-shadow:0 4px 18px rgba(15,23,42,.05); }
+  .legend-title { margin:0 0 6px; font-size:0.8rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:#0f172a; }
+  .fam-group { margin-bottom:7px; }
   .fam-group:last-child { margin-bottom:0; }
-  .fam-head { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.8rem; font-weight:900; color:#0f172a; padding:4px 8px; border-radius:8px; margin-bottom:6px; background:#f1f5f9; border-left:4px solid #64748b; }
-  .fam-badge { font-size:0.68rem; font-weight:900; letter-spacing:.04em; color:#fff; padding:2px 6px; border-radius:999px; }
-  .legend-item { display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:start; padding:7px 9px; border-radius:10px; border-left:4px solid var(--border); margin-bottom:6px; background:#f8fafc; font-size:0.88rem; line-height:1.3; color:#0f172a; }
+  .fam-head { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.78rem; font-weight:900; color:#0f172a; padding:3px 8px; border-radius:7px; margin-bottom:4px; background:#f1f5f9; border-left:4px solid #64748b; white-space:nowrap; }
+  .fam-badge { font-size:0.65rem; font-weight:900; letter-spacing:.04em; color:#fff; padding:1px 6px; border-radius:999px; flex-shrink:0; }
+  .legend-item { display:grid; grid-template-columns:26px 1fr; gap:7px; align-items:center; padding:5px 8px; border-radius:9px; border-left:4px solid var(--border); margin-bottom:4px; background:#f8fafc; font-size:0.86rem; line-height:1.22; color:#0f172a; }
   .legend-item:last-child { margin-bottom:0; }
-  .legend-item .l-ico { font-size:1.3rem; line-height:1.1; text-align:center; }
-  .legend-item strong { color:#0f172a; font-size:0.98rem; font-weight:800; }
-  .legend-item .l-def { display:block; color:#1e293b; font-weight:500; font-size:0.87rem; margin-top:1px; }
-  .legend-item .l-ex { display:block; color:#334155; font-style:italic; font-weight:600; font-size:0.84rem; margin-top:2px; }
+  .legend-item .l-ico { font-size:1.22rem; line-height:1; text-align:center; }
+  .legend-item .l-main { color:#1e293b; font-weight:500; font-size:0.85rem; }
+  .legend-item strong { color:#0f172a; font-size:0.93rem; font-weight:800; }
+  .legend-item .l-ex { display:block; color:#475569; font-style:italic; font-weight:600; font-size:0.8rem; margin-top:1px; }
   .top-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   h1 { margin:0; font-size:1.15rem; }
   .prog-inline { font-size:0.86rem; color:var(--muted); font-weight:600; }
@@ -314,8 +314,7 @@ function renderLegend() {
     <div class="legend-item" style="border-left-color:${STATE.colors[c.name] || '#64748b'}" title="${(c.contrast || '').replace(/"/g, '&quot;')}">
       <span class="l-ico">${iconOf(c.name)}</span>
       <div>
-        <strong>${c.name}</strong>
-        <span class="l-def">${c.desc}</span>
+        <div class="l-main"><strong>${c.name}</strong> — ${c.desc}</div>
         <span class="l-ex">${(STATE.examples && STATE.examples[c.name]) || ''}</span>
       </div>
     </div>
