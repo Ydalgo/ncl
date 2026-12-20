@@ -223,14 +223,37 @@ let SKIPPED = new Set();
 let FILTER = '';
 let DRAG_INTENT = null;
 
+let MODE = 'pending';
+let REVIEW_IDX = 0;
+let LOADED_KEY = null;
+
 async function loadState() {
   const res = await fetch('/api/state?profile=' + encodeURIComponent(PROFILE));
   STATE = await res.json();
+  if (MODE === 'review' && (!STATE.reviewed_items || !STATE.reviewed_items.length)) {
+    MODE = 'pending';
+    REVIEW_IDX = 0;
+  }
+  if (MODE === 'review' && REVIEW_IDX >= STATE.reviewed_items.length) {
+    REVIEW_IDX = Math.max(0, STATE.reviewed_items.length - 1);
+  }
   renderAll();
 }
 
 function currentItem() {
+  if (MODE === 'review') {
+    return (STATE.reviewed_items && STATE.reviewed_items[REVIEW_IDX]) || null;
+  }
   return STATE.pending.find(x => !SKIPPED.has(x.text)) || null;
+}
+
+function setMode(mode) {
+  MODE = mode;
+  REVIEW_IDX = 0;
+  PRIMARY = null;
+  SECONDARY.clear();
+  LOADED_KEY = null;
+  renderAll();
 }
 
 function renderProfiles() {
@@ -242,7 +265,11 @@ function renderProfiles() {
     if (p.id === PROFILE) b.style.background = p.color;
     b.textContent = p.nombre;
     b.title = p.estilo;
-    b.onclick = () => { PROFILE = p.id; PRIMARY = null; SECONDARY.clear(); SKIPPED.clear(); loadState(); };
+    b.onclick = () => {
+      PROFILE = p.id; MODE = 'pending'; REVIEW_IDX = 0;
+      PRIMARY = null; SECONDARY.clear(); SKIPPED.clear(); LOADED_KEY = null;
+      loadState();
+    };
     el.appendChild(b);
   }
 }
@@ -333,26 +360,67 @@ function descOf(name) {
 
 function renderReview() {
   const area = document.getElementById('review-area');
+  const doneN = STATE.reviewed_count;
+  const leftN = Math.max(0, STATE.total_queue - doneN);
+  const curN = leftN > 0 ? doneN + 1 : STATE.total_queue;
   const item = currentItem();
+
+  const modeBarHtml = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-weight:800;font-size:0.88rem;color:#1e293b">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="prof-btn${MODE === 'pending' ? ' active' : ''}" id="mode-pending" style="${MODE === 'pending' ? 'background:#2563eb;color:#fff' : ''}">Pendientes (${leftN})</button>
+        <button class="prof-btn${MODE === 'review' ? ' active' : ''}" id="mode-review" style="${MODE === 'review' ? 'background:#7c3aed;color:#fff' : ''}" ${doneN === 0 ? 'disabled' : ''}>Repasar hechas (${doneN})</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${MODE === 'review'
+          ? `<span style="background:#ede9fe;color:#5b21b6;padding:4px 12px;border-radius:999px">Editando ${REVIEW_IDX + 1} de ${doneN}</span>
+             <button class="prof-btn" id="btn-prev" ${REVIEW_IDX <= 0 ? 'disabled' : ''}>◀ Anterior</button>
+             <button class="prof-btn" id="btn-next" ${REVIEW_IDX >= doneN - 1 ? 'disabled' : ''}>Siguiente ▶</button>`
+          : `<span style="background:#dbeafe;color:#1d4ed8;padding:4px 12px;border-radius:999px">Pregunta ${curN} de ${STATE.total_queue}</span>
+             <span style="background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:999px">Faltan ${leftN} por revisar</span>`}
+      </div>
+    </div>
+  `;
+
   if (!item) {
-    area.innerHTML = `<div class="done"><h2>¡Terminado!</h2><p>No quedan frases pendientes para este perfil.</p></div>`;
+    area.innerHTML = modeBarHtml + `
+      <div class="done">
+        <h2>¡Terminado!</h2>
+        <p>No quedan frases pendientes para este perfil.</p>
+        ${doneN > 0 ? `<button class="btn btn-accept" id="btn-open-review" style="margin-top:8px">✏️ Repasar / añadir secundarias a mis ${doneN} hechas</button>` : ''}
+      </div>`;
+    const mp = document.getElementById('mode-pending');
+    const mr = document.getElementById('mode-review');
+    const bo = document.getElementById('btn-open-review');
+    if (mp) mp.onclick = () => setMode('pending');
+    if (mr && doneN > 0) mr.onclick = () => setMode('review');
+    if (bo) bo.onclick = () => setMode('review');
     return;
   }
-  if (PRIMARY === null) PRIMARY = item.predicted_intent;
+
+  const key = `${PROFILE}:${MODE}:${item.text}`;
+  if (LOADED_KEY !== key) {
+    LOADED_KEY = key;
+    if (MODE === 'review') {
+      PRIMARY = (item.saved_intent && item.saved_intent !== 'ambigua') ? item.saved_intent : '';
+      SECONDARY = new Set(item.saved_secondary || []);
+    } else {
+      PRIMARY = item.predicted_intent;
+      SECONDARY = new Set();
+    }
+  } else if (PRIMARY === null) {
+    PRIMARY = item.predicted_intent;
+  }
 
   const q = FILTER.trim().toLowerCase();
   const visible = STATE.classes.filter(c => !q || c.name.includes(q) || c.desc.toLowerCase().includes(q));
   const prof = STATE.profiles.find(p => p.id === PROFILE);
 
-  const doneN = STATE.reviewed_count;
-  const leftN = Math.max(0, STATE.total_queue - doneN);
-  const curN = leftN > 0 ? doneN + 1 : STATE.total_queue;
+  const savedBadge = MODE === 'review'
+    ? `<span class="pill-meta" style="background:#ede9fe;color:#5b21b6">Guardada: <strong>${item.saved_intent || 'sin etiqueta'}</strong>${(item.saved_secondary && item.saved_secondary.length) ? ` + [${item.saved_secondary.join(', ')}]` : ''}</span>`
+    : '';
 
-  area.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;font-size:0.9rem;color:#1e293b">
-      <span style="background:#dbeafe;color:#1d4ed8;padding:4px 12px;border-radius:999px">Pregunta ${curN} de ${STATE.total_queue}</span>
-      <span style="background:#fef3c7;color:#92400e;padding:4px 12px;border-radius:999px">Faltan ${leftN} por revisar</span>
-    </div>
+  area.innerHTML = modeBarHtml + `
     <div class="comic">
       <div class="actor">
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
@@ -368,6 +436,7 @@ function renderReview() {
           <span class="pill-meta">Sugerida NCL: <strong>${item.predicted_intent}</strong></span>
           <span class="pill-meta">Confianza: ${item.confidence}</span>
           <span class="pill-meta">Conflicto K: ${item.conflict_k}</span>
+          ${savedBadge}
         </div>
       </div>
       <div class="actor">
@@ -444,13 +513,27 @@ function renderReview() {
   const sb = document.getElementById('search-box');
   sb.oninput = (ev) => { FILTER = ev.target.value; renderReview(); sb.focus(); };
 
+  document.getElementById('mode-pending').onclick = () => setMode('pending');
+  const mr = document.getElementById('mode-review');
+  if (mr && doneN > 0) mr.onclick = () => setMode('review');
+  const bp = document.getElementById('btn-prev');
+  const bn = document.getElementById('btn-next');
+  if (bp) bp.onclick = () => { if (REVIEW_IDX > 0) { REVIEW_IDX--; LOADED_KEY = null; renderReview(); } };
+  if (bn) bn.onclick = () => { if (REVIEW_IDX < doneN - 1) { REVIEW_IDX++; LOADED_KEY = null; renderReview(); } };
+
   document.getElementById('btn-save').onclick = () => {
     if (!PRIMARY) { alert('Arrastra o elige una intención principal en la caja 1.'); return; }
     submitReview(item, PRIMARY, [...SECONDARY], false);
   };
   document.getElementById('btn-accept').onclick = () => submitReview(item, item.predicted_intent, [...SECONDARY], false);
   document.getElementById('btn-amb').onclick = () => submitReview(item, 'ambigua', [...SECONDARY], true);
-  document.getElementById('btn-skip').onclick = () => { SKIPPED.add(item.text); PRIMARY = null; SECONDARY.clear(); renderReview(); };
+  document.getElementById('btn-skip').onclick = () => {
+    if (MODE === 'review') {
+      if (REVIEW_IDX < doneN - 1) { REVIEW_IDX++; LOADED_KEY = null; renderReview(); }
+      return;
+    }
+    SKIPPED.add(item.text); PRIMARY = null; SECONDARY.clear(); LOADED_KEY = null; renderReview();
+  };
 }
 
 async function submitReview(item, intent, secondary, ambiguous) {
@@ -469,7 +552,10 @@ async function submitReview(item, intent, secondary, ambiguous) {
       source_conflict_k: item.conflict_k,
     }),
   });
-  PRIMARY = null; SECONDARY.clear(); FILTER = '';
+  if (MODE === 'review' && REVIEW_IDX < STATE.reviewed_items.length - 1) {
+    REVIEW_IDX++;
+  }
+  PRIMARY = null; SECONDARY.clear(); FILTER = ''; LOADED_KEY = null;
   loadState();
 }
 
@@ -496,17 +582,61 @@ loadState();
 """
 
 
+def _perfil_de_registro(r: dict[str, Any]) -> str:
+    raw = str(r.get("annotator_id", "perfil_a"))
+    return "perfil_a" if raw == "revisor_a" else raw
+
+
+def _actualizar_o_guardar_revision(registro: dict[str, Any], ruta_salida: Path) -> bool:
+    """Actualiza en sitio si ya existe (mismo perfil y texto); si no, añade al final."""
+    ruta_salida.parent.mkdir(parents=True, exist_ok=True)
+    revisadas = cargar_jsonl(ruta_salida)
+    texto_obj = str(registro.get("text", "")).strip()
+    perfil_obj = _perfil_de_registro(registro)
+    actualizado = False
+    for idx, r in enumerate(revisadas):
+        if _perfil_de_registro(r) == perfil_obj and str(r.get("text", "")).strip() == texto_obj:
+            revisadas[idx] = registro
+            actualizado = True
+            break
+    if not actualizado:
+        guardar_revision(registro, ruta_salida)
+        return False
+    contenido = "\n".join(json.dumps(r, ensure_ascii=False) for r in revisadas) + "\n"
+    ruta_salida.write_text(contenido, encoding="utf-8")
+    return True
+
+
 def _crear_estado(ruta_cola: Path, ruta_salida: Path, profile_id: str) -> dict[str, Any]:
     cola = cargar_jsonl(ruta_cola)
     revisadas = cargar_jsonl(ruta_salida)
-    # Compatibilidad con revisiones previas sin annotator_id -> se asignan a perfil_a
-    def _pid(r: dict[str, Any]) -> str:
-        raw = str(r.get("annotator_id", "perfil_a"))
-        return "perfil_a" if raw == "revisor_a" else raw
+    cola_por_texto = {str(f.get("text", "")).strip(): f for f in cola}
 
-    propias = [r for r in revisadas if _pid(r) == profile_id]
-    textos_hechos = {str(r.get("text", "")).strip() for r in propias}
+    # Compatibilidad con revisiones previas sin annotator_id -> se asignan a perfil_a
+    propias = [r for r in revisadas if _perfil_de_registro(r) == profile_id]
+    propias_por_texto = {str(r.get("text", "")).strip(): r for r in propias}
+    textos_hechos = set(propias_por_texto.keys())
     pendientes = [f for f in cola if str(f.get("text", "")).strip() not in textos_hechos]
+
+    reviewed_items: list[dict[str, Any]] = []
+    orden_textos = [str(f.get("text", "")).strip() for f in cola if str(f.get("text", "")).strip() in propias_por_texto]
+    for t in propias_por_texto:
+        if t not in cola_por_texto:
+            orden_textos.append(t)
+    for t in orden_textos:
+        r = propias_por_texto[t]
+        base = cola_por_texto.get(t, {})
+        reviewed_items.append({
+            "text": t,
+            "predicted_intent": base.get("predicted_intent", r.get("predicted_intent", "")),
+            "confidence": base.get("confidence", r.get("source_confidence", "")),
+            "conflict_k": base.get("conflict_k", r.get("source_conflict_k", "")),
+            "action": base.get("action", r.get("source_action", "")),
+            "saved_intent": str(r.get("intent_group", "")),
+            "saved_secondary": [str(x) for x in r.get("secondary_intents", [])],
+            "saved_ambiguous": bool(r.get("ambiguous", False)),
+        })
+
     counts = dict(Counter(str(r.get("intent_group", "")) for r in propias))
     return {
         "scenario": CONTEXTO_ESCENARIO,
@@ -519,6 +649,7 @@ def _crear_estado(ruta_cola: Path, ruta_salida: Path, profile_id: str) -> dict[s
         "reviewed_count": len(propias),
         "counts": counts,
         "pending": pendientes,
+        "reviewed_items": reviewed_items,
     }
 
 
@@ -579,8 +710,8 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
                 "source_confidence": body.get("source_confidence", ""),
                 "source_conflict_k": body.get("source_conflict_k", ""),
             }
-            guardar_revision(registro, ruta_salida)
-            self._send_json({"ok": True})
+            actualizado = _actualizar_o_guardar_revision(registro, ruta_salida)
+            self._send_json({"ok": True, "updated": actualizado})
 
     return Handler
 

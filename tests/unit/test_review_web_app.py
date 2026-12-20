@@ -46,3 +46,54 @@ def test_crear_estado_separa_perfiles_y_compatibilidad(tmp_path: Path) -> None:
     assert st_b["reviewed_count"] == 0
     assert len(st_b["pending"]) == 2
     assert [p["nombre"] for p in st_a["profiles"]] == ["Hombre (A)", "Mujer (B)", "Niño (C)"]
+    assert len(st_a["reviewed_items"]) == 1
+    assert st_a["reviewed_items"][0]["saved_intent"] == "ordenar"
+    assert st_a["reviewed_items"][0]["saved_secondary"] == []
+
+
+def test_actualizar_o_guardar_revision_en_sitio_sin_duplicar(tmp_path: Path) -> None:
+    salida = tmp_path / "gold.jsonl"
+    # Registro antiguo de perfil_a sin annotator_id + registro de perfil_b
+    salida.write_text(
+        "\n".join(
+            [
+                json.dumps({"text": "Frase 1", "intent_group": "ordenar"}),
+                json.dumps({"text": "Frase 1", "annotator_id": "perfil_b", "intent_group": "preguntar"}),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    # Actualiza Frase 1 de perfil_a añadiendo secundarias
+    actualizado = web._actualizar_o_guardar_revision(
+        {
+            "text": "Frase 1",
+            "annotator_id": "perfil_a",
+            "intent_group": "solicitar",
+            "secondary_intents": ["preguntar"],
+        },
+        salida,
+    )
+    assert actualizado is True
+
+    # Añade Frase 2 nueva para perfil_a
+    actualizado2 = web._actualizar_o_guardar_revision(
+        {
+            "text": "Frase 2",
+            "annotator_id": "perfil_a",
+            "intent_group": "informar",
+            "secondary_intents": [],
+        },
+        salida,
+    )
+    assert actualizado2 is False
+
+    filas = [json.loads(linea) for linea in salida.read_text(encoding="utf-8").splitlines() if linea.strip()]
+    assert len(filas) == 3
+    assert filas[0]["annotator_id"] == "perfil_a"
+    assert filas[0]["intent_group"] == "solicitar"
+    assert filas[0]["secondary_intents"] == ["preguntar"]
+    assert filas[1]["annotator_id"] == "perfil_b"
+    assert filas[1]["intent_group"] == "preguntar"
+    assert filas[2]["text"] == "Frase 2"
