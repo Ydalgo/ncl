@@ -171,6 +171,14 @@ HUB_HTML = """<!doctype html>
   .section.active { display:block; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   @media (max-width:900px) { .two { grid-template-columns:1fr; } }
+  .lead { margin:-4px 0 12px; font-size:0.88rem; color:var(--muted); line-height:1.45; }
+  .glossary-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+  .g-item { background:#f8fafc; border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:10px; padding:9px 11px; font-size:0.83rem; line-height:1.35; }
+  .g-item strong { color:#0f172a; display:block; margin-bottom:2px; }
+  .g-good { display:inline-block; margin-top:4px; font-size:0.75rem; font-weight:700; color:#15803d; background:#dcfce7; padding:1px 7px; border-radius:999px; }
+  th[title] { cursor:help; text-decoration:underline dotted #94a3b8; }
+  details.help-box { background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:10px 14px; margin-bottom:14px; }
+  details.help-box summary { cursor:pointer; font-weight:700; color:#1d4ed8; font-size:0.9rem; }
   .sandbox-in { width:100%; padding:12px 14px; border:2px solid var(--border); border-radius:12px; font-size:1rem; }
   .btn-go { margin-top:10px; border:none; background:var(--blue); color:#fff; font-weight:700; padding:10px 18px; border-radius:10px; cursor:pointer; }
   .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.82rem; font-weight:700; margin:3px 4px 3px 0; background:#e0e7ff; color:#3730a3; }
@@ -191,35 +199,66 @@ HUB_HTML = """<!doctype html>
   <main>
     <section id="sec-resumen" class="section active">
       <div class="kpis" id="kpi-grid"></div>
+      <details class="help-box" open>
+        <summary>¿Qué significa cada métrica? (guía rápida sin tecnicismos)</summary>
+        <div class="glossary-grid" id="glossary-grid" style="margin-top:10px"></div>
+      </details>
       <div class="card">
         <h2>Top modelos registrados en SQLite (`test`)</h2>
+        <p class="lead">Los mejores modelos y combinaciones evaluados sobre frases que nunca vieron durante el entrenamiento. Pasa el ratón por cada cabecera para ver su explicación.</p>
         <div id="top-test-table"></div>
       </div>
       <div class="card">
         <h2>Resumen por experimento</h2>
+        <p class="lead">Cuántas pruebas se han guardado en cada ronda experimental y cuál fue su mejor puntuación (Macro-F1).</p>
         <div id="by-exp-table"></div>
       </div>
     </section>
 
     <section id="sec-graficas" class="section">
       <div class="two">
-        <div class="card"><h2>Curva de aprendizaje (`semantic_v0.2`)</h2><div id="chart-lc"></div></div>
-        <div class="card"><h2>Ablación `sample_weight` plata (`v0.3`)</h2><div id="chart-sw"></div></div>
+        <div class="card">
+          <h2>Curva de aprendizaje (`semantic_v0.2`)</h2>
+          <p class="lead">Muestra cuánto mejora cada modelo al darle más ejemplos (del 25 % al 100 %). Si la línea sigue subiendo al final, todavía puede mejorar mucho con más datos.</p>
+          <div id="chart-lc"></div>
+        </div>
+        <div class="card">
+          <h2>Peso de las frases automáticas (`sample_weight`)</h2>
+          <p class="lead">Cuánto peso dar a las frases de Tatoeba ES etiquetadas automáticamente frente a la base limpia. En verde el punto dulce (w = 0.10): más aciertos y 0 errores silenciosos.</p>
+          <div id="chart-sw"></div>
+        </div>
       </div>
-      <div class="card"><h2>AUROC del Crítico / Validador de Errores</h2><div id="chart-critic"></div></div>
+      <div class="card">
+        <h2>AUROC del Crítico / Validador de Errores</h2>
+        <p class="lead">Mide qué señal detecta mejor cuándo el sistema se va a equivocar (0.50 = azar, 1.00 = detector perfecto). Cuanto más larga sea la barra, mejor avisa antes de fallar.</p>
+        <div id="chart-critic"></div>
+      </div>
     </section>
 
     <section id="sec-mesa" class="section">
-      <div class="card"><h2>¿En qué es mejor cada experto? (por clase)</h2><div id="table-winners"></div></div>
+      <div class="card">
+        <h2>¿En qué es mejor cada experto? (por clase)</h2>
+        <p class="lead">No hace falta un único ganador: aquí ves qué familia acierta más en cada tipo de intención. «Soporte» indica cuántas frases reales había en ese examen.</p>
+        <div id="table-winners"></div>
+      </div>
       <div class="two">
-        <div class="card"><h2>Mejores parejas complementarias (*double-fault*)</h2><div id="table-df"></div></div>
-        <div class="card"><h2>Estrés ortográfico (sin tildes / erratas)</h2><div id="table-stress"></div></div>
+        <div class="card">
+          <h2>Mejores parejas complementarias (*double-fault*)</h2>
+          <p class="lead">Cuánto más bajo sea «Ambos fallan», mejor pareja hacen esos dos expertos porque casi nunca se equivocan en la misma frase.</p>
+          <div id="table-df"></div>
+        </div>
+        <div class="card">
+          <h2>Estrés ortográfico (sin tildes / erratas)</h2>
+          <p class="lead">Cuánto aguanta cada modelo cuando el usuario escribe rápido sin tildes o con letras cambiadas.</p>
+          <div id="table-stress"></div>
+        </div>
       </div>
     </section>
 
     <section id="sec-probar" class="section">
       <div class="card">
         <h2>Inspector lingüístico en vivo</h2>
+        <p class="lead">Escribe cualquier frase en español para ver qué piezas saca NCL al instante: argumentos (slots), negaciones con su alcance y si es una pregunta ambigua sin signos.</p>
         <input class="sandbox-in" id="live-text" value="No envíes el informe a María mañana si no está revisado">
         <button class="btn-go" id="btn-analyze">Analizar frase</button>
         <div id="live-out" style="margin-top:16px"></div>
@@ -227,10 +266,22 @@ HUB_HTML = """<!doctype html>
     </section>
 
     <section id="sec-estado" class="section">
-      <div class="card"><h2>Capas podadas automáticamente (`PRUNED_PATTERNS.json`)</h2><div id="table-pruned"></div></div>
+      <div class="card">
+        <h2>Capas podadas automáticamente (`PRUNED_PATTERNS.json`)</h2>
+        <p class="lead">Técnicas que las pruebas demostraron que empeoraban los resultados o no aportaban nada. El generador las evita solo para no perder tiempo.</p>
+        <div id="table-pruned"></div>
+      </div>
       <div class="two">
-        <div class="card"><h2>Acuerdo humano (Cohen's kappa)</h2><div id="table-human"></div></div>
-        <div class="card"><h2>Particiones `semantic_v0.3`</h2><div id="table-v03"></div></div>
+        <div class="card">
+          <h2>Acuerdo humano (Cohen's kappa)</h2>
+          <p class="lead">Cuánto coincide una revisión humana con las etiquetas automáticas. 0 = casualidad, 1 = acuerdo total. Valores bajos en plata explican por qué usamos w = 0.10.</p>
+          <div id="table-human"></div>
+        </div>
+        <div class="card">
+          <h2>Particiones `semantic_v0.3`</h2>
+          <p class="lead">Cómo están repartidas las frases entre entrenamiento (train), ajuste (val), examen (test) y prueba en otro dominio (transfer).</p>
+          <div id="table-v03"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -272,10 +323,29 @@ function renderKpis() {
   ).join('');
 }
 
+const GLOSSARY = [
+  ['Acc (Accuracy / Exactitud)', 'Porcentaje de frases acertadas sobre el total.', 'Más alto mejor (1.00 = 100 %)'],
+  ['Macro-F1', 'Equilibrio entre aciertos y fallos dando el mismo peso a las clases raras y a las frecuentes.', 'Más alto mejor (1.00 ideal)'],
+  ['MCC', 'Mide la calidad real del clasificador incluso cuando hay clases muy desbalanceadas.', 'Más alto mejor (+1.00 ideal, 0 = azar)'],
+  ['ECE (Error de calibración)', 'Si el modelo dice «90 % seguro», mide cuánto se acerca eso a la realidad. Evita falsas seguridades.', 'Más bajo mejor (0.00 ideal)'],
+  ['AURC (Riesgo-Cobertura)', 'Qué tanto se equivoca si solo acepta las frases en las que está más seguro.', 'Más bajo mejor (0.00 ideal)'],
+  ['AUROC (Crítico)', 'Capacidad de detectar que una predicción está mal antes de aceptarla.', 'Más alto mejor (0.50 azar, 1.00 ideal)'],
+  ['Errores silenciosos', 'Frases en las que NCL decide responder solo sin avisar al LLM y se equivoca. Es el riesgo más importante.', 'Más bajo mejor (0 ideal)'],
+  ['Conflicto K (Dempster)', 'Grado en que los expertos se contradicen entre sí. Si es alto, mejor preguntar o escalar.', 'Sirve para dudar a tiempo'],
+  ['P50 / P95 / P99 (ms)', 'Tiempo que tarda en responder la mitad (P50), casi todas (P95) y las más lentas (P99) de las frases.', 'Más bajo mejor (< 50 ms objetivo)'],
+  ['Kappa (Cohen)', 'Acuerdo entre dos revisores descontando lo que coincidirían por pura suerte.', 'Más alto mejor (> 0.60 bueno)'],
+];
+
+function renderGlossary() {
+  document.getElementById('glossary-grid').innerHTML = GLOSSARY.map(([t, d, g]) =>
+    `<div class="g-item"><strong>${esc(t)}</strong>${esc(d)}<br><span class="g-good">${esc(g)}</span></div>`
+  ).join('');
+}
+
 function renderTables() {
   const tt = DATA.sqlite.top_test || [];
   document.getElementById('top-test-table').innerHTML = tt.length
-    ? `<table><tr><th>Exp</th><th>Modelo / receta</th><th>Dataset</th><th>Acc</th><th>Macro-F1</th><th>MCC</th><th>ECE</th><th>AURC</th></tr>` +
+    ? `<table><tr><th>Exp</th><th>Modelo / receta</th><th>Dataset</th><th title="Porcentaje total de frases acertadas">Acc</th><th title="Media F1 dando igual peso a clases raras y frecuentes">Macro-F1</th><th title="Correlación global (-1 a +1, robusto a desbalanceo)">MCC</th><th title="Error de calibración (menor es mejor)">ECE</th><th title="Área riesgo-cobertura (menor es mejor)">AURC</th></tr>` +
       tt.map(r => `<tr><td>${esc(r.experiment_id)}</td><td><code>${esc(r.system_id)}</code></td><td>${esc(r.dataset_id)}</td><td>${r.acc}</td><td><strong>${r.f1}</strong></td><td>${r.mcc}</td><td>${r.ece}</td><td>${r.aurc}</td></tr>`).join('') + `</table>`
     : '<p>Sin datos en SQLite.</p>';
 
@@ -366,6 +436,7 @@ async function init() {
   const res = await fetch('/api/hub');
   DATA = await res.json();
   renderKpis();
+  renderGlossary();
   renderTables();
   renderCharts();
   runLive();
