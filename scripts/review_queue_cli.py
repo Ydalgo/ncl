@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -121,11 +122,22 @@ def _resolver_eleccion(entrada: str, sugerida: str) -> tuple[str | None, str]:
     return ("invalida", "")
 
 
+def _limpiar_pantalla() -> None:
+    """Limpia la terminal para mantener siempre visible la ayuda."""
+    if sys.stdout.isatty():
+        os.system("cls" if os.name == "nt" else "clear")
+
+
 def _mostrar_menu_clases() -> None:
-    print("\nClases disponibles:")
+    print("Clases disponibles:")
     for idx, (nombre, descripcion) in enumerate(CLASES_INTENCION, 1):
         print(f"  {idx:2d}. {nombre:<15} — {descripcion}")
-    print("  [Enter] aceptar sugerida | [a] ambigua | [s] saltar | [q] guardar y salir\n")
+    print("\nAtajos:")
+    print("  [Enter] Confirmar la intención sugerida por NCL como correcta (gold)")
+    print("  [1-14]  Corregir asignando el número o nombre de otra clase")
+    print("  [a]     Marcar como ambigua (si admite dos interpretaciones razonables)")
+    print("  [s]     Saltar esta frase por ahora (no se guarda, sigue pendiente)")
+    print("  [q]     Guardar progreso y salir (se reanuda donde lo dejaste)\n")
 
 
 def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
@@ -140,11 +152,8 @@ def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
         print("Todas las frases de la cola ya están revisadas.")
         return 0
 
-    print("=== Revisor humano NCL (progreso guardado en cada frase) ===")
-    print(f"Pendientes: {len(pendientes)} | Ya revisadas: {len(ya_revisadas)}")
-    _mostrar_menu_clases()
-
     guardadas = 0
+    ultimo_mensaje = ""
     for numero, fila in enumerate(pendientes, 1):
         texto = str(fila.get("text", "")).strip()
         sugerida = str(fila.get("predicted_intent", ""))
@@ -152,6 +161,13 @@ def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
         conflicto = fila.get("conflict_k", "")
         accion_ncl = fila.get("action", "")
 
+        _limpiar_pantalla()
+        print("=== Revisor humano NCL (progreso guardado en cada frase) ===")
+        print(f"Pendientes: {len(pendientes) - numero + 1} | Revisadas en sesión: {guardadas} | Total previo: {len(ya_revisadas)}")
+        if ultimo_mensaje:
+            print(f"Última acción: {ultimo_mensaje}")
+        print("-" * 72)
+        _mostrar_menu_clases()
         print("-" * 72)
         print(f"[{numero}/{len(pendientes)}]  Frase: \"{texto}\"")
         print(f"  Sugerida por NCL: {sugerida}  |  decisión={accion_ncl}  confianza={conf}  conflicto={conflicto}")
@@ -169,6 +185,7 @@ def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
                 print(f"\nGuardado. Revisadas en esta sesión: {guardadas}.")
                 return 0
             if accion == "saltar":
+                ultimo_mensaje = "frase saltada (queda pendiente)"
                 break
             registro = {
                 "timestamp_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -185,7 +202,7 @@ def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
             }
             guardar_revision(registro, ruta_salida)
             guardadas += 1
-            print(f"  -> Guardado como: {etiqueta}")
+            ultimo_mensaje = f"guardada como '{etiqueta}'"
             break
 
     print(f"\nSesión completada. Revisadas en esta sesión: {guardadas}.")
