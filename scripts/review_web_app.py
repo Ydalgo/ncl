@@ -74,66 +74,86 @@ PAGINA_HTML = """<!doctype html>
 <title>Revisor NCL — Mesa Humana</title>
 <style>
   :root {
-    --bg: #f4f6fb; --card: #ffffff; --text: #1e293b; --muted: #64748b;
-    --border: #e2e8f0; --accent: #2563eb;
+    --bg:#eef2f9; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+    --border:#dbe3ef; --accent:#2563eb;
   }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px; }
-  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
-  h1 { margin:0; font-size: 1.35rem; }
-  .profiles { display:flex; gap:8px; flex-wrap:wrap; }
-  .prof-btn { border:2px solid var(--border); background:var(--card); color:var(--text); padding:8px 14px; border-radius:999px; cursor:pointer; font-weight:600; transition:.15s; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:980px; margin:0 auto; padding:14px 18px 28px; }
+  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .top-left { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:1.15rem; }
+  .prog-inline { font-size:0.86rem; color:var(--muted); font-weight:600; }
+  .profiles { display:flex; gap:6px; flex-wrap:wrap; }
+  .prof-btn { border:2px solid var(--border); background:var(--card); color:var(--text); padding:6px 12px; border-radius:999px; cursor:pointer; font-weight:700; font-size:0.88rem; }
   .prof-btn.active { color:#fff; border-color:transparent; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 20px; box-shadow: 0 2px 10px rgba(15,23,42,.04); margin-bottom:14px; }
-  .scenario { background:#eff6ff; border-color:#bfdbfe; font-size:0.95rem; line-height:1.45; }
-  .phrase-box { font-size: 1.4rem; font-weight: 600; margin: 10px 0 12px; padding: 14px 16px; background:#f8fafc; border-left:5px solid var(--accent); border-radius:10px; }
-  .meta { display:flex; flex-wrap:wrap; gap:10px; color:var(--muted); font-size:0.88rem; }
-  .badge { background:#e2e8f0; color:#0f172a; padding:3px 10px; border-radius:999px; font-weight:600; }
-  .search { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; margin-bottom:12px; font-size:0.95rem; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap:10px; }
-  .intent-btn { text-align:left; border:2px solid var(--border); background:#fff; border-radius:12px; padding:10px 12px; cursor:pointer; transition:.12s; }
-  .intent-btn:hover { transform: translateY(-1px); }
-  .intent-btn.primary { color:#fff; border-color:transparent; }
-  .intent-btn.secondary { border-style:dashed; background:#f8fafc; }
-  .intent-btn small { display:block; font-size:0.78rem; opacity:.85; margin-top:2px; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; }
-  .btn { border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:0.95rem; }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px 20px; box-shadow:0 4px 18px rgba(15,23,42,.06); margin-bottom:12px; }
+
+  /* Escena tipo cómic */
+  .comic { display:grid; grid-template-columns:110px 1fr 110px; gap:14px; align-items:center; background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 100%); border:2px solid #bfdbfe; border-radius:16px; padding:14px 16px; margin-bottom:16px; }
+  @media (max-width:680px) { .comic { grid-template-columns:1fr; text-align:center; } }
+  .actor { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .actor-lbl { font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; padding:3px 8px; border-radius:999px; }
+  .lbl-user { background:#dbeafe; color:#1d4ed8; }
+  .lbl-you { background:#dcfce7; color:#15803d; }
+  .bubble { position:relative; background:#fff; border:3px solid #1e293b; border-radius:18px; padding:16px 20px; box-shadow:4px 4px 0 #1e293b; }
+  .bubble-text { font-size:1.45rem; font-weight:700; line-height:1.3; margin:0 0 8px; }
+  .bubble-sub { font-size:0.82rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px; }
+  .pill-meta { background:#f1f5f9; color:#334155; padding:2px 8px; border-radius:999px; font-weight:600; }
+
+  /* Cajas de arrastre */
+  .drop-row { display:grid; grid-template-columns:1fr 1.35fr; gap:12px; margin-bottom:14px; }
+  @media (max-width:680px) { .drop-row { grid-template-columns:1fr; } }
+  .drop-zone { min-height:92px; border:3px dashed #94a3b8; border-radius:14px; padding:10px 12px; background:#f8fafc; transition:.15s; }
+  .drop-zone.primary-zone { border-color:#2563eb; background:#eff6ff; }
+  .drop-zone.secondary-zone { border-color:#7c3aed; background:#faf5ff; }
+  .drop-zone.over { transform:scale(1.015); box-shadow:0 0 0 4px rgba(37,99,235,.18); }
+  .zone-title { font-size:0.82rem; font-weight:800; text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; }
+  .zone-items { display:flex; flex-wrap:wrap; gap:8px; min-height:36px; align-items:center; }
+  .zone-empty { font-size:0.85rem; color:var(--muted); font-style:italic; }
+
+  /* Banco de fichas arrastrables */
+  .bank-head { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+  .search { flex:1; min-width:190px; padding:8px 12px; border:1px solid var(--border); border-radius:10px; font-size:0.92rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; color:#fff; font-weight:700; font-size:0.9rem; cursor:grab; user-select:none; box-shadow:0 2px 4px rgba(15,23,42,.15); transition:.12s; }
+  .chip:active { cursor:grabbing; transform:scale(0.97); }
+  .chip .x-btn { background:rgba(255,255,255,.28); border:none; color:#fff; border-radius:50%; width:18px; height:18px; line-height:16px; cursor:pointer; font-weight:900; padding:0; }
+  .chip-hint { font-size:0.8rem; color:var(--muted); }
+
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; justify-content:space-between; }
+  .act-left { display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { border:none; border-radius:12px; padding:11px 18px; font-weight:800; cursor:pointer; font-size:0.95rem; }
   .btn-save { background:#16a34a; color:#fff; }
   .btn-accept { background:#2563eb; color:#fff; }
   .btn-amb { background:#f59e0b; color:#fff; }
   .btn-skip { background:#e2e8f0; color:#1e293b; }
-  .progress { width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:8px; }
-  .progress > div { height:100%; background:#2563eb; transition:.2s; }
-  .two-col { display:grid; grid-template-columns: 1.5fr 1fr; gap:14px; }
-  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
-  .hint { color:var(--muted); font-size:0.85rem; margin-top:8px; }
-  .done { text-align:center; padding:40px 20px; }
+
+  .progress { width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:10px; }
+  .progress > div { height:100%; background:#2563eb; transition:.25s; }
+  details { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px 16px; }
+  summary { cursor:pointer; font-weight:700; color:var(--muted); font-size:0.9rem; }
+  .done { text-align:center; padding:42px 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>Revisor humano NCL</h1>
-      <div id="status-line" class="meta">Cargando...</div>
+    <div class="top-left">
+      <h1>Revisor NCL</h1>
+      <span class="prog-inline" id="prog-inline"></span>
     </div>
     <div class="profiles" id="profiles"></div>
   </header>
+  <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
 
-  <div class="card scenario" id="scenario"></div>
+  <div class="card" id="review-area"></div>
 
-  <div class="two-col">
-    <div class="card" id="main-card">
-      <div id="review-area"></div>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0">Progreso y reparto de clases</h3>
-      <div id="progress-text" class="meta"></div>
-      <div class="progress"><div id="progress-bar" style="width:0%"></div></div>
-      <div id="chart" style="margin-top:16px"></div>
-    </div>
-  </div>
+  <details>
+    <summary>Ver gráfico de progreso y reparto de clases</summary>
+    <div id="chart" style="margin-top:12px"></div>
+  </details>
 </div>
 
 <script>
@@ -143,6 +163,7 @@ let PRIMARY = null;
 let SECONDARY = new Set();
 let SKIPPED = new Set();
 let FILTER = '';
+let DRAG_INTENT = null;
 
 async function loadState() {
   const res = await fetch('/api/state?profile=' + encodeURIComponent(PROFILE));
@@ -169,97 +190,174 @@ function renderProfiles() {
 }
 
 function renderChart() {
-  const counts = Object.entries(STATE.counts).sort((a,b) => b[1] - a[1]);
-  const maxV = Math.max(1, ...counts.map(x => x[1]));
   const total = STATE.reviewed_count;
   const pct = STATE.total_queue ? Math.round((total / STATE.total_queue) * 100) : 0;
-  document.getElementById('progress-text').textContent = `${total} / ${STATE.total_queue} revisadas (${pct}%)`;
+  document.getElementById('prog-inline').textContent = `${total} / ${STATE.total_queue} (${pct}%)`;
   document.getElementById('progress-bar').style.width = pct + '%';
 
+  const counts = Object.entries(STATE.counts).sort((a,b) => b[1] - a[1]);
+  const maxV = Math.max(1, ...counts.map(x => x[1]));
   const ch = document.getElementById('chart');
-  if (!counts.length) { ch.innerHTML = '<div class="hint">Aún no hay etiquetas para este perfil.</div>'; return; }
-  let svg = `<svg viewBox="0 0 320 ${counts.length * 24 + 8}" width="100%">`;
+  if (!counts.length) { ch.innerHTML = '<div class="chip-hint">Aún no hay etiquetas para este perfil.</div>'; return; }
+  let svg = `<svg viewBox="0 0 420 ${counts.length * 24 + 8}" width="100%">`;
   counts.forEach(([k, v], i) => {
-    const w = Math.max(6, Math.round((v / maxV) * 170));
+    const w = Math.max(8, Math.round((v / maxV) * 240));
     const col = STATE.colors[k] || '#64748b';
     const y = i * 24 + 4;
-    svg += `<text x="0" y="${y+14}" font-size="11" fill="#334155">${k}</text>`;
-    svg += `<rect x="115" y="${y+2}" width="${w}" height="15" rx="4" fill="${col}" />`;
-    svg += `<text x="${121 + w}" y="${y+14}" font-size="11" font-weight="700" fill="#0f172a">${v}</text>`;
+    svg += `<text x="0" y="${y+14}" font-size="12" fill="#334155">${k}</text>`;
+    svg += `<rect x="130" y="${y+2}" width="${w}" height="15" rx="4" fill="${col}" />`;
+    svg += `<text x="${138 + w}" y="${y+14}" font-size="12" font-weight="700" fill="#0f172a">${v}</text>`;
   });
   svg += '</svg>';
   ch.innerHTML = svg;
+}
+
+function makeChip(name, desc, opts = {}) {
+  const el = document.createElement('span');
+  el.className = 'chip';
+  el.style.background = STATE.colors[name] || '#2563eb';
+  el.title = desc;
+  el.draggable = true;
+  el.textContent = name;
+  el.ondragstart = (ev) => { DRAG_INTENT = name; ev.dataTransfer.setData('text/plain', name); };
+  if (opts.onRemove) {
+    const x = document.createElement('button');
+    x.className = 'x-btn';
+    x.textContent = '×';
+    x.onclick = (ev) => { ev.stopPropagation(); opts.onRemove(); };
+    el.appendChild(x);
+  }
+  if (opts.onClick) {
+    el.onclick = opts.onClick;
+  }
+  return el;
+}
+
+function wireDropZone(el, onDropIntent) {
+  el.ondragover = (ev) => { ev.preventDefault(); el.classList.add('over'); };
+  el.ondragleave = () => el.classList.remove('over');
+  el.ondrop = (ev) => {
+    ev.preventDefault();
+    el.classList.remove('over');
+    const name = ev.dataTransfer.getData('text/plain') || DRAG_INTENT;
+    if (name) onDropIntent(name);
+    DRAG_INTENT = null;
+  };
+}
+
+function descOf(name) {
+  const c = STATE.classes.find(x => x.name === name);
+  return c ? c.desc : '';
 }
 
 function renderReview() {
   const area = document.getElementById('review-area');
   const item = currentItem();
   if (!item) {
-    area.innerHTML = `<div class="done"><h2>¡Listo!</h2><p>No quedan frases pendientes para este perfil.</p></div>`;
+    area.innerHTML = `<div class="done"><h2>¡Terminado!</h2><p>No quedan frases pendientes para este perfil.</p></div>`;
     return;
   }
-  if (!PRIMARY) PRIMARY = item.predicted_intent;
+  if (PRIMARY === null) PRIMARY = item.predicted_intent;
 
   const q = FILTER.trim().toLowerCase();
   const visible = STATE.classes.filter(c => !q || c.name.includes(q) || c.desc.toLowerCase().includes(q));
+  const prof = STATE.profiles.find(p => p.id === PROFILE);
 
   area.innerHTML = `
-    <div class="meta">
-      <span class="badge">Sugerida NCL: ${item.predicted_intent}</span>
-      <span class="badge">Decisión: ${item.action}</span>
-      <span class="badge">Confianza: ${item.confidence}</span>
-      <span class="badge">Conflicto K: ${item.conflict_k}</span>
+    <div class="comic">
+      <div class="actor">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+          <circle cx="32" cy="24" r="10" fill="#1d4ed8"/>
+          <path d="M14 52c2-11 34-11 36 0" fill="#1d4ed8"/>
+        </svg>
+        <span class="actor-lbl lbl-user">Te hablan</span>
+      </div>
+      <div class="bubble">
+        <div class="bubble-text">«${item.text}»</div>
+        <div class="bubble-sub">
+          <span class="pill-meta">Sugerida NCL: <strong>${item.predicted_intent}</strong></span>
+          <span class="pill-meta">Confianza: ${item.confidence}</span>
+          <span class="pill-meta">Conflicto K: ${item.conflict_k}</span>
+        </div>
+      </div>
+      <div class="actor">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="14" width="48" height="38" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+          <circle cx="23" cy="32" r="4" fill="#15803d"/>
+          <circle cx="41" cy="32" r="4" fill="#15803d"/>
+          <path d="M24 43h16" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+          <line x1="32" y1="6" x2="32" y2="14" stroke="#15803d" stroke-width="3"/>
+          <circle cx="32" cy="5" r="3" fill="#15803d"/>
+        </svg>
+        <span class="actor-lbl lbl-you">TÚ eres NCL</span>
+      </div>
     </div>
-    <div class="phrase-box">«${item.text}»</div>
-    <input class="search" id="search-box" placeholder="Filtrar intención (ej. prohibir, permiso, rectificar...)" value="${FILTER.replace(/"/g, '&quot;')}">
-    <div class="hint" style="margin-bottom:8px">
-      <strong>Clic normal</strong> = intención principal · <strong>Mayús + clic</strong> (o botón secundario) = añadir/quitar intención secundaria opcional.
+
+    <div class="drop-row">
+      <div class="drop-zone primary-zone" id="zone-primary">
+        <div class="zone-title" style="color:#1d4ed8"><span>1. Principal (obligatoria)</span><span>arrastra 1</span></div>
+        <div class="zone-items" id="items-primary"></div>
+      </div>
+      <div class="drop-zone secondary-zone" id="zone-secondary">
+        <div class="zone-title" style="color:#6d28d9"><span>2. Secundarias (opcional)</span><span>arrastra 0 o varias</span></div>
+        <div class="zone-items" id="items-secondary"></div>
+      </div>
     </div>
-    <div class="grid" id="intent-grid"></div>
-    <div class="hint">
-      Principal: <strong>${PRIMARY || 'ninguna'}</strong> · Secundarias: <strong>${SECONDARY.size ? [...SECONDARY].join(', ') : 'ninguna'}</strong>
+
+    <div class="bank-head">
+      <input class="search" id="search-box" placeholder="Buscar etiqueta (o arrástrala arriba)..." value="${FILTER.replace(/"/g, '&quot;')}">
+      <span class="chip-hint">Consejo: arrastra a la caja 1 o 2 (o haz clic en una ficha para ponerla en la caja 1). Perfil: <strong>${prof.nombre}</strong>.</span>
     </div>
+    <div class="chips" id="chip-bank"></div>
+
     <div class="actions">
-      <button class="btn btn-save" id="btn-save">Guardar selección</button>
-      <button class="btn btn-accept" id="btn-accept">Confirmar sugerida (Enter)</button>
-      <button class="btn btn-amb" id="btn-amb">Ambigua (a)</button>
-      <button class="btn btn-skip" id="btn-skip">Saltar (s)</button>
+      <div class="act-left">
+        <button class="btn btn-save" id="btn-save">Guardar</button>
+        <button class="btn btn-accept" id="btn-accept">Confirmar sugerida (Enter)</button>
+        <button class="btn btn-amb" id="btn-amb">Ambigua (a)</button>
+        <button class="btn btn-skip" id="btn-skip">Saltar (s)</button>
+      </div>
     </div>
   `;
 
-  const grid = document.getElementById('intent-grid');
+  // Zona Principal
+  const zp = document.getElementById('zone-primary');
+  const ip = document.getElementById('items-primary');
+  if (PRIMARY) {
+    ip.appendChild(makeChip(PRIMARY, descOf(PRIMARY), { onRemove: () => { PRIMARY = ''; renderReview(); } }));
+  } else {
+    ip.innerHTML = '<span class="zone-empty">Arrastra aquí la intención principal...</span>';
+  }
+  wireDropZone(zp, (name) => { PRIMARY = name; SECONDARY.delete(name); renderReview(); });
+
+  // Zona Secundarias
+  const zs = document.getElementById('zone-secondary');
+  const isec = document.getElementById('items-secondary');
+  if (SECONDARY.size) {
+    for (const s of SECONDARY) {
+      isec.appendChild(makeChip(s, descOf(s), { onRemove: () => { SECONDARY.delete(s); renderReview(); } }));
+    }
+  } else {
+    isec.innerHTML = '<span class="zone-empty">Opcional: arrastra aquí otras intenciones que también estén presentes...</span>';
+  }
+  wireDropZone(zs, (name) => { if (name !== PRIMARY) { SECONDARY.add(name); renderReview(); } });
+
+  // Banco de fichas
+  const bank = document.getElementById('chip-bank');
   for (const c of visible) {
-    const b = document.createElement('button');
-    const col = STATE.colors[c.name] || '#2563eb';
-    const isPrim = PRIMARY === c.name;
-    const isSec = SECONDARY.has(c.name);
-    b.className = 'intent-btn' + (isPrim ? ' primary' : (isSec ? ' secondary' : ''));
-    if (isPrim) b.style.background = col;
-    if (isSec) b.style.borderColor = col;
-    b.innerHTML = `<strong>${c.name}${isSec ? ' (+)' : ''}</strong><small>${c.desc}</small>`;
-    b.onclick = (ev) => {
-      if (ev.shiftKey) {
-        if (SECONDARY.has(c.name)) SECONDARY.delete(c.name);
-        else if (c.name !== PRIMARY) SECONDARY.add(c.name);
-      } else {
-        PRIMARY = c.name;
-        SECONDARY.delete(c.name);
-      }
-      renderReview();
-    };
-    b.oncontextmenu = (ev) => {
-      ev.preventDefault();
-      if (SECONDARY.has(c.name)) SECONDARY.delete(c.name);
-      else if (c.name !== PRIMARY) SECONDARY.add(c.name);
-      renderReview();
-    };
-    grid.appendChild(b);
+    bank.appendChild(makeChip(c.name, c.desc, {
+      onClick: () => { PRIMARY = c.name; SECONDARY.delete(c.name); renderReview(); },
+    }));
   }
 
   const sb = document.getElementById('search-box');
   sb.oninput = (ev) => { FILTER = ev.target.value; renderReview(); sb.focus(); };
 
-  document.getElementById('btn-save').onclick = () => submitReview(item, PRIMARY, [...SECONDARY], false);
+  document.getElementById('btn-save').onclick = () => {
+    if (!PRIMARY) { alert('Arrastra o elige una intención principal en la caja 1.'); return; }
+    submitReview(item, PRIMARY, [...SECONDARY], false);
+  };
   document.getElementById('btn-accept').onclick = () => submitReview(item, item.predicted_intent, [...SECONDARY], false);
   document.getElementById('btn-amb').onclick = () => submitReview(item, 'ambigua', [...SECONDARY], true);
   document.getElementById('btn-skip').onclick = () => { SKIPPED.add(item.text); PRIMARY = null; SECONDARY.clear(); renderReview(); };
@@ -286,9 +384,6 @@ async function submitReview(item, intent, secondary, ambiguous) {
 }
 
 function renderAll() {
-  const prof = STATE.profiles.find(p => p.id === PROFILE);
-  document.getElementById('status-line').textContent = `Perfil activo: ${prof.nombre} · ${prof.estilo} · ${STATE.pending.length} pendientes`;
-  document.getElementById('scenario').textContent = STATE.scenario;
   renderProfiles();
   renderReview();
   renderChart();
