@@ -122,6 +122,43 @@ def _resolver_eleccion(entrada: str, sugerida: str) -> tuple[str | None, str]:
     return ("invalida", "")
 
 
+CONTEXTO_ESCENARIO = (
+    "Escenario (juego de roles): Tú eres quien RECIBE este mensaje "
+    "(un asistente o persona que escucha/lee) y alguien te lo dice a ti "
+    "en una conversación cotidiana o de trabajo. "
+    "Pregúntate: «¿Qué pretende que haga o que entienda yo con esta frase?»"
+)
+
+PERFILES_REVISOR: tuple[tuple[str, str, str], ...] = (
+    ("revisor_a", "Perfil A", "lectura directa / literal"),
+    ("revisor_b", "Perfil B", "lectura social / pragmática"),
+    ("revisor_c", "Perfil C", "lectura joven / en aprendizaje"),
+)
+
+
+def _seleccionar_perfil() -> dict[str, str]:
+    """Pregunta al inicio qué perfil ejecuta la revisión (sin datos personales en Git)."""
+    print("=== Selección de perfil de revisor ===")
+    for idx, (_pid, nombre, estilo) in enumerate(PERFILES_REVISOR, 1):
+        print(f"  {idx}. {nombre} ({estilo})")
+    print("  [Enter] Perfil A | o escribe un alias corto propio")
+    try:
+        resp = input("¿Quién revisa ahora? [1/2/3/alias]: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        resp = "1"
+    if resp == "" or resp == "1":
+        pid, nombre, estilo = PERFILES_REVISOR[0]
+        return {"id": pid, "nombre": nombre, "estilo": estilo}
+    if resp == "2":
+        pid, nombre, estilo = PERFILES_REVISOR[1]
+        return {"id": pid, "nombre": nombre, "estilo": estilo}
+    if resp == "3":
+        pid, nombre, estilo = PERFILES_REVISOR[2]
+        return {"id": pid, "nombre": nombre, "estilo": estilo}
+    alias = resp.lower().replace(" ", "_")
+    return {"id": alias, "nombre": resp, "estilo": "personalizado"}
+
+
 def _limpiar_pantalla() -> None:
     """Limpia la terminal para mantener siempre visible la ayuda."""
     if sys.stdout.isatty():
@@ -129,6 +166,7 @@ def _limpiar_pantalla() -> None:
 
 
 def _mostrar_menu_clases() -> None:
+    print(f"\n{CONTEXTO_ESCENARIO}\n")
     print("Clases disponibles:")
     for idx, (nombre, descripcion) in enumerate(CLASES_INTENCION, 1):
         print(f"  {idx:2d}. {nombre:<15} — {descripcion}")
@@ -140,16 +178,29 @@ def _mostrar_menu_clases() -> None:
     print("  [q]     Guardar progreso y salir (se reanuda donde lo dejaste)\n")
 
 
-def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
+def ejecutar_revision(
+    ruta_cola: Path,
+    ruta_salida: Path,
+    perfil: dict[str, str] | None = None,
+) -> int:
     """Inicia la sesión interactiva de revisión humana en terminal."""
     cola = cargar_jsonl(ruta_cola)
     if not cola:
         print(f"No hay frases en {ruta_cola}.")
         return 0
-    ya_revisadas = {str(r.get("text", "")).strip() for r in cargar_jsonl(ruta_salida)}
+    if perfil is None:
+        perfil = _seleccionar_perfil()
+    revisor_id = perfil["id"]
+
+    # Cada perfil revisa la cola completa sin pisar las respuestas de otros revisores
+    ya_revisadas = {
+        str(r.get("text", "")).strip()
+        for r in cargar_jsonl(ruta_salida)
+        if r.get("annotator_id", "revisor_a") == revisor_id
+    }
     pendientes = [f for f in cola if str(f.get("text", "")).strip() not in ya_revisadas]
     if not pendientes:
-        print("Todas las frases de la cola ya están revisadas.")
+        print(f"Todas las frases de la cola ya están revisadas por '{perfil['nombre']}'.")
         return 0
 
     guardadas = 0
@@ -163,13 +214,14 @@ def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
 
         _limpiar_pantalla()
         print("=== Revisor humano NCL (progreso guardado en cada frase) ===")
+        print(f"Perfil activo: {perfil['nombre']} ({perfil['estilo']}) | id={revisor_id}")
         print(f"Pendientes: {len(pendientes) - numero + 1} | Revisadas en sesión: {guardadas} | Total previo: {len(ya_revisadas)}")
         if ultimo_mensaje:
             print(f"Última acción: {ultimo_mensaje}")
         print("-" * 72)
         _mostrar_menu_clases()
         print("-" * 72)
-        print(f"[{numero}/{len(pendientes)}]  Frase: \"{texto}\"")
+        print(f"[{numero}/{len(pendientes)}]  Mensaje que recibes: \"{texto}\"")
         print(f"  Sugerida por NCL: {sugerida}  |  decisión={accion_ncl}  confianza={conf}  conflicto={conflicto}")
 
         while True:
@@ -189,6 +241,8 @@ def ejecutar_revision(ruta_cola: Path, ruta_salida: Path) -> int:
                 break
             registro = {
                 "timestamp_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "annotator_id": revisor_id,
+                "annotator_style": perfil["estilo"],
                 "text": texto,
                 "intent_group": etiqueta,
                 "predicted_intent": sugerida,
