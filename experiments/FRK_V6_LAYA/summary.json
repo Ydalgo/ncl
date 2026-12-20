@@ -1,0 +1,15 @@
+{
+  "protocol": "NCL-EVAL-1.1",
+  "elapsed_s": 103.62,
+  "measured": 384,
+  "db_added": 384,
+  "db_total": 2307,
+  "ledger_added": 384,
+  "laya_temperature_val": 10.0,
+  "laya_efficiency": {
+    "load_time_ms": 2455.38,
+    "p50_ms": 256.03,
+    "p95_ms": 476.55,
+    "p99_ms": 715.78
+  }
+}
