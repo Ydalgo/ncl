@@ -1578,6 +1578,18 @@ hash de dataset. IC al 95 % por bootstrap pareado con semilla fija.
 | 2026-12-20T08:49:25 | `agree(model2vec--logreg,tfidf_nmf32--logreg)|char5+word+ling26_sgl--logreg@C2+ts+replace` | NCL-EVAL-1.1 | `69de52031acd` | `fe492263cc4f` | 49 | 0.8776 [0.7755, 0.9592] | 0.7224 [0.4998, 0.7756] | 0.8664 | 0.1167 | 0.0251 | - | - |
 | 2026-12-20T08:49:25 | `agree(model2vec--logreg,tfidf_nmf32--logreg)|char5+word+ling26_sgl--logreg@C2+ts+logpool` | NCL-EVAL-1.1 | `69de52031acd` | `fe492263cc4f` | 49 | 0.8776 [0.7755, 0.9592] | 0.7279 [0.5053, 0.7792] | 0.8659 | 0.1761 | 0.0152 | - | - |
 
+## FRK11 · `intent_group` · `semantic_v0.2` / `test`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20T09:03:12 | `pattern_graph+2stage(a0+_sgl->m2v)@h0.70` | NCL-EVAL-1.1 | `db84f47cf66b` | `f4a65fc30242` | 83 | 0.8313 [0.7470, 0.9036] | 0.7771 [0.6355, 0.8442] | 0.8190 | 0.1544 | 0.1031 | - | - |
+
+## FRK11 · `intent_group` · `semantic_v0.2` / `transfer`
+
+| Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-20T09:03:12 | `pattern_graph+2stage(a0+_sgl->m2v)@h0.70` | NCL-EVAL-1.1 | `69de52031acd` | `f4a65fc30242` | 49 | 0.8163 [0.6939, 0.9184] | 0.6663 [0.4418, 0.7199] | 0.7990 | 0.1400 | 0.0851 | - | - |
+
 ## FRK3 · `intent_group` · `semantic_v0.2` / `test`
 
 | Fecha (UTC) | Sistema | Protocolo | Dataset SHA | Código SHA | n | Accuracy [IC95] | Macro-F1 [IC95] | MCC | ECE | AURC | Train (ms) | P99 (ms) |
