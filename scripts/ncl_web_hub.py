@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_web_app as rev  # noqa: E402
 
 from ncl.linguistics import analyze_negation_scope, assess_modal_ambiguity, extract_slots  # noqa: E402
+from ncl.linguistics.features import LINGUISTIC_FEATURE_NAMES, extract_linguistic_features  # noqa: E402
 
 DB_PATH = HUB_REPO_ROOT / "datos" / "resultados_hibridos.db"
 EXP_DIR = HUB_REPO_ROOT / "experiments"
@@ -123,12 +124,83 @@ def analyze_live_text(text: str) -> dict[str, Any]:
         for sp in analyze_negation_scope(text)
     ]
     modal = assess_modal_ambiguity(text)
+    vec = extract_linguistic_features(text)
+    feats = {name: round(float(val), 3) for name, val in zip(LINGUISTIC_FEATURE_NAMES, vec, strict=False)}
+    active_flags = [k for k, v in feats.items() if v > 0]
     return {
         "text": text,
         "slots": slots,
         "negations": negs,
         "modal_ambiguous": bool(modal.is_ambiguous),
+        "features": {k: round(float(v), 3) if isinstance(v, float) else v for k, v in feats.items()},
+        "active_flags": active_flags,
     }
+
+
+def compute_inter_annotator(ruta_salida: Path) -> dict[str, Any]:
+    """Calcula progreso por perfil, uso de secundarias y acuerdo exacto entre pares."""
+    rows = rev.cargar_jsonl(ruta_salida)
+    by_prof: dict[str, dict[str, dict[str, Any]]] = {}
+    for r in rows:
+        pid = rev._perfil_de_registro(r)
+        txt = str(r.get("text", "")).strip()
+        if not txt:
+            continue
+        by_prof.setdefault(pid, {})[txt] = r
+
+    profiles_summary = []
+    for p in rev.PERFILES_WEB:
+        pid = p["id"]
+        items = list(by_prof.get(pid, {}).values())
+        con_sec = sum(1 for r in items if r.get("secondary_intents"))
+        amb = sum(1 for r in items if r.get("ambiguous"))
+        profiles_summary.append({
+            "id": pid,
+            "name": p["nombre"],
+            "reviewed": len(items),
+            "with_secondary": con_sec,
+            "ambiguous": amb,
+        })
+
+    pairs = []
+    pids = [p["id"] for p in rev.PERFILES_WEB]
+    names = {p["id"]: p["nombre"] for p in rev.PERFILES_WEB}
+    for i in range(len(pids)):
+        for j in range(i + 1, len(pids)):
+            a, b = pids[i], pids[j]
+            shared = sorted(set(by_prof.get(a, {})) & set(by_prof.get(b, {})))
+            if not shared:
+                continue
+            agree = sum(
+                1 for t in shared
+                if str(by_prof[a][t].get("intent_group", "")) == str(by_prof[b][t].get("intent_group", ""))
+            )
+            pairs.append({
+                "pair": f"{names[a]} vs {names[b]}",
+                "shared": len(shared),
+                "agree_n": agree,
+                "agree_pct": round(100.0 * agree / len(shared), 1),
+            })
+    return {"profiles": profiles_summary, "pairs": pairs}
+
+
+def enqueue_live_phrase(text: str, ruta_cola: Path) -> dict[str, Any]:
+    """Añade una frase nueva a la cola local de revisión evitando duplicados."""
+    clean = text.strip()
+    if not clean:
+        return {"ok": False, "error": "La frase está vacía."}
+    existing = rev.cargar_jsonl(ruta_cola)
+    if any(str(r.get("text", "")).strip().lower() == clean.lower() for r in existing):
+        return {"ok": False, "error": "Esa frase ya está en la cola de revisión."}
+    entry = {
+        "text": clean,
+        "predicted_intent": "informar",
+        "confidence": 0.0,
+        "conflict_k": 0.0,
+        "action": "added_from_hub",
+    }
+    rev.guardar_revision(entry, ruta_cola)
+    return {"ok": True, "total_queue": len(existing) + 1}
 
 
 HUB_HTML = """<!doctype html>
@@ -258,10 +330,31 @@ HUB_HTML = """<!doctype html>
     <section id="sec-probar" class="section">
       <div class="card">
         <h2>Inspector lingüístico en vivo</h2>
-        <p class="lead">Escribe cualquier frase en español para ver qué piezas saca NCL al instante: argumentos (slots), negaciones con su alcance y si es una pregunta ambigua sin signos.</p>
-        <input class="sandbox-in" id="live-text" value="No envíes el informe a María mañana si no está revisado">
-        <button class="btn-go" id="btn-analyze">Analizar frase</button>
+        <p class="lead">Escribe cualquier frase en español para ver al instante qué extrae NCL: argumentos (slots), negaciones con su alcance, ambigüedad modal y rasgos lingüísticos activos.</p>
+        <input class="sandbox-in" id="live-text" value="No envíes el informe a María mañana si no está revisado" placeholder="Escribe una frase y pulsa Intro...">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+          <button class="pill" style="border:1px solid #cbd5e1;cursor:pointer" data-ex="No envíes el informe a María mañana si no está revisado">Condición + negación</button>
+          <button class="pill" style="border:1px solid #cbd5e1;cursor:pointer" data-ex="¿Me puedes pasar el documento mañana?">Petición indirecta</button>
+          <button class="pill" style="border:1px solid #cbd5e1;cursor:pointer" data-ex="Puedes hacerlo">Modal ambiguo</button>
+          <button class="pill" style="border:1px solid #cbd5e1;cursor:pointer" data-ex="No, mejor el viernes">Corrección</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button class="btn-go" id="btn-analyze">Analizar frase</button>
+          <button class="btn-go" id="btn-enqueue" style="background:#16a34a">➕ Enviar a cola de revisión</button>
+          <span id="enqueue-msg" style="font-size:0.85rem;font-weight:700"></span>
+        </div>
         <div id="live-out" style="margin-top:16px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Acciones rápidas NCL</h2>
+        <p class="lead">Ejecuta comprobaciones locales directamente desde la web sin reiniciar el servidor.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <button class="btn-go" id="btn-refresh-hub" style="background:#334155">🔄 Recargar métricas</button>
+          <button class="btn-go" id="btn-inter-annotator" style="background:#7c3aed">📊 Acuerdo entre perfiles</button>
+          <a href="/revision" class="btn-go" style="text-decoration:none;background:#16a34a">📝 Ir a Revisión Humana</a>
+        </div>
+        <div id="inter-out"></div>
       </div>
     </section>
 
@@ -423,16 +516,61 @@ async function runLive() {
   const txt = document.getElementById('live-text').value;
   const res = await fetch('/api/analyze', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:txt})});
   const d = await res.json();
+  const flags = (d.active_flags || []);
   document.getElementById('live-out').innerHTML = `
     <div><strong>Slots detectados:</strong> ${d.slots.length ? d.slots.map(s=>`<span class="pill">${esc(s.slot_type)}: ${esc(s.value)}</span>`).join('') : '<em>ninguno</em>'}</div>
     <div style="margin-top:8px"><strong>Negaciones:</strong> ${d.negations.length ? d.negations.map(n=>`<span class="pill" style="background:#fee2e2;color:#991b1b">${esc(n.type)} («${esc(n.trigger)}» → ${esc(n.scope)})</span>`).join('') : '<em>ninguna</em>'}</div>
     <div style="margin-top:8px"><strong>¿Ambigüedad modal sin signos?:</strong> ${d.modal_ambiguous ? '<strong>Sí</strong>' : 'No'}</div>
+    <div style="margin-top:10px"><strong>Rasgos lingüísticos activos (${flags.length}):</strong> ${flags.length ? flags.map(f=>`<span class="pill" style="background:#e0f2fe;color:#075985">${esc(f)}: ${esc(d.features[f])}</span>`).join(' ') : '<em>ningún rasgo especial activado (frase muy corta o fuera de patrones deterministas)</em>'}</div>
+  `;
+}
+
+async function runEnqueue() {
+  const txt = document.getElementById('live-text').value;
+  const msg = document.getElementById('enqueue-msg');
+  const res = await fetch('/api/enqueue', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:txt})});
+  const d = await res.json();
+  if (d.ok) {
+    msg.style.color = '#15803d';
+    msg.textContent = `✔ Añadida (cola: ${d.total_queue} frases)`;
+  } else {
+    msg.style.color = '#b91c1c';
+    msg.textContent = d.error || 'No se pudo añadir.';
+  }
+}
+
+async function runInterAnnotator() {
+  const out = document.getElementById('inter-out');
+  const res = await fetch('/api/inter_annotator');
+  const d = await res.json();
+  const profRows = (d.profiles || []).map(p =>
+    `<tr><td><strong>${esc(p.name)}</strong></td><td>${p.reviewed}</td><td>${p.with_secondary}</td><td>${p.ambiguous}</td></tr>`
+  ).join('');
+  const pairRows = (d.pairs || []).length
+    ? d.pairs.map(x => `<tr><td>${esc(x.pair)}</td><td>${x.shared}</td><td>${x.agree_n}</td><td><strong>${x.agree_pct}%</strong></td></tr>`).join('')
+    : '<tr><td colspan="4"><em>Aún no hay frases compartidas entre dos perfiles.</em></td></tr>';
+  out.innerHTML = `
+    <table style="margin-bottom:10px"><tr><th>Perfil</th><th>Revisadas</th><th>Con secundarias</th><th>Ambiguas</th></tr>${profRows}</table>
+    <table><tr><th>Comparación</th><th>Frases comunes</th><th>Coincidencias</th><th>Acuerdo exacto</th></tr>${pairRows}</table>
   `;
 }
 
 async function init() {
   wireNav();
   document.getElementById('btn-analyze').onclick = runLive;
+  document.getElementById('btn-enqueue').onclick = runEnqueue;
+  document.getElementById('btn-inter-annotator').onclick = runInterAnnotator;
+  document.getElementById('btn-refresh-hub').onclick = async () => {
+    const res = await fetch('/api/hub');
+    DATA = await res.json();
+    renderKpis(); renderTables(); renderCharts();
+  };
+  document.getElementById('live-text').addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') { ev.preventDefault(); runLive(); }
+  });
+  document.querySelectorAll('[data-ex]').forEach(btn => {
+    btn.onclick = () => { document.getElementById('live-text').value = btn.dataset.ex; runLive(); };
+  });
   const res = await fetch('/api/hub');
   DATA = await res.json();
   renderKpis();
@@ -479,6 +617,9 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
                 profile_id = qs.get("profile", ["perfil_a"])[0]
                 self._send_json(rev._crear_estado(ruta_cola, ruta_salida, profile_id))
                 return
+            if parsed.path == "/api/inter_annotator":
+                self._send_json(compute_inter_annotator(ruta_salida))
+                return
             self.send_error(HTTPStatus.NOT_FOUND)
 
         def do_POST(self) -> None:  # noqa: N802
@@ -486,6 +627,10 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
             body = json.loads(self.rfile.read(length).decode("utf-8"))
             if self.path == "/api/analyze":
                 self._send_json(analyze_live_text(str(body.get("text", ""))))
+                return
+            if self.path == "/api/enqueue":
+                res = enqueue_live_phrase(str(body.get("text", "")), ruta_cola)
+                self._send_json(res, status=HTTPStatus.OK if res.get("ok") else HTTPStatus.BAD_REQUEST)
                 return
             if self.path == "/api/avatar":
                 profile_id = str(body.get("profile", "perfil_a"))
