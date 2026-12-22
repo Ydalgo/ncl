@@ -60,7 +60,11 @@ _SUBORDINATE_RAISING_RE = re.compile(
 )
 _ADDITIVE_ONLY_RE = re.compile(r"\bno\s+s[oó]lo\b", re.IGNORECASE)
 _LITOTES_RE = re.compile(
-    r"\bno\s+(?:est[aá]|es)\s+(?:mal|malo|mala|dif[ií]cil|imposible)\b|\bnada\s+mal\b",
+    r"\bno\s+(?:est[aá]|es)\s+(?:nada\s+)?(?:mal|malo|mala|dif[ií]cil|imposible)\b|\bnada\s+mal\b",
+    re.IGNORECASE,
+)
+_CONTRASTIVE_CORRECTION_RE = re.compile(
+    r"^\s*no\s*,\s*(?:mejor|en\s+realidad|prefiero|cambia|mant[eé]n|d[eé]jalo)\b",
     re.IGNORECASE,
 )
 _NON_OBLIGATION_RE = re.compile(
@@ -94,9 +98,12 @@ def analyze_negation_scope(text: str) -> list[NegationSpan]:
     spans: list[NegationSpan] = []
     has_contrast = _CONTRAST_RE.search(text) is not None
     is_question = "?" in text or "¿" in text
+    covered_litotes_end = -1
 
     for match in _TRIGGER_RE.finditer(text):
         t_start, t_end = match.span()
+        if t_start < covered_litotes_end:
+            continue
         scope_start = t_start
         scope_end = _find_scope_end(text, t_end)
         # Recortar espacios finales sin alterar el offset de inicio
@@ -105,12 +112,14 @@ def analyze_negation_scope(text: str) -> list[NegationSpan]:
         scope_end = scope_start + len(trimmed_scope)
         window = text[t_start:scope_end]
 
+        lit_match = _LITOTES_RE.match(window)
         if _ADDITIVE_ONLY_RE.match(window):
             neg_type = NegationType.ADDITIVE_ONLY
             negates_main = False
-        elif _LITOTES_RE.match(window):
+        elif lit_match:
             neg_type = NegationType.LITOTES
             negates_main = False
+            covered_litotes_end = t_start + lit_match.end()
         elif _SUBORDINATE_RAISING_RE.match(window):
             neg_type = NegationType.PROPOSITIONAL_RAISING
             negates_main = True
@@ -119,6 +128,9 @@ def analyze_negation_scope(text: str) -> list[NegationSpan]:
             negates_main = False
         elif is_question and _POLITE_QUESTION_RE.search(text):
             neg_type = NegationType.INTERROGATIVE_POLITE
+            negates_main = False
+        elif t_start == 0 and _CONTRASTIVE_CORRECTION_RE.match(text):
+            neg_type = NegationType.CONTRASTIVE
             negates_main = False
         elif _IMPLICIT_RE.search(text[max(0, t_start - 12) : scope_end]):
             neg_type = NegationType.IMPLICIT

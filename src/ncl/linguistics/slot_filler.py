@@ -16,12 +16,13 @@ _TOKEN_RE = re.compile(r"\w+|[^\w\s]", re.UNICODE)
 _ACTION_RE = re.compile(
     r"\b(env[ií]a|enviar|manda|mandar|cancela|cancelar|borra|borrar|elimina|eliminar|"
     r"reserva|reservar|busca|buscar|abre|abrir|muestra|mostrar|ens[eé][nñ]a|guarda|guardar|"
-    r"crea|crear|actualiza|actualizar|cambia|cambiar|posp[oó]n|posponer|ejecuta|ejecutar)\b",
+    r"crea|crear|actualiza|actualizar|cambia|cambiar|posp[oó]n|posponer|ejecuta|ejecutar|"
+    r"prepara|preparar|revisa|revisar|escribe|escribir|comparte|compartir|llama|llamar)\b",
     re.IGNORECASE,
 )
 _RECIPIENT_RE = re.compile(r"\b(?:a|para)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)")
 _DATE_RE = re.compile(
-    r"\b(hoy|ma[ñn]ana|pasado ma[ñn]ana|ayer|lunes|martes|mi[eé]rcoles|jueves|viernes|"
+    r"\b(hoy|ahora|ma[ñn]ana|pasado ma[ñn]ana|ayer|lunes|martes|mi[eé]rcoles|jueves|viernes|"
     r"s[aá]bado|domingo|esta tarde|esta noche|la pr[oó]xima semana|"
     r"el pr[oó]ximo [a-z]+|en \d+\s+(?:minutos?|horas?|d[ií]as?|semanas?)|"
     r"a las \d{1,2}(?::\d{2})?)\b",
@@ -82,10 +83,10 @@ def extract_slots(text: str) -> list[ExtractedSlot]:
     """Extrae slots básicos ``{accion, objeto, destinatario, fecha}`` con offsets exactos."""
     slots: list[ExtractedSlot] = []
     for slot_type, pattern, group_idx in (
-        ("accion", _ACTION_RE, 1),
         ("fecha", _DATE_RE, 1),
         ("destinatario", _RECIPIENT_RE, 1),
         ("objeto", _OBJECT_RE, 1),
+        ("accion", _ACTION_RE, 1),
     ):
         for m in pattern.finditer(text):
             val = m.group(group_idx).strip()
@@ -93,6 +94,11 @@ def extract_slots(text: str) -> list[ExtractedSlot]:
             # Evitar marcar una fecha como objeto ("el lunes")
             if slot_type == "objeto" and any(
                 s.slot_type == "fecha" and s.start <= start and end <= s.end for s in slots
+            ):
+                continue
+            # Evitar marcar un sustantivo ya capturado como objeto ("la reserva") como acción
+            if slot_type == "accion" and any(
+                s.slot_type == "objeto" and s.start <= start and end <= s.end for s in slots
             ):
                 continue
             slots.append(ExtractedSlot(slot_type=slot_type, value=val, start=start, end=end))

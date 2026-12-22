@@ -74,6 +74,7 @@ TEMPORAL_PATTERNS = [
     r"\bdespu[eé]s\s+de\b",
     r"\bhasta\s+que\b",
     r"\bdesde\s+que\b",
+    r"\ben\s+cuanto\b",
     r"\bma[nñ]ana\b",
     r"\bahora\b",
     r"\bhoy\b",

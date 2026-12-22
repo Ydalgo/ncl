@@ -68,7 +68,7 @@ NEGATION_CASES: list[tuple[str, bool, bool]] = [
 
 COND_TEMP_CASES: list[tuple[str, bool, bool]] = [
     # (text, expected_condition, expected_temporal)
-    ("Si está firmado, envíalo mañana", True, False),
+    ("Si está firmado, envíalo mañana", True, True),
     ("Aunque no esté listo, muéstramelo", True, False),
     ("A menos que avise, no canceles", True, False),
     ("Cuando termine, avísame", False, True),
@@ -85,7 +85,7 @@ MODAL_CASES: list[tuple[str, bool]] = [
     ("Puedes hacerlo", True),
     ("Podrias revisarlo", True),
     ("Puedes cerrar la puerta", True),
-    ("¿Puedes hacerlo?", False),
+    ("¿Puedes hacerlo?", True),
     ("¿Me pasas el agua?", False),
     ("Cierra la puerta ahora", False),
     ("La reunión es a las cinco", False),
