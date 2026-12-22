@@ -677,6 +677,21 @@ def _crear_handler(ruta_cola: Path, ruta_salida: Path) -> type[BaseHTTPRequestHa
     return HubHandler
 
 
+def _crear_servidor(
+    puerto_preferido: int, handler: type[BaseHTTPRequestHandler]
+) -> tuple[ThreadingHTTPServer, int]:
+    """Abre el servidor en ``puerto_preferido`` o en el siguiente puerto libre si está ocupado/bloqueado."""
+    ultimo_error: OSError | None = None
+    for puerto in [*range(puerto_preferido, puerto_preferido + 20), 0]:
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", puerto), handler)
+            return srv, int(srv.server_address[1])
+        except OSError as exc:
+            ultimo_error = exc
+    assert ultimo_error is not None
+    raise ultimo_error
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="NCL Laboratory — Panel web local unificado.")
     parser.add_argument("--cola", type=Path, default=rev.RUTA_COLA_DEFECTO)
@@ -685,8 +700,10 @@ def main() -> int:
     parser.add_argument("--abrir", action="store_true", help="Abrir el navegador automáticamente")
     args = parser.parse_args()
 
-    url = f"http://127.0.0.1:{args.puerto}"
-    srv = ThreadingHTTPServer(("127.0.0.1", args.puerto), _crear_handler(args.cola, args.salida))
+    srv, puerto_real = _crear_servidor(args.puerto, _crear_handler(args.cola, args.salida))
+    if puerto_real != args.puerto:
+        print(f"Aviso: el puerto {args.puerto} estaba ocupado o bloqueado; usando {puerto_real}.")
+    url = f"http://127.0.0.1:{puerto_real}"
     print(f"NCL Laboratory activo en {url} (Revisión humana: {url}/revision)")
     if args.abrir:
         webbrowser.open(url)
